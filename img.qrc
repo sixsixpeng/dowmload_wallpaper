@@ -1,0 +1,13 @@
+<RCC>
+  <qresource prefix="start">
+    <file alias="computer">img/computer.png</file>
+    <file alias="mobile_phone">img/mobile_phone.png</file>
+  </qresource>
+  <qresource prefix="icon">
+    <file alias="logo">img/logo.png</file>
+  </qresource>
+  <qresource prefix="mobile_phone">
+    <file alias="search">img/search.png</file>
+    <file alias="hot">img/hot.png</file>
+  </qresource>
+</RCC>
