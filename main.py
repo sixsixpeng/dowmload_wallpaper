@@ -1,19 +1,131 @@
 # -*- coding: UTF-8 -*-
 # 2023/11/16 13:14
+from ttkbootstrap import Window, Combobox, Style, Label, RIGHT, Frame, Button, Checkbutton, PhotoImage as tkPhotoImage
+from PIL.ImageTk import PhotoImage
+from PIL import Image
+from mobile_phone import phone_wallpaper
+from computer import computer_wallpaper
+import os
 
-"""
-横屏：
-	分类：http://wallpaper.apc.360.cn/index.php?c=WallPaper&a=getAllCategoriesV2&from=360chrome&adult=false&first=1&order=hot
-	分类下地址分页获取：http://wallpaper.apc.360.cn/index.php?c=WallPaper&a=getAppsByCategory&cid={取上面分类id}&start={从0起累加壁纸数}&count={获取的本页壁纸总数，默认16}&from=360chrome
-	壁纸地址：取上面返回地址data信息中的几个不同img尺寸，其中url是最大的4K
+
+class root(Window):
+    def __init__(self):
+        super().__init__()
+        self.windows_init()
+        self.setupUI()
+        self.setlayout()
+        self.setCallback()
+
+        self.theme_style = Style()
+        self.show_computer = False
+        self.show_phone = False
+
+    def windows_init(self):
+        """
+        窗口配置
+        """
+        # self.geometry("300x300+100+200")
+        self.title("壁纸自由")
+        self.resizable(False, False)
+        self.place_window_center()  # 窗口居中,忽略标题栏高度
+        self.iconphoto(True, tkPhotoImage(file="./img/logo.png"))
+
+    def setupUI(self):
+        """
+        创建组件
+        """
+        self.theme_Frame = Frame(self)
+        self.type_frame = Frame(self)
+
+        # 选择主题区域---------------------------------------------------
+        self.theme_names = Style().theme_names()
+        self.style_Label = Label(self.theme_Frame, text=self.theme_names[0], font="-size 24 -weight bold")
+        self.style_Combobox = Combobox(self.theme_Frame, state="readonly", values=self.theme_names)
+        self.style_Combobox.current(0)
+
+        # 选择壁纸类型区域-----------------------------------------------
+        computer_image = Image.open("./img/computer.png")
+        mobile_phone_image = Image.open("./img/mobile_phone.png")
+        # 修改壁纸尺寸
+        computer_image.thumbnail(size=(256, 256))
+        mobile_phone_image.thumbnail(size=(256, 256))
+        self.computer_image = PhotoImage(computer_image)
+        self.mobile_phone_image = PhotoImage(mobile_phone_image)
+        # 两个壁纸按钮选项
+        self.computer_Button = Button(self.type_frame, text="横屏壁纸", image=self.computer_image)
+        self.phone_Button = Button(self.type_frame, text="竖屏壁纸", image=self.mobile_phone_image)
+
+        self.setlayout()
+
+    def setCallback(self):
+        """
+        设置组件回调方法
+        """
+        self.style_Combobox.bind('<<ComboboxSelected>>', self.update_themes)  # 更新主题选择回调
+        self.computer_Button.bind("<ButtonRelease-1>", self.show_computer_Top)  # 电脑壁纸按钮回调
+        self.phone_Button.bind("<ButtonRelease-1>", self.show_phone_Top)  # 手机壁纸按钮回调
+
+    def setlayout(self):
+        """
+        组件布局
+        """
+        self.theme_Frame.pack()
+        self.type_frame.pack()
+
+        self.style_Label.pack(padx=10, side=RIGHT)
+        self.style_Combobox.pack(padx=10, side=RIGHT)
+
+        self.computer_Button.pack(padx=10, side=RIGHT)
+        self.phone_Button.pack(padx=10, side=RIGHT)
+
+    def update_themes(self, event):
+        """
+        更新全局主题
+        """
+        self.select_theme = self.style_Combobox.get()
+        self.theme_style.theme_use(self.select_theme)
+        self.style_Label.configure(text=self.select_theme)
+
+    def show_computer_Top(self, event):
+        """
+        显示电脑壁纸窗口
+        """
+        if not self.show_computer:
+            self.computer_Top = computer_wallpaper(master=self, title="电脑壁纸", iconphoto="./img/logo.png", minsize=(600, 600), resizable=(True, True))
+            self.computer_Top.protocol('WM_DELETE_WINDOW', self.close_computer_Top)  # 电脑壁纸窗口关闭回调
+            self.show_computer = True
+
+            self.iconify()  # 最小化主窗口
+
+    def close_computer_Top(self):
+        """
+        关闭电脑壁纸窗口,恢复标识
+        """
+        self.show_computer = False
+        self.computer_Top.destroy()  # 销毁电脑窗口
+
+        self.deiconify()  # 重新显示主窗口
+
+    def show_phone_Top(self, event):
+        """
+        显示手机壁纸窗口
+        """
+        if not self.show_phone:
+            self.phone_Top = phone_wallpaper(master=self, title="手机壁纸", iconphoto="./img/logo.png", minsize=(600, 600), resizable=(True, True))
+            self.phone_Top.protocol('WM_DELETE_WINDOW', self.close_phone_Top)  # 手机壁纸窗口关闭回调
+            self.show_phone = True
+
+            self.iconify()  # 最小化主窗口
+
+    def close_phone_Top(self):
+        """
+        关闭手机壁纸窗口,恢复标识
+        """
+        self.show_phone = False
+        self.phone_Top.destroy()  # 销毁手机窗口
+
+        self.deiconify()  # 重新显示主窗口
 
 
-
-竖屏：
-	分类：http://service.picasso.adesk.com/v1/vertical/category?limit=30&skip=30&adult=false&first=1&order=hot
-	分类下图片列表：http://service.picasso.adesk.com/v1/vertical/category/{上面分类ID4e4d610cdf714d}/vertical?limit={每页数量}&skip={跳过数量，0起}&adult=false&first=1&url=http://service.picasso.adesk.com/v1/vertical/category/4e4d610cdf714d2966000003/vertical&order=new
-	图片地址：   img 1080*1920      preview最大尺寸
-
-	最新：http://service.picasso.adesk.com/v1/vertical/vertical?limit={每页数量,默认16}&skip={跳过数量}&adult=false&first=1&url=http://service.picasso.adesk.com/v1/vertical/vertical&order=new
-	搜索：http://so.picasso.adesk.com/v1/search/vertical/resource/{搜索关键词}?limit={每页数量,默认16}&channel=default&skip={跳过数量}&adult=false&first=0&order=new
-"""
+if __name__ == '__main__':
+    root().mainloop()
