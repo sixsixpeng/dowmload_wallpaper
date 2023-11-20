@@ -1,6 +1,9 @@
 # -*- coding: UTF-8 -*-
 # 2023/11/19 17:34
-import loguru
+from os.path import isfile
+import sys
+import time
+from loguru import logger
 import requests
 import configparser
 import os
@@ -9,18 +12,45 @@ import threading
 
 class other_tool:
     @staticmethod
-    def get_logger() -> loguru.logger:
+    def get_logger() -> logger:
         """
         返回日志器
+        设置log,返回loger直接调用即可
+        logger.trace("'trace'级别日志,严重度值5")
+        logger.debug("'debug'级别日志,严重度值10")
+        logger.info("'info'级别日志,严重度值20")
+        logger.success("'success'级别日志,严重度值25")
+        logger.warning("'warning'级别日志,严重度值30")
+        logger.error("'error'级别日志,严重度值40")
+        logger.critical("'critical'级别日志,严重度值50")
         """
-        pass
+        log_format = "<level> {time:YYYY-MM-DD HH:mm:ss.ms} | {level} | ThreadID-{thread} | {module}.{function}:{line} | {message} </level>"
+        logger.remove()  # 先删除默认样式
+        logger.add(sys.stdout, level=10, format=log_format, colorize=True)  # 输出到控制台,并设置输出最低为5，自定义日志颜色
+
+        # 每天创建log文件,并设置最低输出为5
+        current_timestamp = time.time()
+        format_time = time.localtime(current_timestamp)
+        # file_name = f"./log/{time.strftime('%Y%m%d', format_time)}.log"
+        logger.add("./log/run.log", rotation='00:00', level=5)
+        return logger
 
     @staticmethod
     def get_configparser():
         """
         返回配置文件记录器
         """
-        pass
+        configer = configparser.ConfigParser()
+
+        if isfile("./config.ini"):
+            configer.read('./config.ini')
+        else:
+            configer.add_section("main")
+            configer.set("main", "style", "cyborg")
+
+            with open('config.ini', 'w') as w_ini:  # 将修改后的配置数据写回到文件中
+                configer.write(w_ini)
+        return configer
 
 
 class multi_threaded_download:

@@ -3,22 +3,28 @@
 from ttkbootstrap import Window, Combobox, Style, Label, RIGHT, Frame, Button, Checkbutton, PhotoImage as tkPhotoImage
 from PIL.ImageTk import PhotoImage
 from PIL import Image
+
+import tool
 from mobile_phone import phone_wallpaper
 from computer import computer_wallpaper
-import os
+
+configer = tool.other_tool.get_configparser()
+logger = tool.other_tool.get_logger()
 
 
 class root(Window):
     def __init__(self):
         super().__init__()
+
+        self.theme_style = Style()
+        self.select_theme = configer.get("main", "style")
+        self.show_computer = False
+        self.show_phone = False
+
         self.windows_init()
         self.setupUI()
         self.setlayout()
         self.setCallback()
-
-        self.theme_style = Style()
-        self.show_computer = False
-        self.show_phone = False
 
     def windows_init(self):
         """
@@ -38,10 +44,12 @@ class root(Window):
         self.type_frame = Frame(self)
 
         # 选择主题区域---------------------------------------------------
-        self.theme_names = Style().theme_names()
-        self.style_Label = Label(self.theme_Frame, text=self.theme_names[0], font="-size 24 -weight bold")
+        self.theme_names = Style().theme_names()  # ['cosmo', 'flatly', 'litera', 'minty', 'lumen', 'sandstone', 'yeti', 'pulse', 'united', 'morph', 'journal', 'darkly', 'superhero', 'solar', 'cyborg', 'vapor', 'simplex', 'cerculean']
+        self.style_Label = Label(self.theme_Frame, text=self.theme_names[14], font="-size 24 -weight bold")
         self.style_Combobox = Combobox(self.theme_Frame, state="readonly", values=self.theme_names)
-        self.style_Combobox.current(0)
+        # 设置默认主题
+        self.style_Combobox.current(14)
+        self.theme_style.theme_use(self.select_theme)
 
         # 选择壁纸类型区域-----------------------------------------------
         computer_image = Image.open("./img/computer.png")
@@ -85,6 +93,11 @@ class root(Window):
         self.select_theme = self.style_Combobox.get()
         self.theme_style.theme_use(self.select_theme)
         self.style_Label.configure(text=self.select_theme)
+
+        # 更新配置
+        configer.set("main", "style", self.select_theme)
+        with open('config.ini', 'w') as w_ini:  # 将修改后的配置数据写回到文件中
+            configer.write(w_ini)
 
     def show_computer_Top(self, event):
         """
