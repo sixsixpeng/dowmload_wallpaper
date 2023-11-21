@@ -75,31 +75,53 @@ class multi_threaded_download:
 
 
 class computer_tool:
+    def __init__(self):
+        self.logger = other_tool.get_logger()
 
-    @staticmethod
-    def get_class() -> list:
+    def get_class(self):
         """
         请求并处理后返回手机图片对应分类
-        竖屏：
-            分类：http://service.picasso.adesk.com/v1/vertical/category?limit=30&skip=30&adult=false&first=1&order=hot
-            分类下图片列表：http://service.picasso.adesk.com/v1/vertical/category/{上面分类ID4e4d610cdf714d}/vertical?limit={每页数量}&skip={跳过数量，0起}&adult=false&first=1&url=http://service.picasso.adesk.com/v1/vertical/category/4e4d610cdf714d2966000003/vertical&order=new
-            图片地址：   img 1080*1920      preview最大尺寸
+        横屏：
 
-            最新：http://service.picasso.adesk.com/v1/vertical/vertical?limit={每页数量,默认16}&skip={跳过数量}&adult=false&first=1&url=http://service.picasso.adesk.com/v1/vertical/vertical&order=new
-            搜索：http://so.picasso.adesk.com/v1/search/vertical/resource/{搜索关键词}?limit={每页数量,默认16}&channel=default&skip={跳过数量}&adult=false&first=0&order=new
+            分类下地址分页获取：
+            壁纸地址：取上面返回地址data信息中的几个不同img尺寸，其中url是最大的4K
+
         """
-        pass
+        class_url = "http://wallpaper.apc.360.cn/index.php?c=WallPaper&a=getAllCategoriesV2&from=360chrome&adult=false&first=1&order=hot"
+        response = requests.get(class_url).json()
+        self.logger.info(f"电脑壁纸请求分类结果:{response}")
 
-    @staticmethod
-    def get_page_img(class_id: str, pageNo: int, page_sum):
+        class_list = [[class_info["id"], class_info["name"]] for class_info in response["data"]]
+        self.logger.info(f"截取分类id和名字列表:{class_list}")
+
+        return class_list
+
+    def get_page_img(self, class_id: str, pageNo: int, page_sum: int = 2):
         """
         根据类别id和页码获取对应分页所有图片地址
         :param class_id: 分类id
         :param pageNo: 页码
         :param page_sum: 单页图片数
-        :return: 返回图片信息
+        :return: 返回分页图片信息
         """
-        pass
+        class_page_url = f"http://wallpaper.apc.360.cn/index.php?c=WallPaper&a=getAppsByCategory&cid={class_id}&start={page_sum * pageNo}&count={page_sum}&from=360chrome"
+        response = requests.get(class_page_url).json()
+        self.logger.info(f"分类ID:{class_id},每页{page_sum}张,第{pageNo}页请求结果:{response}")
+
+        img_list = [
+            {
+                "img_tag": f"{img_info['utag']}_{img_info['class_id']}_{img_info['id']}".replace(" ", "_"),
+                "img_1920_1080": img_info["url"],
+                "img_1600_900": img_info["img_1600_900"],
+                "img_1440_900": img_info["img_1440_900"],
+                "img_1366_768": img_info["img_1366_768"],
+                "img_1280_800": img_info["img_1280_800"],
+                "img_1280_1024": img_info["img_1280_1024"],
+                "img_1024_768": img_info["img_1024_768"],
+            } for img_info in response["data"]]
+
+        self.logger.info(f"截取分类ID:{class_id},每页{page_sum}张,第{pageNo}页结果:{img_list}")
+        return img_list
 
     @staticmethod
     def get_new(*arg, **kwargs) -> list:
@@ -127,10 +149,13 @@ class phone_tool:
     def computer_get_class() -> list:
         """
         请求并处理后返回电脑图片对应分类
-        横屏：
-        分类：http://wallpaper.apc.360.cn/index.php?c=WallPaper&a=getAllCategoriesV2&from=360chrome&adult=false&first=1&order=hot
-        分类下地址分页获取：http://wallpaper.apc.360.cn/index.php?c=WallPaper&a=getAppsByCategory&cid={取上面分类id}&start={从0起累加壁纸数}&count={获取的本页壁纸总数，默认16}&from=360chrome
-        壁纸地址：取上面返回地址data信息中的几个不同img尺寸，其中url是最大的4K
+        竖屏：
+            分类：http://service.picasso.adesk.com/v1/vertical/category?limit=30&skip=30&adult=false&first=1&order=hot
+            分类下图片列表：http://service.picasso.adesk.com/v1/vertical/category/{上面分类ID4e4d610cdf714d}/vertical?limit={每页数量}&skip={跳过数量，0起}&adult=false&first=1&url=http://service.picasso.adesk.com/v1/vertical/category/4e4d610cdf714d2966000003/vertical&order=new
+            图片地址：   img 1080*1920      preview最大尺寸
+
+            最新：http://service.picasso.adesk.com/v1/vertical/vertical?limit={每页数量,默认16}&skip={跳过数量}&adult=false&first=1&url=http://service.picasso.adesk.com/v1/vertical/vertical&order=new
+            搜索：http://so.picasso.adesk.com/v1/search/vertical/resource/{搜索关键词}?limit={每页数量,默认16}&channel=default&skip={跳过数量}&adult=false&first=0&order=new
         """
         pass
 
@@ -147,4 +172,5 @@ class phone_tool:
 
 
 if __name__ == '__main__':
-    pass
+    comp = computer_tool()
+    comp.get_page_img("6", 1, 3)
