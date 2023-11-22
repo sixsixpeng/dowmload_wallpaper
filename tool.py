@@ -19,8 +19,8 @@ class Balloon:
     def __init__(self,
                  widget,
                  text: str = "",
-                 fg="black",
-                 bg="SkyBlue",
+                 fg="white",
+                 bg="blue",
                  justify: Literal["left", "center", "right"] = "left",
                  anchor: Literal["nw", "n", "ne", "w", "center", "e", "sw", "s", "se"] = "center",
                  x_offset: int = 0,
@@ -33,17 +33,18 @@ class Balloon:
                  *args,
                  **kwargs):
         """
-        导入Balloon类即可使用,传入master参数,建议为根窗口。
+        导入Balloon类即可使用,传入widget参数即需要显示提示的组件。
             :param widget: 要提示的组件
             :param text: 提示的文字信息
-            :param fg: 前景色
-            :param bg:背景色
+            :param fg: 前景色默认"black",由于使用了ttk皮肤实际颜色可能会不对应
+            :param bg:背景色,默认"SkyBlue",由于使用了ttk皮肤实际颜色可能会不对应
             :param justify:定义对齐方式,可选Literal["left", "center", "right"],默认为 "left"。
             :param anchor:文本或图像在背景内容区的位置,默认"w",可选Literal["nw", "n", "ne", "w", "center", "e", "sw", "s", "se"]
             :param x_offset: 显示提示左上角x坐标偏移量,>0向右,<0向左,默认0
             :param y_offset: 显示提示左上角y坐标偏移量,>0向下,默认有15的偏移量必须有偏移量否则当与鼠标处于同一位置会造成无法显示的问题
             :param show_width: 提示框宽度,以像素为单位,不更改字体缩放比例100%大概12个像素一个汉字
             :param alpha: 透明度,1.0表示不透明,0.0表示完全透明
+            :param delayed: 移动时更新延时以毫秒为单位
             :param follow: 提示跟随移动,设置Ture时鼠标在指定组件内移动时会一直跟随,False则只会在进入时显示就不再跟随显示
             :param topmost: 窗口置顶,在主窗口已经置顶时需要添加此参数
             :param args: 其他更多参数参考tkinter.Label可传入参数

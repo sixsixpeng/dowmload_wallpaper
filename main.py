@@ -4,12 +4,12 @@ from ttkbootstrap import Window, Combobox, Style, Label, RIGHT, Frame, Button, C
 from PIL.ImageTk import PhotoImage
 from PIL import Image
 
-import tool
+from tool import other_tool, Balloon
 from mobile_phone import phone_wallpaper
 from computer import computer_wallpaper
 
-configer = tool.other_tool.get_configparser()
-logger = tool.other_tool.get_logger()
+configer = other_tool.get_configparser()
+logger = other_tool.get_logger()
 
 
 class root(Window):
@@ -25,6 +25,7 @@ class root(Window):
         self.setupUI()
         self.setlayout()
         self.setCallback()
+        self.setBalloon()
 
     def windows_init(self):
         """
@@ -85,6 +86,14 @@ class root(Window):
 
         self.computer_Button.pack(padx=10, side=RIGHT)
         self.phone_Button.pack(padx=10, side=RIGHT)
+
+    def setBalloon(self):
+        """
+        设置组件提示气泡
+        """
+        Balloon(self.style_Combobox, "点击选择切换主题颜色")
+        Balloon(self.computer_Button, "点击选择电脑壁纸")
+        Balloon(self.phone_Button, "点击选择手机壁纸")
 
     def update_themes(self, event):
         """

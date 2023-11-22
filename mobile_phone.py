@@ -1,9 +1,12 @@
 # -*- coding: UTF-8 -*-
 # 2023/11/19 17:02
 from ttkbootstrap import Toplevel
+from tool import other_tool, Balloon, phone_tool
+
+logger = other_tool.get_logger()
 
 
-class phone_wallpaper(Toplevel):
+class phone_wallpaper(Toplevel, phone_tool):
     """
     水平壁纸
     """

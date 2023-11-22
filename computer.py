@@ -1,9 +1,12 @@
 # -*- coding: UTF-8 -*-
 # 2023/11/19 17:03
 from ttkbootstrap import Toplevel
+from tool import other_tool, Balloon, computer_tool
+
+logger = other_tool.get_logger()
 
 
-class computer_wallpaper(Toplevel):
+class computer_wallpaper(Toplevel, computer_tool):
     """
     电脑壁纸
     """
