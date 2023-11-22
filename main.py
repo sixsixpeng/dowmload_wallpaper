@@ -64,8 +64,6 @@ class root(Window):
         self.computer_Button = Button(self.type_frame, text="横屏壁纸", image=self.computer_image)
         self.phone_Button = Button(self.type_frame, text="竖屏壁纸", image=self.mobile_phone_image)
 
-        self.setlayout()
-
     def setCallback(self):
         """
         设置组件回调方法

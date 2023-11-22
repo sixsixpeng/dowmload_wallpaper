@@ -212,6 +212,38 @@ class other_tool:
                 configer.write(w_ini)
         return configer
 
+    @staticmethod
+    def adaptive_layout():
+        import tkinter as tk
+        from tkinter.ttk import Button
+
+        root = tk.Tk()
+
+        root.grid_rowconfigure(0, weight=1)
+        root.grid_columnconfigure(0, weight=1)
+
+        def wedget_layout(n: int):
+            row = 0
+            for column in range(30):
+                but = Button(root, text=f"{row}-{column}", command=lambda r1=row, r2=column: print(f"点击{r1}-{r2}"))  # 注意这里传值方法
+
+                if column % n == 0 and column != 0:
+                    row += 1
+
+                print(f"{row}---{column % n}")
+
+                but.grid(row=row, column=column % n, )
+
+            # 修改所有行列拉伸权重
+            for row_i in range(n):
+                root.rowconfigure(row_i, weight=1, uniform=1)
+            for colum_i in range(row):
+                root.columnconfigure(colum_i, weight=1, uniform=1)
+
+        wedget_layout(5)
+
+        root.mainloop()
+
 
 class multi_threaded_download:
     """
@@ -356,7 +388,7 @@ class phone_tool:
         :param page_num: 每页数量,默认16
         :param skip_sum: 跳过数量,为page_num的整数倍
         """
-        new_url = f"http://service.picasso.adesk.com/v1/vertical/vertical?limit={page_num}&skip={skip_sum}&adult=false&first=1&url=http://service.picasso.adesk.com/v1/vertical/vertical&order=new"
+        new_url = f"http://service.picasso.adesk.com/v1/vertical/vertical?limit={page_num}&skip={skip_sum}&adult=false&first=1&order=new"
         response = requests.get(new_url).json()
         self.logger.info(f"最新壁纸,每页{page_num}张,从{skip_sum}起当页请求结果:{response}")
 
@@ -372,6 +404,30 @@ class phone_tool:
         ]
 
         logger.info(f"最新壁纸,每页{page_num}张,从{skip_sum}起当页最终处理分类请求结果:{new_img_infolist}")
+        return new_img_infolist
+
+    def get_hot_img(self, page_num: int, skip_sum: int):
+        """
+        根据接口返回指定数量的最新壁纸
+        :param page_num: 每页数量,默认16
+        :param skip_sum: 跳过数量,为page_num的整数倍
+        """
+        new_url = f"http://service.picasso.adesk.com/v1/vertical/vertical?limit={page_num}&skip={skip_sum}&adult=false&first=1&order=hot"
+        response = requests.get(new_url).json()
+        self.logger.info(f"热门壁纸,每页{page_num}张,从{skip_sum}起当页请求结果:{response}")
+
+        new_img_infolist = [
+            {"img_name": f'{"_".join(img_info["tag"])}_{img_info["id"]}.jpg',
+             "img_info":
+                 {
+                     "thumb": img_info["thumb"],
+                     "img": img_info["img"],
+                     "preview": img_info["preview"]
+                 }
+             } for img_info in response["res"]["vertical"]
+        ]
+
+        logger.info(f"热门壁纸,每页{page_num}张,从{skip_sum}起当页最终处理分类请求结果:{new_img_infolist}")
         return new_img_infolist
 
     def get_search_img(self, keywords, page_num: int, skip_sum: int):

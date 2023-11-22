@@ -13,9 +13,12 @@ class computer_wallpaper(Toplevel, computer_tool):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+
         self.windows_init()
         self.setupUI()
         self.setlayout()
+        self.setCallback()
+        self.setBalloon()
 
     def windows_init(self):
         """
@@ -29,13 +32,23 @@ class computer_wallpaper(Toplevel, computer_tool):
         创建组件
         """
 
-        self.setlayout()
-
     def setlayout(self):
         """
         组件布局
         """
 
+        pass
+
+    def setCallback(self):
+        """
+        设置组件回调方法
+        """
+        pass
+
+    def setBalloon(self):
+        """
+        设置组件提示气泡
+        """
         pass
 
 
