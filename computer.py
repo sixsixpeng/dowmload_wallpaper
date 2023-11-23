@@ -1,6 +1,8 @@
 # -*- coding: UTF-8 -*-
 # 2023/11/19 17:03
-from ttkbootstrap import Toplevel
+from PIL import Image
+from PIL.ImageTk import PhotoImage as pil_PhotoImage
+from ttkbootstrap import Toplevel, Button, Frame
 from tool import other_tool, Balloon, computer_tool
 
 logger = other_tool.get_logger()
@@ -13,6 +15,7 @@ class computer_wallpaper(Toplevel, computer_tool):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        self.root = kwargs["master"]
 
         self.windows_init()
         self.setupUI()
@@ -31,13 +34,20 @@ class computer_wallpaper(Toplevel, computer_tool):
         """
         创建组件
         """
+        self.ribbon_frame = Frame()
+        # 搜索按钮
+        search_btn_img = Image.open("./img/search.png")
+        search_btn_img.thumbnail(size=(50, 50))
+        self.search_btn_img = pil_PhotoImage(search_btn_img)
+        self.search_btn = Button(self, image=self.search_btn_img)
 
     def setlayout(self):
         """
         组件布局
         """
+        self.search_btn.grid(row=0, column=0)
 
-        pass
+        self.update()
 
     def setCallback(self):
         """

@@ -1,6 +1,6 @@
 # -*- coding: UTF-8 -*-
 # 2023/11/16 13:14
-from ttkbootstrap import Window, Combobox, Style, Label, RIGHT, Frame, Button, Checkbutton, PhotoImage as tkPhotoImage
+from ttkbootstrap import Window, Combobox, Style, Label, RIGHT, Frame, Button, PhotoImage as tkPhotoImage
 from PIL.ImageTk import PhotoImage
 from PIL import Image
 

@@ -20,7 +20,7 @@ class Balloon:
                  widget,
                  text: str = "",
                  fg="white",
-                 bg="blue",
+                 bg="skyblue",
                  justify: Literal["left", "center", "right"] = "left",
                  anchor: Literal["nw", "n", "ne", "w", "center", "e", "sw", "s", "se"] = "center",
                  x_offset: int = 0,
@@ -84,7 +84,7 @@ class Balloon:
 
         self.updata_width()  # 显示前先更新宽度
 
-        self.top = Toplevel()
+        self.top = Toplevel(autostyle=False)
         self.top.attributes("-alpha", self.alpha)  # 透明度
         self.top.overrideredirect(True)  # 只保留窗口不要最小化关闭等
         self.top.attributes("-topmost", self.topmost)  # 置顶
@@ -104,6 +104,7 @@ class Balloon:
                         justify=self.justify,
                         anchor=self.anchor,
                         wraplength=self.width - 20,
+                        autostyle=False,
                         *self.args, **self.kwargs)
         balloon.pack(fill="both", expand=1, ipadx=10, ipady=5)  # ipadx要等于wraplength的一半
 
