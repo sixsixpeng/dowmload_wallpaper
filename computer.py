@@ -37,15 +37,22 @@ class computer_wallpaper(Toplevel, computer_tool):
         self.ribbon_frame = Frame()
         # 搜索按钮
         search_btn_img = Image.open("./img/search.png")
-        search_btn_img.thumbnail(size=(50, 50))
+        search_btn_img.thumbnail(size=(25,25))
         self.search_btn_img = pil_PhotoImage(search_btn_img)
-        self.search_btn = Button(self, image=self.search_btn_img)
+        self.search_btn = Button(self, image=self.search_btn_img, compound='bottom', text="搜搜")
+
+        class_downnload_btn_img = Image.open("./img/download.png")
+        class_downnload_btn_img.thumbnail(size=(25,25))
+        self.class_downnload_btn_img = pil_PhotoImage(class_downnload_btn_img)
+        self.class_downnload_btn = Button(self, image=self.class_downnload_btn_img, compound='bottom', text="梭哈")
 
     def setlayout(self):
         """
         组件布局
         """
-        self.search_btn.grid(row=0, column=0)
+        self.class_downnload_btn.grid(row=0, column=0, padx=5)
+        self.search_btn.grid(row=0, column=1, padx=5)
+
 
         self.update()
 

@@ -61,8 +61,8 @@ class root(Window):
         self.computer_image = PhotoImage(computer_image)
         self.mobile_phone_image = PhotoImage(mobile_phone_image)
         # 两个壁纸按钮选项
-        self.computer_Button = Button(self.type_frame, text="横屏壁纸", image=self.computer_image)
-        self.phone_Button = Button(self.type_frame, text="竖屏壁纸", image=self.mobile_phone_image)
+        self.computer_Button = Button(self.type_frame, text="横屏壁纸", image=self.computer_image, compound='bottom')
+        self.phone_Button = Button(self.type_frame, text="竖屏壁纸", image=self.mobile_phone_image, compound='bottom')
 
     def setCallback(self):
         """
