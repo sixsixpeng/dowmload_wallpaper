@@ -1,0 +1,95 @@
+# -*- coding: UTF-8 -*-
+# 2023/11/19 17:03
+from ttkbootstrap import Toplevel, Button, Frame, Label
+from tools.get_configer import my_configer
+from tools.get_logger import my_loger
+from tools.img_processing import set_pil_img
+from public_widget.class_frame import img_class_frame
+from computer.computer_tools import computer_tool
+
+
+configer = my_configer()
+logger = my_loger()
+
+
+class computer_wallpaper(Toplevel, computer_tool):
+    """
+    电脑壁纸
+    """
+
+    def __init__(self, *args, **kwargs):
+        Toplevel.__init__(self, *args, **kwargs)
+        computer_tool.__init__(self)
+        self.root = kwargs["master"]
+
+        self.windows_init()
+        self.setupUI()
+        self.setlayout()
+        self.setCallback()
+        self.setBalloon()
+
+    def windows_init(self):
+        """
+        窗口初始化配置
+        """
+        self.place_window_center()  # 窗口居中
+        # self.grab_set()  # 设置窗口为模态窗口
+        self.minsize(910, 800)
+
+    def setupUI(self):
+        """
+        创建组件
+        """
+        self.computer_frame = Frame(self)
+        self.btn_frame = Frame(self.computer_frame)
+
+        # 下载按钮
+        self.class_downnload_btn_img = set_pil_img("../img/download.png", (25, 25))
+        self.class_downnload_btn = Button(self.btn_frame, image=self.class_downnload_btn_img, text="梭哈", compound='bottom')
+
+        # 选择保存目录按钮
+        self.save_path_btn_img = set_pil_img("../img/set_save_path.png", (25, 25))
+        self.save_path_btn = Button(master=self.btn_frame, text="设置下载目录", image=self.save_path_btn_img, compound='bottom')
+
+        # 保存目录label
+        self.save_path_label = Label(self.btn_frame)
+
+        # 下载分类布局
+        self.img_class_frame = img_class_frame(cover_type="computer_cover", master=self.computer_frame, line_num=3, img_class_list=self.class_list)
+
+    def setlayout(self):
+        """
+        组件布局
+        """
+        self.computer_frame.place(relx=0, rely=0, relwidth=1, relheight=1)
+
+        self.btn_frame.place(relx=0, rely=0, relwidth=1, relheight=0.08)
+        self.img_class_frame.place(relx=0, rely=0.1, relwidth=1, relheight=0.94)
+
+        self.class_downnload_btn.pack(side="left", padx=0)
+        self.save_path_btn.pack(side="left", padx=5)
+        self.save_path_label.pack(side="left", padx=5)
+
+        self.update()
+
+    def setCallback(self):
+        """
+        设置组件回调方法
+        """
+        # 统一设置分类按钮回调
+        for class_btn in self.img_class_frame.class_btn_list:
+            class_btn.bind("<ButtonRelease-1>", self.class_button_clicked)
+
+    def setBalloon(self):
+        """
+        设置组件提示气泡
+        """
+        pass
+
+    def class_button_clicked(self, event):
+        button = event.widget
+        logger.info(f"点击了[{getattr(button, 'class_name')}]按钮, id:{getattr(button, 'class_id')}")
+
+
+if __name__ == '__main__':
+    pass

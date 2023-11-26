@@ -1,15 +1,17 @@
 # -*- coding: UTF-8 -*-
 # 2023/11/16 13:14
 from ttkbootstrap import Window, Combobox, Style, Label, RIGHT, Frame, Button, PhotoImage as tkPhotoImage
-from PIL.ImageTk import PhotoImage
+from ttkbootstrap.tooltip import ToolTip
+from PIL.ImageTk import PhotoImage as pil_PhotoImage
 from PIL import Image
 
-from tool import other_tool, Balloon
-from mobile_phone import phone_wallpaper
-from computer import computer_wallpaper
+from phone.main import phone_wallpaper
+from computer.main import computer_wallpaper
+from tools.get_configer import my_configer
+from tools.get_logger import my_loger
 
-configer = other_tool.get_configparser()
-logger = other_tool.get_logger()
+configer = my_configer()
+logger = my_loger()
 
 
 class root(Window):
@@ -17,7 +19,7 @@ class root(Window):
         super().__init__()
 
         self.theme_style = Style()
-        self.select_theme = configer.get("main", "style")
+        self.select_theme = configer.get_config("main", "style")
         self.show_computer = False
         self.show_phone = False
 
@@ -35,7 +37,7 @@ class root(Window):
         self.title("壁纸自由")
         self.resizable(False, False)
         self.place_window_center()  # 窗口居中,忽略标题栏高度
-        self.iconphoto(True, tkPhotoImage(file="./img/logo.png"))
+        self.iconphoto(True, tkPhotoImage(file="img/logo.png"))
 
     def setupUI(self):
         """
@@ -53,13 +55,13 @@ class root(Window):
         self.theme_style.theme_use(self.select_theme)
 
         # 选择壁纸类型区域-----------------------------------------------
-        computer_image = Image.open("./img/computer.png")
-        mobile_phone_image = Image.open("./img/mobile_phone.png")
+        computer_image = Image.open("img/computer.png")
+        mobile_phone_image = Image.open("img/mobile_phone.png")
         # 修改壁纸尺寸
         computer_image.thumbnail(size=(256, 256))
         mobile_phone_image.thumbnail(size=(256, 256))
-        self.computer_image = PhotoImage(computer_image)
-        self.mobile_phone_image = PhotoImage(mobile_phone_image)
+        self.computer_image = pil_PhotoImage(computer_image)
+        self.mobile_phone_image = pil_PhotoImage(mobile_phone_image)
         # 两个壁纸按钮选项
         self.computer_Button = Button(self.type_frame, text="横屏壁纸", image=self.computer_image, compound='bottom')
         self.phone_Button = Button(self.type_frame, text="竖屏壁纸", image=self.mobile_phone_image, compound='bottom')
@@ -89,9 +91,9 @@ class root(Window):
         """
         设置组件提示气泡
         """
-        Balloon(self.style_Combobox, "点击选择切换主题颜色")
-        Balloon(self.computer_Button, "点击选择电脑壁纸")
-        Balloon(self.phone_Button, "点击选择手机壁纸")
+        ToolTip(self.style_Combobox, text="点击选择切换主题颜色")
+        ToolTip(self.computer_Button, "点击选择电脑壁纸")
+        ToolTip(self.phone_Button, "点击选择手机壁纸")
 
     def update_themes(self, event):
         """
@@ -101,17 +103,15 @@ class root(Window):
         self.theme_style.theme_use(self.select_theme)
         self.style_Label.configure(text=self.select_theme)
 
-        # 更新配置
-        configer.set("main", "style", self.select_theme)
-        with open('config.ini', 'w') as w_ini:  # 将修改后的配置数据写回到文件中
-            configer.write(w_ini)
+        # 更新配置,方法自动保存配置
+        configer.set_config("main", "style", self.select_theme)
 
     def show_computer_Top(self, event):
         """
         显示电脑壁纸窗口
         """
         if not self.show_computer:
-            self.computer_Top = computer_wallpaper(master=self, title="电脑壁纸", iconphoto="./img/logo.png", minsize=(600, 600), resizable=(True, True))
+            self.computer_Top = computer_wallpaper(master=self, title="电脑壁纸", iconphoto="./img/btn_img/logo.png", minsize=(600, 600), resizable=(False, False))
             self.computer_Top.protocol('WM_DELETE_WINDOW', self.close_computer_Top)  # 电脑壁纸窗口关闭回调
             self.show_computer = True
 
@@ -131,7 +131,7 @@ class root(Window):
         显示手机壁纸窗口
         """
         if not self.show_phone:
-            self.phone_Top = phone_wallpaper(master=self, title="手机壁纸", iconphoto="./img/logo.png", minsize=(600, 600), resizable=(True, True))
+            self.phone_Top = phone_wallpaper(master=self, title="手机壁纸", iconphoto="./img/btn_img/logo.png", minsize=(600, 600), resizable=(True, True))
             self.phone_Top.protocol('WM_DELETE_WINDOW', self.close_phone_Top)  # 手机壁纸窗口关闭回调
             self.show_phone = True
 
