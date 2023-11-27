@@ -3,8 +3,8 @@
 from ttkbootstrap import Toplevel, Button, Frame, Label
 from tools.get_configer import my_configer
 from tools.get_logger import my_loger
-from tools.img_processing import set_pil_img
-from public_widget.class_frame import img_class_frame
+from tools.img_tool import set_pil_img
+from public_widget.class_scrolledframe import img_class_frame
 from computer.computer_tools import computer_tool
 
 
@@ -44,11 +44,11 @@ class computer_wallpaper(Toplevel, computer_tool):
         self.btn_frame = Frame(self.computer_frame)
 
         # 下载按钮
-        self.class_downnload_btn_img = set_pil_img("../img/download.png", (25, 25))
+        self.class_downnload_btn_img = set_pil_img("./img/download.png", (25, 25))
         self.class_downnload_btn = Button(self.btn_frame, image=self.class_downnload_btn_img, text="梭哈", compound='bottom')
 
         # 选择保存目录按钮
-        self.save_path_btn_img = set_pil_img("../img/set_save_path.png", (25, 25))
+        self.save_path_btn_img = set_pil_img("./img/set_save_path.png", (25, 25))
         self.save_path_btn = Button(master=self.btn_frame, text="设置下载目录", image=self.save_path_btn_img, compound='bottom')
 
         # 保存目录label

@@ -26,8 +26,8 @@ class phone_tool:
         self.class_list = [[class_info["id"], class_info["name"], class_info["cover"]] for class_info in response["res"]["category"]]
 
         # 判断目录是否存在
-        if not os.path.exists("../cache/phone_cover"):
-            os.mkdir("../cache/phone_cover")
+        if not os.path.exists("./cache/phone_cover"):
+            os.mkdir("./cache/phone_cover")
 
         for class_info in self.class_list:
             if not os.path.isfile(f"./cache/phone_cover/{class_info[0]}.jpg"):

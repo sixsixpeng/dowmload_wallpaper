@@ -40,7 +40,7 @@ class img_class_frame(ScrolledFrame):
         for column in range(len(self.img_class_list)):
             class_info = self.img_class_list[column]
 
-            button_image = Image.open(f"../cache/{self.cover_type}_cover/{self.img_class_list[column][0]}.jpg")
+            button_image = Image.open(f"./cache/{self.cover_type}/{self.img_class_list[column][0]}.jpg")
             button_image.thumbnail(size=(256, 192))
             button_image = pil_PhotoImage(button_image)
 

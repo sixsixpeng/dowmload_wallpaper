@@ -2,8 +2,8 @@
 # 2023/11/19 17:02
 
 from ttkbootstrap import Toplevel, Button, Frame
-from tools.img_processing import set_pil_img
-from public_widget.class_frame import img_class_frame
+from tools.img_tool import set_pil_img
+from public_widget.class_scrolledframe import img_class_frame
 from phone.phone_tools import phone_tool
 from tools.get_configer import my_configer
 from tools.get_logger import my_loger
@@ -44,23 +44,23 @@ class phone_wallpaper(Toplevel, phone_tool):
         self.btn_frame = Frame(self.phone_frame)
 
         # 热门
-        self.hot_btn_img = set_pil_img("../img/hot.png", (25, 25))
+        self.hot_btn_img = set_pil_img("./img/hot.png", (25, 25))
         self.hot_btn = Button(self.btn_frame, image=self.hot_btn_img, compound='bottom', text="热门")
 
         # 最新
-        self.new_btn_img = set_pil_img("../img/new.png", (25, 25))
+        self.new_btn_img = set_pil_img("./img/new.png", (25, 25))
         self.new_btn = Button(self.btn_frame, image=self.new_btn_img, compound='bottom', text="最新")
 
         # 搜索按钮
-        self.search_btn_img = set_pil_img("../img/Search.png", (25, 25))
+        self.search_btn_img = set_pil_img("./img/Search.png", (25, 25))
         self.search_btn = Button(self.btn_frame, image=self.search_btn_img, compound='bottom', text="搜搜")
 
         # 下载按钮
-        self.class_downnload_btn_img = set_pil_img("../img/download.png", (25, 25))
+        self.class_downnload_btn_img = set_pil_img("./img/download.png", (25, 25))
         self.class_downnload_btn = Button(self.btn_frame, image=self.class_downnload_btn_img, text="梭哈", compound='bottom')
 
         # 选择保存目录按钮
-        self.save_path_btn_img = set_pil_img("../img/set_save_path.png", (25, 25))
+        self.save_path_btn_img = set_pil_img("./img/set_save_path.png", (25, 25))
         self.save_path_btn = Button(master=self.btn_frame, text="设置下载目录", image=self.save_path_btn_img, compound='bottom')
 
         # 下载分类布局

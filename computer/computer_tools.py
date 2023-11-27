@@ -25,11 +25,11 @@ class computer_tool:
         self.class_list = [[class_info["id"], class_info["name"]] for class_info in response["data"]]
 
         # 判断目录是否存在
-        if not os.path.exists("../img/computer_cover"):
-            os.mkdir("../img/computer_cover")
+        if not os.path.exists("./cache/computer_cover"):
+            os.mkdir("./cache/computer_cover")
 
         for class_info in self.class_list:
-            if not os.path.isfile(f"./img/computer_cover/{class_info[0]}.jpg"):
+            if not os.path.isfile(f"./cache/computer_cover/{class_info[0]}.jpg"):
                 class_page_url = f"http://wallpaper.apc.360.cn/index.php?c=WallPaper&a=getAppsByCategory&cid={class_info[0]}&start=0&count=1&from=360chrome"
                 class_info_response = requests.get(class_page_url).json()
                 logger.info(f"获取{class_info}首张图请求结果:{class_info_response}")
@@ -49,7 +49,7 @@ class computer_tool:
         r = requests.get(cover_img_url)
         response = r.content
 
-        with open(f"./img/computer_cover/{class_info[0]}.jpg", "wb") as f:
+        with open(f"./cache/computer_cover/{class_info[0]}.jpg", "wb") as f:
             f.write(response)
 
         r.close()
