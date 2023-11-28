@@ -7,7 +7,6 @@ from tools.img_tool import set_pil_img
 from public_widget.class_scrolledframe import img_class_frame
 from computer.computer_tools import computer_tool
 
-
 configer = my_configer()
 logger = my_loger()
 
@@ -55,7 +54,10 @@ class computer_wallpaper(Toplevel, computer_tool):
         self.save_path_label = Label(self.btn_frame)
 
         # 下载分类布局
-        self.img_class_frame = img_class_frame(cover_type="computer_cover", master=self.computer_frame, line_num=3, img_class_list=self.class_list)
+        self.img_class_frame = img_class_frame(cover_type="computer_cover",
+                                               master=self.computer_frame,
+                                               line_num=3,
+                                               class_id_cover_url_name_save_path_list=self.class_id_cover_url_name_save_path_list)
 
     def setlayout(self):
         """

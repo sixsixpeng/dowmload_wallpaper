@@ -9,38 +9,39 @@ from tools.get_logger import my_loger
 configer = my_configer()
 logger = my_loger()
 
+
 class computer_tool:
     def __init__(self):
         self.get_class()
 
     def get_class(self):
         """
-        请求并处理后返回手机图片对应分类id和名称,后根据获取的分类获取每个分类下第一张图的最小尺寸做为封面图返回
-        返回
+        获取分类,并获取分类页下首张图作为封面,全部存到self.class_id_cover_url_name_save_path_list
         """
         class_url = "http://wallpaper.apc.360.cn/index.php?c=WallPaper&a=getAllCategoriesV2&from=360chrome&adult=false&first=1&order=hot"
         response = requests.get(class_url).json()
         logger.info(f"电脑壁纸请求分类结果:{response}")
         # 截取id和名字
-        self.class_list = [[class_info["id"], class_info["name"]] for class_info in response["data"]]
+        self.class_id_name_list = [[class_info["id"], class_info["name"]] for class_info in response["data"]]
 
         # 判断目录是否存在
         if not os.path.exists("./cache/computer_cover"):
             os.mkdir("./cache/computer_cover")
 
-        for class_info in self.class_list:
-            if not os.path.isfile(f"./cache/computer_cover/{class_info[0]}.jpg"):
-                class_page_url = f"http://wallpaper.apc.360.cn/index.php?c=WallPaper&a=getAppsByCategory&cid={class_info[0]}&start=0&count=1&from=360chrome"
-                class_info_response = requests.get(class_page_url).json()
-                logger.info(f"获取{class_info}首张图请求结果:{class_info_response}")
+        # 遍历获取所有分类的id 封面图 分类名
 
-                cover_img_url = class_info_response["data"][0]["img_1024_768"]
-                logger.info(f"获取{class_info}首张图url:{cover_img_url}")
+        # 包含待下载的分类[id, cover_img_url, name]的二元数组
+        self.class_id_cover_url_name_save_path_list = list()
+        for class_id_name in self.class_id_name_list:
+            class_cover_img_save_path = f"./cache/computer_cover/{class_id_name[0]}.jpg"
+            class_page_url = f"http://wallpaper.apc.360.cn/index.php?c=WallPaper&a=getAppsByCategory&cid={class_id_name[0]}&start=0&count=1&from=360chrome"
+            class_page_response = requests.get(class_page_url).json()
+            logger.info(f"获取{class_id_name}首张图单页页请求结果:{class_page_response}")
 
-                self.save_img_class(class_info, cover_img_url)
+            class_cover_img_url = class_page_response["data"][0]["img_1024_768"]
+            logger.info(f"获取{class_id_name}封面图url:{class_cover_img_url}")
 
-            else:
-                logger.info(f"{class_info} 封面图已经缓存,跳过。")
+            self.class_id_cover_url_name_save_path_list.append([class_id_name[0], class_cover_img_url, class_id_name[1], class_cover_img_save_path])
 
     def save_img_class(self, class_info, cover_img_url):
         """

@@ -5,8 +5,8 @@ import requests
 from tools.get_configer import my_configer
 from tools.get_logger import my_loger
 
-configer = my_configer()
-logger = my_loger()
+configer = my_configer().configer
+loger = my_loger().loger
 
 
 class phone_tool:
@@ -21,7 +21,7 @@ class phone_tool:
         """
         class_url = "http://service.picasso.adesk.com/v1/vertical/category?limit=30&skip=30&adult=false&first=1&order=hot"
         response = requests.get(class_url).json()
-        logger.info(f"手机壁纸请求分类结果:{response}")
+        loger.info(f"手机壁纸请求分类结果:{response}")
         # 截取id和名字
         self.class_list = [[class_info["id"], class_info["name"], class_info["cover"]] for class_info in response["res"]["category"]]
 
@@ -36,10 +36,10 @@ class phone_tool:
                     with open(f"./cache/phone_cover/{class_info[0]}.jpg", "wb") as f:
                         f.write(response)
 
-                    logger.info(f"{class_info}封面图保存成功")
+                    loger.info(f"{class_info}封面图保存成功")
 
             else:
-                logger.info(f"{class_info} 封面图已经缓存,跳过。")
+                loger.info(f"{class_info} 封面图已经缓存,跳过。")
 
     def get_page_img(self, class_id: str, page_num: int, skip_sum: int):
         """
@@ -52,7 +52,7 @@ class phone_tool:
         class_page_url = f"http://service.picasso.adesk.com/v1/vertical/category/{class_id}/vertical?limit={page_num}&skip={skip_sum}&adult=false&first=1&url=http://service.picasso.adesk.com/v1/vertical/category/4e4d610cdf714d2966000003/vertical&order=new"
 
         response = requests.get(class_page_url).json()
-        logger.info(f"分类ID:{class_id},每页{page_num}张,从{skip_sum}起当页请求结果:{response}")
+        loger.info(f"分类ID:{class_id},每页{page_num}张,从{skip_sum}起当页请求结果:{response}")
 
         page_img_infolist = [
             {"img_name": f'{"_".join(img_info["tag"])}_{img_info["id"]}.jpg',
@@ -65,7 +65,7 @@ class phone_tool:
              } for img_info in response["res"]["vertical"]
         ]
 
-        logger.info(f"分类ID:{class_id},每页{page_num}张,从{skip_sum}起当页最终处理分类请求结果:{page_img_infolist}")
+        loger.info(f"分类ID:{class_id},每页{page_num}张,从{skip_sum}起当页最终处理分类请求结果:{page_img_infolist}")
 
         return page_img_infolist
 
@@ -77,7 +77,7 @@ class phone_tool:
         """
         new_url = f"http://service.picasso.adesk.com/v1/vertical/vertical?limit={page_num}&skip={skip_sum}&adult=false&first=1&order=new"
         response = requests.get(new_url).json()
-        logger.info(f"最新壁纸,每页{page_num}张,从{skip_sum}起当页请求结果:{response}")
+        loger.info(f"最新壁纸,每页{page_num}张,从{skip_sum}起当页请求结果:{response}")
 
         new_img_infolist = [
             {"img_name": f'{"_".join(img_info["tag"])}_{img_info["id"]}.jpg',
@@ -90,7 +90,7 @@ class phone_tool:
              } for img_info in response["res"]["vertical"]
         ]
 
-        logger.info(f"最新壁纸,每页{page_num}张,从{skip_sum}起当页最终处理分类请求结果:{new_img_infolist}")
+        loger.info(f"最新壁纸,每页{page_num}张,从{skip_sum}起当页最终处理分类请求结果:{new_img_infolist}")
         return new_img_infolist
 
     def get_hot_img(self, page_num: int, skip_sum: int):
@@ -101,7 +101,7 @@ class phone_tool:
         """
         new_url = f"http://service.picasso.adesk.com/v1/vertical/vertical?limit={page_num}&skip={skip_sum}&adult=false&first=1&order=hot"
         response = requests.get(new_url).json()
-        logger.info(f"热门壁纸,每页{page_num}张,从{skip_sum}起当页请求结果:{response}")
+        loger.info(f"热门壁纸,每页{page_num}张,从{skip_sum}起当页请求结果:{response}")
 
         new_img_infolist = [
             {"img_name": f'{"_".join(img_info["tag"])}_{img_info["id"]}.jpg',
@@ -114,7 +114,7 @@ class phone_tool:
              } for img_info in response["res"]["vertical"]
         ]
 
-        logger.info(f"热门壁纸,每页{page_num}张,从{skip_sum}起当页最终处理分类请求结果:{new_img_infolist}")
+        loger.info(f"热门壁纸,每页{page_num}张,从{skip_sum}起当页最终处理分类请求结果:{new_img_infolist}")
         return new_img_infolist
 
     def get_search_img(self, keywords, page_num: int, skip_sum: int):
@@ -127,7 +127,7 @@ class phone_tool:
         """
         search_url = f"http://so.picasso.adesk.com/v1/search/vertical/resource/{keywords}?limit={page_num}&channel=default&skip={skip_sum}&adult=false&first=0&order=new"
         response = requests.get(search_url).json()
-        logger.info(f"搜索壁纸关键字:{keywords},每页{page_num}张,从{skip_sum}起当页请求结果:{response}")
+        loger.info(f"搜索壁纸关键字:{keywords},每页{page_num}张,从{skip_sum}起当页请求结果:{response}")
 
         search_img_infolist = [
             {"img_name": f'{"_".join(img_info["tag"])}_{img_info["id"]}.jpg',
@@ -140,5 +140,5 @@ class phone_tool:
              } for img_info in response["res"]["vertical"]
         ]
 
-        logger.info(f"搜索壁纸关键字:{keywords},每页{page_num}张,从{skip_sum}起当页最终处理分类请求结果:{search_img_infolist}")
+        loger.info(f"搜索壁纸关键字:{keywords},每页{page_num}张,从{skip_sum}起当页最终处理分类请求结果:{search_img_infolist}")
         return search_img_infolist

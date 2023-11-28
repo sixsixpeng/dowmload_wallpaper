@@ -8,8 +8,8 @@ from phone.phone_tools import phone_tool
 from tools.get_configer import my_configer
 from tools.get_logger import my_loger
 
-configer = my_configer()
-logger = my_loger()
+configer = my_configer().configer
+loger = my_loger().loger
 
 
 class phone_wallpaper(Toplevel, phone_tool):
