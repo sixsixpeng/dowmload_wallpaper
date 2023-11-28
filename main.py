@@ -5,8 +5,8 @@ from ttkbootstrap.tooltip import ToolTip
 from PIL.ImageTk import PhotoImage as pil_PhotoImage
 from PIL import Image
 
-from phone.main import phone_wallpaper
-from computer.main import computer_wallpaper
+from phone.phone_top import phone_wallpaper
+from computer.computer_top import computer_wallpaper
 from tools.get_configer import my_configer
 from tools.get_logger import my_loger
 

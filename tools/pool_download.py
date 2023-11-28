@@ -28,12 +28,12 @@ class thread_pool_download:
         # TODO:考虑通过yield来实现回调缓存更新.  通过传入g.send来实现后半部分更新
         """
         def generate():
-        i = 0
-        while i < 5:
-            print("我在这。。")
-            xx = yield i  # 注意，python程序，碰到=，都是先从右往左执行
-            print(xx)
-            i += 1
+            i = 0
+            while i < 5:
+                print("我在这。。")
+                xx = yield i  # 注意，python程序，碰到=，都是先从右往左执行
+                print(xx)
+                i += 1
         
         g = generate()
         
@@ -62,9 +62,6 @@ class thread_pool_download:
 
         # 任务完成回调
         self.callback_obj()
-
-
-
 
     def future_call_back(self, task_future):
         try:
