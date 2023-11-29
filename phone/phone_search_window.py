@@ -4,8 +4,8 @@ from ttkbootstrap import Toplevel
 from tools.get_configer import my_configer
 from tools.get_logger import my_loger
 
-configer = my_configer().configer
-loger = my_loger().loger
+configer = my_configer()
+loger = my_loger()
 
 class phone_search_window(Toplevel):
     """

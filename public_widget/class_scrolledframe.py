@@ -12,8 +12,8 @@ from tools.img_tool import set_pil_img
 from tools.get_configer import my_configer
 from tools.get_logger import my_loger
 
-configer = my_configer().configer
-loger = my_loger().loger
+configer = my_configer()
+loger = my_loger()
 
 
 class img_class_frame(ScrolledFrame):

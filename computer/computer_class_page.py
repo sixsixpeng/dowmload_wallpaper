@@ -1,7 +1,11 @@
 # -*- coding: UTF-8 -*-
 # 2023/11/26 23:41
 from ttkbootstrap import Toplevel
+from tools.get_configer import my_configer
+from tools.get_logger import my_loger
 
+configer = my_configer()
+loger = my_loger()
 
 class computer_class_page(Toplevel):
     """

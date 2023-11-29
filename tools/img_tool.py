@@ -2,7 +2,11 @@
 # 2023/11/26 23:29
 from PIL import Image
 from PIL.ImageTk import PhotoImage as pil_PhotoImage
+from tools.get_configer import my_configer
+from tools.get_logger import my_loger
 
+configer = my_configer()
+loger = my_loger()
 
 def set_pil_img(image_path: str, size: tuple):
     """

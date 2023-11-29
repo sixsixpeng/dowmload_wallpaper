@@ -6,19 +6,20 @@ import os
 
 class my_configer:
     def __init__(self):
-        self.configer = configparser.ConfigParser()
         self.set_init_config()
 
     def set_init_config(self):
         """
         设置默认配置
         """
+        self.configer = configparser.ConfigParser()
+
         if not os.path.isfile("../config.ini"):
             self.configer.add_section("main")
             self.configer.add_section("computer")
             self.configer.add_section("phone")
 
-            # 设置单独值
+            # 设置默认值
             self.configer.set("main", "style", "cyborg")
 
             self.save_config()

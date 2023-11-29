@@ -10,8 +10,8 @@ from tkinter import messagebox, Button
 from tools.get_configer import my_configer
 from tools.get_logger import my_loger
 
-configer = my_configer().configer
-loger = my_loger().loger
+configer = my_configer()
+loger = my_loger()
 
 
 class thread_pool_download_cover:
@@ -85,7 +85,7 @@ class thread_pool_download_cover:
     @retry(tries=5)
     def download_img(self, url: str, save_path: str) -> None:
         """
-        根据传入的图片地址,进行下载\
+        根据传入的图片地址,进行下载
         :param self:
         :param url: 图片url
         :param save_path: 保存路径

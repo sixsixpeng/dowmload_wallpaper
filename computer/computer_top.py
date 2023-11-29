@@ -1,14 +1,14 @@
 # -*- coding: UTF-8 -*-
 # 2023/11/19 17:03
 from ttkbootstrap import Toplevel, Button, Frame, Label
-from tools.get_configer import my_configer
-from tools.get_logger import my_loger
 from tools.img_tool import set_pil_img
 from public_widget.class_scrolledframe import img_class_frame
 from computer.computer_tools import computer_tool
+from tools.get_configer import my_configer
+from tools.get_logger import my_loger
 
 configer = my_configer()
-logger = my_loger()
+loger = my_loger()
 
 
 class computer_wallpaper(Toplevel, computer_tool):

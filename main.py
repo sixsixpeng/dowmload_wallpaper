@@ -13,7 +13,7 @@ from tools.get_configer import my_configer
 from tools.get_logger import my_loger
 
 configer = my_configer()
-logger = my_loger()
+loger = my_loger()
 
 
 class root(Window):

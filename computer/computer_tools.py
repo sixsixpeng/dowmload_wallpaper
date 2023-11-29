@@ -7,7 +7,7 @@ from tools.get_configer import my_configer
 from tools.get_logger import my_loger
 
 configer = my_configer()
-logger = my_loger()
+loger = my_loger()
 
 
 class computer_tool:
@@ -20,7 +20,7 @@ class computer_tool:
         """
         class_url = "http://wallpaper.apc.360.cn/index.php?c=WallPaper&a=getAllCategoriesV2&from=360chrome&adult=false&first=1&order=hot"
         response = requests.get(class_url).json()
-        logger.info(f"电脑壁纸请求分类结果:{response}")
+        loger.info(f"电脑壁纸请求分类结果:{response}")
         # 截取id和名字
         self.class_id_name_list = [[class_info["id"], class_info["name"]] for class_info in response["data"]]
 
@@ -36,10 +36,9 @@ class computer_tool:
             class_cover_img_save_path = f"./cache/computer_cover/{class_id_name[0]}.jpg"
             class_page_url = f"http://wallpaper.apc.360.cn/index.php?c=WallPaper&a=getAppsByCategory&cid={class_id_name[0]}&start=0&count=1&from=360chrome"
             class_page_response = requests.get(class_page_url).json()
-            logger.info(f"获取{class_id_name}首张图单页页请求结果:{class_page_response}")
 
             class_cover_img_url = class_page_response["data"][0]["img_1024_768"]
-            logger.info(f"获取{class_id_name}封面图url:{class_cover_img_url}")
+            loger.info(f"获取{class_id_name}封面图url:{class_cover_img_url}")
 
             self.class_id_cover_url_name_save_path_list.append([class_id_name[0], class_cover_img_url, class_id_name[1], class_cover_img_save_path])
 
@@ -53,7 +52,7 @@ class computer_tool:
         """
         class_page_url = f"http://wallpaper.apc.360.cn/index.php?c=WallPaper&a=getAppsByCategory&cid={class_id}&start={page_sum * pageNo}&count={page_sum}&from=360chrome"
         response = requests.get(class_page_url).json()
-        logger.info(f"分类ID:{class_id},每页{page_sum}张,第{pageNo}页请求结果:{response}")
+        loger.info(f"分类ID:{class_id},每页{page_sum}张,第{pageNo}页请求结果:{response}")
 
         img_list = [
             {
@@ -69,5 +68,5 @@ class computer_tool:
                 }
             } for img_info in response["data"]]
 
-        logger.info(f"截取分类ID:{class_id},每页{page_sum}张,第{pageNo}页结果:{img_list}")
+        loger.info(f"截取分类ID:{class_id},每页{page_sum}张,第{pageNo}页结果:{img_list}")
         return img_list
