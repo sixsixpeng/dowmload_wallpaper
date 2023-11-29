@@ -1,5 +1,7 @@
 # -*- coding: UTF-8 -*-
 # 2023/11/16 13:14
+import os.path
+
 from ttkbootstrap import Window, Combobox, Style, Label, RIGHT, Frame, Button, PhotoImage as tkPhotoImage
 from ttkbootstrap.tooltip import ToolTip
 from PIL.ImageTk import PhotoImage as pil_PhotoImage
@@ -43,6 +45,10 @@ class root(Window):
         """
         创建组件
         """
+        # 创建缓存文件夹
+        if not os.path.exists("./cache"):
+            os.mkdir("./cache")
+
         self.theme_Frame = Frame(self)
         self.type_frame = Frame(self)
 
