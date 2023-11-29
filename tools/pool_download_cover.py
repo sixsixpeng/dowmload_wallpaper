@@ -14,26 +14,27 @@ configer = my_configer().configer
 loger = my_loger().loger
 
 
-class thread_pool_download:
+class thread_pool_download_cover:
     """
-    在线程池进行独立下载
+    在线程池进行独立下载分类封面,并after回调更新封面
     """
 
     def __init__(self, button_list: list):
         """
         批量下载任务
         :param button_list: 待下载图片列表
-            getattr(class_button, "btn_img_id")
-            getattr(class_button, "btn_img_url")
-            getattr(class_button, "btn_cover_save_path")
-        :param asynchronous_update_callback: 异步更新回调程序
+            getattr(btn, "btn_img_id")
+            getattr(btn, "btn_img_url")
+            getattr(btn, "btn_name")
+            getattr(btn, "btn_cover_save_path")
+
         """
         self.button_list = button_list  # btn可获取信息:btn_img_id/btn_img_url/btn_img_save_path
 
         self.run()
 
     def run(self):
-        with ThreadPoolExecutor(max_workers=4) as download_pool:  # 创建一个最大容纳数量为5的线程池
+        with ThreadPoolExecutor(max_workers=8) as download_pool:  # 创建一个最大容纳数量为max_workers的线程池
             for class_button in self.button_list:
                 url = getattr(class_button, "btn_img_url")
                 btn_cover_save_path = getattr(class_button, "btn_cover_save_path")

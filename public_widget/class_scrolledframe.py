@@ -7,7 +7,7 @@ from PIL.ImageTk import PhotoImage as pil_PhotoImage
 from threading import Thread
 from ttkbootstrap.scrolled import ScrolledFrame
 from ttkbootstrap import Button
-from tools.pool_download import thread_pool_download
+from tools.pool_download_cover import thread_pool_download_cover
 from tools.img_tool import set_pil_img
 from tools.get_configer import my_configer
 from tools.get_logger import my_loger
@@ -59,5 +59,5 @@ class img_class_frame(ScrolledFrame):
 
             loger.info(f"批量生成[{class_id_cover_url_name_save_path[0]},{class_id_cover_url_name_save_path[2]}]按钮!")
 
-        thread_pool_download_thred = Thread(target=thread_pool_download, args=(self.class_btn_list,), daemon=True)
+        thread_pool_download_thred = Thread(target=thread_pool_download_cover, args=(self.class_btn_list,), daemon=True)
         thread_pool_download_thred.start()
