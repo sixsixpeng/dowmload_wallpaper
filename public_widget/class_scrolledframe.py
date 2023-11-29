@@ -2,6 +2,7 @@
 # 2023/11/26 23:24
 from PIL import Image
 from PIL.ImageTk import PhotoImage as pil_PhotoImage
+from threading import Thread
 from ttkbootstrap.scrolled import ScrolledFrame
 from ttkbootstrap import Button
 from tools.pool_download import thread_pool_download
@@ -24,7 +25,7 @@ class img_class_frame(ScrolledFrame):
         self.class_btn_list = list()  # 生成的所有按钮
         self.autohide_scrollbar()
 
-        self.asynchronous_update = self.add_img_class()
+        self.add_img_class()
 
     def add_img_class(self):
         """
@@ -56,22 +57,5 @@ class img_class_frame(ScrolledFrame):
 
             loger.info(f"批量生成{class_id_cover_url_name_save_path[2]}按钮!")
 
-        class_button = yield thread_pool_download(self.class_btn_list, self.asynchronous_update)
-
-        # 线程池下载图片,更新按钮图片
-        for i in range(len(self.class_btn_list)):
-            button_img_save_path = getattr(class_button, "btn_img_save_path")
-            button_pil_image = set_pil_img(button_img_save_path, size=(256, 192))  # 此处由于只给分类用所以固定，根据需要可调整
-            class_button.config(image=button_pil_image, compound='bottom')
-            class_button.image = button_pil_image
-            class_button.update()
-
-            loger.info(f"更新{getattr(class_button, 'btn_name')}分类按钮封面, id:{getattr(class_button, 'btn_img_id')}, cover_save_path:{getattr(class_button, 'btn_cover_save_path')}")
-            class_button = yield class_button
-
-
-
-
-
-
-
+            thread_pool_download_thred = Thread(target=thread_pool_download, args=(self.class_btn_list,), daemon=True)
+            thread_pool_download_thred.start()

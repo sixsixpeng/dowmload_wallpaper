@@ -19,33 +19,37 @@ class thread_pool_download:
     在线程池进行独立下载
     """
 
-    def __init__(self, button_list: list, asynchronous_update_callback):
+    def __init__(self, button_list: list):
         """
         批量下载任务
         :param button_list: 待下载图片列表
             getattr(class_button, "btn_img_id")
             getattr(class_button, "btn_img_url")
-            getattr(class_button, "btn_img_save_path")
+            getattr(class_button, "btn_cover_save_path")
         :param asynchronous_update_callback: 异步更新回调程序
         """
         self.button_list = button_list  # btn可获取信息:btn_img_id/btn_img_url/btn_img_save_path
-        self.asynchronous_update_callback = asynchronous_update_callback
 
         self.run()
 
     def run(self):
-        with ThreadPoolExecutor(max_workers=10) as download_pool:  # 创建一个最大容纳数量为5的线程池
+        with ThreadPoolExecutor(max_workers=4) as download_pool:  # 创建一个最大容纳数量为5的线程池
             for class_button in self.button_list:
                 url = getattr(class_button, "btn_img_url")
                 btn_cover_save_path = getattr(class_button, "btn_cover_save_path")
 
-                task_future = download_pool.submit(self.download_img, url, btn_cover_save_path)
-                setattr(task_future, "class_button", class_button)
+                if not os.path.isfile(btn_cover_save_path):
+                    task_future = download_pool.submit(self.download_img, url, btn_cover_save_path)
+                    setattr(task_future, "class_button", class_button)
 
-                loger.info(f"更新[getattr(class_button, 'btn_name')]分类按钮封面, id:{getattr(class_button, 'btn_img_id')}, cover_save_path:{os.path.abspath(getattr(class_button, 'btn_cover_save_path'))}")
+                    loger.info(f"提交更新[{getattr(class_button, 'btn_name')}]分类按钮封面任务, id:{getattr(class_button, 'btn_img_id')}, cover_save_path:{os.path.abspath(getattr(class_button, 'btn_cover_save_path'))}")
 
-                # 给所有task_future添加完成回调任务
-                task_future.add_done_callback(self.future_call_back)
+                    # 给所有task_future添加完成回调任务
+                    task_future.add_done_callback(self.future_call_back)
+
+                else:
+                    loger.info(f"{getattr(class_button, 'btn_name')}分类按钮封面已下载直接更新, id:{getattr(class_button, 'btn_img_id')}, cover_save_path:{getattr(class_button, 'btn_cover_save_path')}")
+                    class_button.after(100, self.update_btn_img, class_button)
 
             download_pool.shutdown()
 
@@ -53,21 +57,14 @@ class thread_pool_download:
         class_button: Button = getattr(task_future, "class_button")
 
         try:
+
             task_future_result = task_future.result()
 
             # 如果返回None表示下载成功,更新对应按钮图片
-            if task_future_result:
-                # button_img_save_path = getattr(class_button, "btn_img_save_path")
-                #
-                # button_pil_image = set_pil_img(button_img_save_path, size=(256, 192))  # 此处由于只给分类用所以固定，根据需要可调整
-                #
-                # class_button.config(image=button_pil_image, compound='bottom')
-                # class_button.image = button_pil_image
-                # class_button.update()
-                #
-                # loger.info(f"更新{getattr(class_button, 'btn_name')}分类按钮封面, id:{getattr(class_button, 'btn_img_id')}, cover_save_path:{getattr(class_button, 'btn_cover_save_path')}")
-                # print(f"更新{getattr(class_button, 'btn_name')}分类按钮封面, id:{getattr(class_button, 'btn_img_id')}, cover_save_path:{getattr(class_button, 'btn_cover_save_path')}")
-                self.asynchronous_update_callback.send(class_button)
+            if task_future_result is None:
+                class_button.after(100, self.update_btn_img, class_button)
+                loger.info(f"更新{getattr(class_button, 'btn_name')}分类按钮封面, id:{getattr(class_button, 'btn_img_id')}, cover_save_path:{getattr(class_button, 'btn_cover_save_path')}")
+
 
         except:
             task_future_exception = task_future.exception()
@@ -76,6 +73,15 @@ class thread_pool_download:
             #                    messagebox.showerror,
             #                    title="Error",
             #                    message=f"经过多次尝试,仍有future下载错误,报错信息为:{type(task_future_exception)}-分类:{getattr(class_button, 'btn_name')}, id:{getattr(class_button, 'btn_img_id')}, save_path:{getattr(class_button, 'btn_cover_save_path')}")
+
+    def update_btn_img(self, class_button):
+        button_img_save_path = getattr(class_button, "btn_cover_save_path")
+
+        button_pil_image = set_pil_img(button_img_save_path, size=(256, 192))  # 此处由于只给分类用所以固定，根据需要可调整
+
+        class_button.config(image=button_pil_image, compound='bottom')
+        class_button.image = button_pil_image
+        class_button.update()
 
     @retry(tries=5)
     def download_img(self, url: str, save_path: str) -> None:
