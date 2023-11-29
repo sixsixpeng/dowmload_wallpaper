@@ -35,11 +35,12 @@ class root(Window):
         """
         窗口配置
         """
-        # self.geometry("300x300+100+200")
         self.title("壁纸自由")
         self.resizable(False, False)
         self.place_window_center()  # 窗口居中,忽略标题栏高度
         self.iconphoto(True, tkPhotoImage(file="img/logo.png"))
+
+        loger.info(f"设置窗口不可调节,设置窗口图标,设置窗口居中")
 
     def setupUI(self):
         """
@@ -48,6 +49,7 @@ class root(Window):
         # 创建缓存文件夹
         if not os.path.exists("./cache"):
             os.mkdir("./cache")
+            loger.info(f"检查{os.path.abspath('./cache')}目录未创建,自动创建.")
 
         self.theme_Frame = Frame(self)
         self.type_frame = Frame(self)
@@ -59,6 +61,8 @@ class root(Window):
         # 设置默认主题
         self.style_Combobox.current(14)
         self.theme_style.theme_use(self.select_theme)
+
+        loger.info(f"选择主题区域组件生成")
 
         # 选择壁纸类型区域-----------------------------------------------
         computer_image = Image.open("img/computer.png")
@@ -72,6 +76,8 @@ class root(Window):
         self.computer_Button = Button(self.type_frame, text="横屏壁纸", image=self.computer_image, compound='bottom')
         self.phone_Button = Button(self.type_frame, text="竖屏壁纸", image=self.mobile_phone_image, compound='bottom')
 
+        loger.info(f"选择壁纸类型区域组件生成")
+
     def setCallback(self):
         """
         设置组件回调方法
@@ -79,6 +85,8 @@ class root(Window):
         self.style_Combobox.bind('<<ComboboxSelected>>', self.update_themes)  # 更新主题选择回调
         self.computer_Button.bind("<ButtonRelease-1>", self.show_computer_Top)  # 电脑壁纸按钮回调
         self.phone_Button.bind("<ButtonRelease-1>", self.show_phone_Top)  # 手机壁纸按钮回调
+
+        loger.info(f"分别为主题选择下拉框,电脑手机壁纸按钮绑定回调方法.")
 
     def setlayout(self):
         """
@@ -93,6 +101,8 @@ class root(Window):
         self.computer_Button.pack(padx=10, side=RIGHT)
         self.phone_Button.pack(padx=10, side=RIGHT)
 
+        loger.info(f"主窗口组件布局")
+
     def setBalloon(self):
         """
         设置组件提示气泡
@@ -100,6 +110,8 @@ class root(Window):
         ToolTip(self.style_Combobox, text="点击选择切换主题颜色")
         ToolTip(self.computer_Button, "点击选择电脑壁纸")
         ToolTip(self.phone_Button, "点击选择手机壁纸")
+
+        loger.info(f"主窗口组件设置提示")
 
     def update_themes(self, event):
         """
@@ -111,6 +123,7 @@ class root(Window):
 
         # 更新配置,方法自动保存配置
         configer.set_config("main", "style", self.select_theme)
+        loger.info(f"选择主题更新,全局主题更新为{self.select_theme}")
 
     def show_computer_Top(self, event):
         """
@@ -121,6 +134,8 @@ class root(Window):
             self.computer_Top.protocol('WM_DELETE_WINDOW', self.close_computer_Top)  # 电脑壁纸窗口关闭回调
             self.show_computer = True
 
+            loger.info(f"打开电脑壁纸窗口")
+
             self.iconify()  # 最小化主窗口
 
     def close_computer_Top(self):
@@ -130,6 +145,7 @@ class root(Window):
         self.show_computer = False
         self.computer_Top.destroy()  # 销毁电脑窗口
 
+        loger.info(f"销毁电脑壁纸窗口")
         self.deiconify()  # 重新显示主窗口
 
     def show_phone_Top(self, event):
@@ -141,6 +157,7 @@ class root(Window):
             self.phone_Top.protocol('WM_DELETE_WINDOW', self.close_phone_Top)  # 手机壁纸窗口关闭回调
             self.show_phone = True
 
+            loger.info(f"打开手机壁纸窗口")
             self.iconify()  # 最小化主窗口
 
     def close_phone_Top(self):
@@ -150,6 +167,7 @@ class root(Window):
         self.show_phone = False
         self.phone_Top.destroy()  # 销毁手机窗口
 
+        loger.info(f"销毁手机壁纸窗口")
         self.deiconify()  # 重新显示主窗口
 
 
