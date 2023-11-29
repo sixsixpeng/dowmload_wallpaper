@@ -43,20 +43,6 @@ class computer_tool:
 
             self.class_id_cover_url_name_save_path_list.append([class_id_name[0], class_cover_img_url, class_id_name[1], class_cover_img_save_path])
 
-    def save_img_class(self, class_info, cover_img_url):
-        """
-        检测分类图片下载情况,若未下载则主动下载缓存
-        """
-        r = requests.get(cover_img_url)
-        response = r.content
-
-        with open(f"./cache/computer_cover/{class_info[0]}.jpg", "wb") as f:
-            f.write(response)
-
-        r.close()
-
-        logger.info(f"class_id:{class_info}封面图保存成功")
-
     def get_page_img(self, class_id: str, pageNo: int, page_sum: int = 2):
         """
         根据类别id和页码获取对应分页所有图片地址

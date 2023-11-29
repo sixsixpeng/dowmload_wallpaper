@@ -3,7 +3,7 @@
 from ttkbootstrap import Toplevel
 
 
-class computer_download(Toplevel):
+class computer_class_download(Toplevel):
     """
     选择分类梭哈下载弹出窗口
     """

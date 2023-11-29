@@ -64,7 +64,10 @@ class phone_wallpaper(Toplevel, phone_tool):
         self.save_path_btn = Button(master=self.btn_frame, text="设置下载目录", image=self.save_path_btn_img, compound='bottom')
 
         # 下载分类布局
-        self.img_class_frame = img_class_frame(cover_type="phone_cover", master=self.phone_frame, line_num=3, img_class_list=self.class_list)
+        self.img_class_frame = img_class_frame(cover_type="phone_cover",
+                                               master=self.phone_frame,
+                                               line_num=3,
+                                               class_id_cover_url_name_save_path_list=self.class_id_cover_url_name_save_path_list)
 
     def setlayout(self):
         """

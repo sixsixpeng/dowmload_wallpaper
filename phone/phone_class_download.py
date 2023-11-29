@@ -1,5 +1,8 @@
 # -*- coding: UTF-8 -*-
-# 2023/11/26 23:42
+# 2023/11/29 20:35
+"""
+所有分类直接梭哈下载
+"""
 from ttkbootstrap import Toplevel
 from tools.get_configer import my_configer
 from tools.get_logger import my_loger
@@ -8,7 +11,7 @@ configer = my_configer().configer
 loger = my_loger().loger
 
 
-class class_window(Toplevel):
+class phone_class_download(Toplevel):
     """
     指定分类下载弹出窗口
     """
@@ -49,3 +52,7 @@ class class_window(Toplevel):
 
     def setBalloon(self):
         pass
+
+
+if __name__ == '__main__':
+    pass

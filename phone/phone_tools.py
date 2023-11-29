@@ -11,7 +11,6 @@ loger = my_loger().loger
 
 class phone_tool:
     def __init__(self):
-
         self.get_class()
 
     def get_class(self):
@@ -19,27 +18,19 @@ class phone_tool:
         请求并处理后返回手机图片对应分类id和名称,后根据获取的分类获取每个分类下第一张图的最小尺寸做为封面图返回
         返回
         """
-        class_url = "http://service.picasso.adesk.com/v1/vertical/category?limit=30&skip=30&adult=false&first=1&order=hot"
-        response = requests.get(class_url).json()
-        loger.info(f"手机壁纸请求分类结果:{response}")
-        # 截取id和名字
-        self.class_list = [[class_info["id"], class_info["name"], class_info["cover"]] for class_info in response["res"]["category"]]
-
         # 判断目录是否存在
         if not os.path.exists("./cache/phone_cover"):
             os.mkdir("./cache/phone_cover")
 
-        for class_info in self.class_list:
-            if not os.path.isfile(f"./cache/phone_cover/{class_info[0]}.jpg"):
-                with requests.get(class_info[2]) as r:
-                    response = r.content
-                    with open(f"./cache/phone_cover/{class_info[0]}.jpg", "wb") as f:
-                        f.write(response)
+        # 请求分类预处理分类结果
+        class_url = "http://service.picasso.adesk.com/v1/vertical/category?limit=30&skip=30&adult=false&first=1&order=hot"
+        response = requests.get(class_url).json()
+        loger.info(f"手机壁纸请求分类结果:{response}")
 
-                    loger.info(f"{class_info}封面图保存成功")
+        # 截取id和名字
+        self.class_id_cover_url_name_save_path_list = [[class_info["id"], class_info["cover"], class_info["name"], os.path.abspath(f"./cache/phone_cover/{class_info['id']}.jpg")] for class_info in response["res"]["category"]]
 
-            else:
-                loger.info(f"{class_info} 封面图已经缓存,跳过。")
+        loger.info(f"手机壁纸分类处理结果:{self.class_id_cover_url_name_save_path_list}")
 
     def get_page_img(self, class_id: str, page_num: int, skip_sum: int):
         """
@@ -142,3 +133,7 @@ class phone_tool:
 
         loger.info(f"搜索壁纸关键字:{keywords},每页{page_num}张,从{skip_sum}起当页最终处理分类请求结果:{search_img_infolist}")
         return search_img_infolist
+
+
+if __name__ == '__main__':
+    phone_tool()

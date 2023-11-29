@@ -7,10 +7,9 @@ from tools.get_logger import my_loger
 configer = my_configer().configer
 loger = my_loger().loger
 
-
-class phone_new(Toplevel):
+class phone_search_window(Toplevel):
     """
-    最新下载弹出窗口
+    搜索页面窗口
     """
 
     def __init__(self, btn, master, *args, **kwargs):

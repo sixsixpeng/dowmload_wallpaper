@@ -1,5 +1,7 @@
 # -*- coding: UTF-8 -*-
 # 2023/11/26 23:24
+import os.path
+
 from PIL import Image
 from PIL.ImageTk import PhotoImage as pil_PhotoImage
 from threading import Thread
@@ -44,7 +46,7 @@ class img_class_frame(ScrolledFrame):
             setattr(btn, "btn_img_id", class_id_cover_url_name_save_path[0])
             setattr(btn, "btn_img_url", class_id_cover_url_name_save_path[1])
             setattr(btn, "btn_name", class_id_cover_url_name_save_path[2])
-            setattr(btn, "btn_cover_save_path", class_id_cover_url_name_save_path[3])
+            setattr(btn, "btn_cover_save_path", os.path.abspath(class_id_cover_url_name_save_path[3]))
 
             self.class_btn_list.append(btn)
 
@@ -55,7 +57,7 @@ class img_class_frame(ScrolledFrame):
             self.master.grid_rowconfigure(row, weight=1)
             self.master.grid_columnconfigure(column % self.line_num, weight=1)
 
-            loger.info(f"批量生成{class_id_cover_url_name_save_path[2]}按钮!")
+            loger.info(f"批量生成[{class_id_cover_url_name_save_path[0]},{class_id_cover_url_name_save_path[2]}]按钮!")
 
-            thread_pool_download_thred = Thread(target=thread_pool_download, args=(self.class_btn_list,), daemon=True)
-            thread_pool_download_thred.start()
+        thread_pool_download_thred = Thread(target=thread_pool_download, args=(self.class_btn_list,), daemon=True)
+        thread_pool_download_thred.start()

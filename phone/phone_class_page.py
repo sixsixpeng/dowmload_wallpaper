@@ -1,9 +1,17 @@
 # -*- coding: UTF-8 -*-
-# 2023/11/26 23:41
+# 2023/11/26 23:42
+"""
+指定分类下载
+"""
 from ttkbootstrap import Toplevel
+from tools.get_configer import my_configer
+from tools.get_logger import my_loger
+
+configer = my_configer().configer
+loger = my_loger().loger
 
 
-class class_page(Toplevel):
+class phone_class_page(Toplevel):
     """
     指定分类下载弹出窗口
     """
