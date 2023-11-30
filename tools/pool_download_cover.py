@@ -17,17 +17,17 @@ loger = my_loger()
 class thread_pool_download_cover:
     """
     在线程池进行独立下载分类封面,并after回调更新封面
+    传入的btn_list 确保btn包含以下属性
+        getattr(btn, "btn_img_id")
+        getattr(btn, "btn_img_url")
+        getattr(btn, "btn_name")
+        getattr(btn, "btn_cover_save_path")
     """
 
     def __init__(self, button_list: list):
         """
         批量下载任务
         :param button_list: 待下载图片列表
-            getattr(btn, "btn_img_id")
-            getattr(btn, "btn_img_url")
-            getattr(btn, "btn_name")
-            getattr(btn, "btn_cover_save_path")
-
         """
         self.button_list = button_list  # btn可获取信息:btn_img_id/btn_img_url/btn_img_save_path
 
