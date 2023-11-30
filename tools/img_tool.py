@@ -3,10 +3,10 @@
 from PIL import Image
 from PIL.ImageTk import PhotoImage as pil_PhotoImage
 from tools.get_configer import my_configer
-from tools.get_logger import my_loger
+from tools.get_logger import get_logger
 
 configer = my_configer()
-loger = my_loger()
+loger = get_logger()
 
 def set_pil_img(image_path: str, size: tuple):
     """

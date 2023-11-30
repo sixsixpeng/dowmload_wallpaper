@@ -3,13 +3,13 @@
 
 from ttkbootstrap import Toplevel, Button, Frame
 from tools.img_tool import set_pil_img
-from public_widget.class_scrolledframe import img_class_frame
+from public_widget.class_scrolledframe import class_img_frame
 from phone.phone_tools import phone_tool
 from tools.get_configer import my_configer
-from tools.get_logger import my_loger
+from tools.get_logger import get_logger
 
 configer = my_configer()
-loger = my_loger()
+loger = get_logger()
 
 
 class phone_wallpaper(Toplevel, phone_tool):
@@ -64,7 +64,7 @@ class phone_wallpaper(Toplevel, phone_tool):
         self.save_path_btn = Button(master=self.btn_frame, text="设置下载目录", image=self.save_path_btn_img, compound='bottom')
 
         # 下载分类布局
-        self.img_class_frame = img_class_frame(cover_type="phone_cover",
+        self.img_class_frame = class_img_frame(cover_type="phone_cover",
                                                master=self.phone_frame,
                                                line_num=3,
                                                class_id_cover_url_name_save_path_list=self.class_id_cover_url_name_save_path_list)

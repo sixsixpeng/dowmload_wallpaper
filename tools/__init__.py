@@ -16,7 +16,7 @@ from tkinter import filedialog, BooleanVar
 from ttkbootstrap.scrolled import ScrolledFrame
 from ttkbootstrap import Button, Checkbutton
 from tools.get_configer import my_configer
-from tools.get_logger import my_loger
+from tools.get_logger import get_logger
 
 configer = my_configer()
-loger = my_loger()
+loger = get_logger()

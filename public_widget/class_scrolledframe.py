@@ -1,22 +1,18 @@
 # -*- coding: UTF-8 -*-
 # 2023/11/26 23:24
 import os.path
-
-from PIL import Image
-from PIL.ImageTk import PhotoImage as pil_PhotoImage
 from threading import Thread
 from ttkbootstrap.scrolled import ScrolledFrame
 from ttkbootstrap import Button
-from tools.pool_download_cover import thread_pool_download_cover
-from tools.img_tool import set_pil_img
+from tools.pool_download_cover import pool_download_cover
 from tools.get_configer import my_configer
-from tools.get_logger import my_loger
+from tools.get_logger import get_logger
 
 configer = my_configer()
-loger = my_loger()
+loger = get_logger()
 
 
-class img_class_frame(ScrolledFrame):
+class class_img_frame(ScrolledFrame):
     def __init__(self, cover_type: str, line_num, class_id_cover_url_name_save_path_list, **kwargs):
         super().__init__(**kwargs)
 
@@ -59,5 +55,5 @@ class img_class_frame(ScrolledFrame):
 
             loger.info(f"批量生成[{class_id_cover_url_name_save_path[0]},{class_id_cover_url_name_save_path[2]}]按钮!")
 
-        thread_pool_download_thred = Thread(target=thread_pool_download_cover, args=(self.class_btn_list,), daemon=True)
+        thread_pool_download_thred = Thread(target=pool_download_cover, args=(self.class_btn_list,), daemon=True)
         thread_pool_download_thred.start()

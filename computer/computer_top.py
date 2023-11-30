@@ -1,14 +1,17 @@
 # -*- coding: UTF-8 -*-
 # 2023/11/19 17:03
+import os.path
+from tkinter.filedialog import askdirectory
 from ttkbootstrap import Toplevel, Button, Frame, Label
 from tools.img_tool import set_pil_img
-from public_widget.class_scrolledframe import img_class_frame
+from public_widget.class_scrolledframe import class_img_frame
 from computer.computer_tools import computer_tool
+from computer.computer_class_page import computer_class_page
 from tools.get_configer import my_configer
-from tools.get_logger import my_loger
+from tools.get_logger import get_logger
 
 configer = my_configer()
-loger = my_loger()
+loger = get_logger()
 
 
 class computer_wallpaper(Toplevel, computer_tool):
@@ -51,10 +54,10 @@ class computer_wallpaper(Toplevel, computer_tool):
         self.save_path_btn = Button(master=self.btn_frame, text="设置下载目录", image=self.save_path_btn_img, compound='bottom')
 
         # 保存目录label
-        self.save_path_label = Label(self.btn_frame)
+        self.save_path_label = Label(self.btn_frame, text=os.path.abspath("./"))
 
         # 下载分类布局
-        self.img_class_frame = img_class_frame(cover_type="computer_cover",
+        self.img_class_frame = class_img_frame(cover_type="computer_cover",
                                                master=self.computer_frame,
                                                line_num=3,
                                                class_id_cover_url_name_save_path_list=self.class_id_cover_url_name_save_path_list)
@@ -80,7 +83,13 @@ class computer_wallpaper(Toplevel, computer_tool):
         """
         # 统一设置分类按钮回调
         for class_btn in self.img_class_frame.class_btn_list:
-            class_btn.bind("<ButtonRelease-1>", self.class_button_clicked)
+            _title = getattr(class_btn, "btn_name")
+            class_btn.bind("<ButtonRelease-1>", lambda x, title=_title: computer_class_page(x,  # 分类按钮方便获取分类信息
+                                                                                            self,  # 子窗口子对象
+                                                                                            title,  # 窗口标题
+                                                                                            resizable=(False, True)
+                                                                                            ))
+        self.save_path_btn.config(command=self.select_save_path)
 
     def setBalloon(self):
         """
@@ -88,9 +97,12 @@ class computer_wallpaper(Toplevel, computer_tool):
         """
         pass
 
-    def class_button_clicked(self, event):
-        button = event.widget
-        logger.info(f"点击了[{getattr(button, 'class_name')}]按钮, id:{getattr(button, 'class_id')}")
+    def select_save_path(self):
+        """
+        设置保存位置回调方法
+        """
+        self.save_path = askdirectory(initialdir="./", title="选择目录", parent=self)
+        self.save_path_label.config(text=os.path.abspath(self.save_path))
 
 
 if __name__ == '__main__':

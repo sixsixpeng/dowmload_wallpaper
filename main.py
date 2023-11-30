@@ -1,19 +1,18 @@
 # -*- coding: UTF-8 -*-
 # 2023/11/16 13:14
 import os.path
-
 from ttkbootstrap import Window, Combobox, Style, Label, RIGHT, Frame, Button, PhotoImage as tkPhotoImage
 from ttkbootstrap.tooltip import ToolTip
 from PIL.ImageTk import PhotoImage as pil_PhotoImage
 from PIL import Image
-
 from phone.phone_top import phone_wallpaper
 from computer.computer_top import computer_wallpaper
 from tools.get_configer import my_configer
-from tools.get_logger import my_loger
+from tools.get_logger import get_logger
+from tools.img_tool import set_pil_img
 
 configer = my_configer()
-loger = my_loger()
+loger = get_logger()
 
 
 class root(Window):
@@ -42,15 +41,33 @@ class root(Window):
 
         loger.info(f"设置窗口不可调节,设置窗口图标,设置窗口居中")
 
+    def mk_dir(self):
+        """
+        创建必须文件夹
+        """
+        loger.info(f"检查缓存目录若无则自动创建.")
+
+        if not os.path.exists("./cache"):
+            os.mkdir("./cache")
+            os.mkdir("./cache/computer_cache")
+            os.mkdir("./cache/phone_cache")
+            os.mkdir("./cache/computer_cover")
+            os.mkdir("./cache/phone_cover")
+
+        else:
+            if os.path.exists("./cache/computer_cache"):
+                os.mkdir("./cache/computer_cache")
+            if os.path.exists("./cache/phone_cache"):
+                os.mkdir("./cache/phone_cache")
+            if os.path.exists("./cache/computer_cover"):
+                os.mkdir("./cache/computer_cover")
+            if os.path.exists("./cache/phone_cover"):
+                os.mkdir("./cache/phone_cover")
+
     def setupUI(self):
         """
         创建组件
         """
-        # 创建缓存文件夹
-        if not os.path.exists("./cache"):
-            os.mkdir("./cache")
-            loger.info(f"检查{os.path.abspath('./cache')}目录未创建,自动创建.")
-
         self.theme_Frame = Frame(self)
         self.type_frame = Frame(self)
 
@@ -65,16 +82,12 @@ class root(Window):
         loger.info(f"选择主题区域组件生成")
 
         # 选择壁纸类型区域-----------------------------------------------
-        computer_image = Image.open("img/computer.png")
-        mobile_phone_image = Image.open("img/mobile_phone.png")
-        # 修改壁纸尺寸
-        computer_image.thumbnail(size=(256, 256))
-        mobile_phone_image.thumbnail(size=(256, 256))
-        self.computer_image = pil_PhotoImage(computer_image)
-        self.mobile_phone_image = pil_PhotoImage(mobile_phone_image)
         # 两个壁纸按钮选项
-        self.computer_Button = Button(self.type_frame, text="横屏壁纸", image=self.computer_image, compound='bottom')
+        self.mobile_phone_image = set_pil_img("img/mobile_phone.png", (256, 256))
         self.phone_Button = Button(self.type_frame, text="竖屏壁纸", image=self.mobile_phone_image, compound='bottom')
+
+        self.computer_image = set_pil_img("img/computer.png", (256, 256))
+        self.computer_Button = Button(self.type_frame, text="横屏壁纸", image=self.computer_image, compound='bottom')
 
         loger.info(f"选择壁纸类型区域组件生成")
 

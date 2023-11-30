@@ -3,10 +3,10 @@
 import os
 import requests
 from tools.get_configer import my_configer
-from tools.get_logger import my_loger
+from tools.get_logger import get_logger
 
 configer = my_configer()
-loger = my_loger()
+loger = get_logger()
 
 
 class phone_tool:
@@ -18,10 +18,6 @@ class phone_tool:
         请求并处理后返回手机图片对应分类id和名称,后根据获取的分类获取每个分类下第一张图的最小尺寸做为封面图返回
         返回
         """
-        # 判断目录是否存在
-        if not os.path.exists("./cache/phone_cover"):
-            os.mkdir("./cache/phone_cover")
-
         # 请求分类预处理分类结果
         class_url = "http://service.picasso.adesk.com/v1/vertical/category?limit=30&skip=30&adult=false&first=1&order=hot"
         response = requests.get(class_url).json()

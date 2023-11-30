@@ -2,10 +2,11 @@
 # 2023/11/26 23:38
 from ttkbootstrap import Toplevel
 from tools.get_configer import my_configer
-from tools.get_logger import my_loger
+from tools.get_logger import get_logger
 
 configer = my_configer()
-loger = my_loger()
+loger = get_logger()
+
 
 class computer_class_download(Toplevel):
     """

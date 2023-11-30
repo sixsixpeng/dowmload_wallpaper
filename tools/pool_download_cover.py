@@ -1,20 +1,19 @@
 # -*- coding: UTF-8 -*-
 # 2023/11/26 23:30
 import os.path
-from concurrent.futures import ThreadPoolExecutor, wait
+from concurrent.futures import ThreadPoolExecutor
 import requests
 from retry import retry
 from tools.img_tool import set_pil_img
 from tkinter import messagebox, Button
-
 from tools.get_configer import my_configer
-from tools.get_logger import my_loger
+from tools.get_logger import get_logger
 
 configer = my_configer()
-loger = my_loger()
+loger = get_logger()
 
 
-class thread_pool_download_cover:
+class pool_download_cover:
     """
     在线程池进行独立下载分类封面,并after回调更新封面
     传入的btn_list 确保btn包含以下属性
@@ -40,7 +39,9 @@ class thread_pool_download_cover:
 
                 if not os.path.isfile(btn_cover_save_path):
                     url = getattr(class_button, "btn_img_url")
+
                     task_future = download_pool.submit(self.download_img, url, btn_cover_save_path)
+
                     setattr(task_future, "class_button", class_button)
 
                     loger.info(f"提交下载[{getattr(class_button, 'btn_name')}]分类按钮封面任务, id:{getattr(class_button, 'btn_img_id')}, btn_img_url:{getattr(class_button, 'btn_img_url')},cover_save_path:{getattr(class_button, 'btn_cover_save_path')}")

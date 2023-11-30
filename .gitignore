@@ -5,8 +5,4 @@
 .idea
 .vscode/
 *.log
-#cache/**
-cache/computer_cover/**
-cache/phone_cover/**
-#cache/phone_cache/**
-#cache/computer_cache/**
+cache/**
