@@ -35,7 +35,6 @@ class computer_wallpaper(Toplevel, computer_tool):
         窗口初始化配置
         """
         self.place_window_center()  # 窗口居中
-        # self.grab_set()  # 设置窗口为模态窗口
         self.minsize(910, 800)
 
     def setupUI(self):
@@ -62,6 +61,8 @@ class computer_wallpaper(Toplevel, computer_tool):
                                                line_num=3,
                                                class_id_cover_url_name_save_path_list=self.class_id_cover_url_name_save_path_list)
 
+        loger.info(f"电脑壁纸窗口组件创建")
+
     def setlayout(self):
         """
         组件布局
@@ -77,6 +78,8 @@ class computer_wallpaper(Toplevel, computer_tool):
 
         self.update()
 
+        loger.info(f"电脑壁纸窗口组件布局")
+
     def setCallback(self):
         """
         设置组件回调方法
@@ -91,18 +94,26 @@ class computer_wallpaper(Toplevel, computer_tool):
                                                                                             ))
         self.save_path_btn.config(command=self.select_save_path)
 
+        loger.info(f"电脑壁纸窗口组件设置回调")
+
     def setBalloon(self):
         """
         设置组件提示气泡
         """
         pass
 
+        loger.info(f"电脑壁纸窗口组件设置提示")
+
     def select_save_path(self):
         """
         设置保存位置回调方法
         """
         self.save_path = askdirectory(initialdir="./", title="选择目录", parent=self)
+        if self.save_path == "":
+            self.save_path = os.path.abspath("./")
         self.save_path_label.config(text=os.path.abspath(self.save_path))
+
+        loger.info(f"电脑壁纸选择保存目录,最终处理后地址L{self.save_path}")
 
 
 if __name__ == '__main__':

@@ -44,13 +44,13 @@ class pool_download_cover:
 
                     setattr(task_future, "class_button", class_button)
 
-                    loger.info(f"提交下载[{getattr(class_button, 'btn_name')}]分类按钮封面任务, id:{getattr(class_button, 'btn_img_id')}, btn_img_url:{getattr(class_button, 'btn_img_url')},cover_save_path:{getattr(class_button, 'btn_cover_save_path')}")
+                    loger.info(f"提交下载[{getattr(class_button, 'btn_name')}]分类按钮封面任务, id:{getattr(class_button, 'btn_img_id')}, 保存位置:{getattr(class_button, 'btn_cover_save_path')}, 图片url:{getattr(class_button, 'btn_img_url')}")
 
                     # 给所有task_future添加完成回调任务
                     task_future.add_done_callback(self.future_call_back)
 
                 else:
-                    loger.info(f"已下载封面,直接更新[{getattr(class_button, 'btn_name')}]分类按钮封面, id:{getattr(class_button, 'btn_img_id')}, btn_img_url:{getattr(class_button, 'btn_img_url')},cover_save_path:{getattr(class_button, 'btn_cover_save_path')}")
+                    loger.info(f"已下载封面,直接更新[{getattr(class_button, 'btn_name')}]分类按钮封面, id:{getattr(class_button, 'btn_img_id')}, 保存位置:{getattr(class_button, 'btn_cover_save_path')}, 图片url:{getattr(class_button, 'btn_img_url')}")
                     class_button.after(100, self.update_btn_img, class_button)
 
             download_pool.shutdown()
@@ -59,13 +59,12 @@ class pool_download_cover:
         class_button: Button = getattr(task_future, "class_button")
 
         try:
-
             task_future_result = task_future.result()
 
             # 如果返回None表示下载成功,更新对应按钮图片
             if task_future_result is None:
                 class_button.after(100, self.update_btn_img, class_button)
-                loger.info(f"线程回调更新[{getattr(class_button, 'btn_name')}]分类按钮封面, id:{getattr(class_button, 'btn_img_id')}, btn_img_url:{getattr(class_button, 'btn_img_url')},cover_save_path:{getattr(class_button, 'btn_cover_save_path')}")
+                loger.info(f"线程回调更新[{getattr(class_button, 'btn_name')}]分类按钮封面, id:{getattr(class_button, 'btn_img_id')}, 保存位置:{getattr(class_button, 'btn_cover_save_path')}, 图片url:{getattr(class_button, 'btn_img_url')}")
 
         except:
             task_future_exception = task_future.exception()

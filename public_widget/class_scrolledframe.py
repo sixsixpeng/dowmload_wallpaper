@@ -16,7 +16,6 @@ class class_img_frame(ScrolledFrame):
     def __init__(self, cover_type: str, line_num, class_id_cover_url_name_save_path_list, **kwargs):
         super().__init__(**kwargs)
 
-        self.master = kwargs["master"]
         self.line_num = line_num
         self.class_id_cover_url_name_save_path_list = class_id_cover_url_name_save_path_list
         self.cover_type = cover_type
@@ -25,11 +24,11 @@ class class_img_frame(ScrolledFrame):
 
         self.add_img_class()
 
+        loger.info(f"{self.cover_type}壁纸窗口组件创建")
+
     def add_img_class(self):
         """
         以按钮图片形式添加图片到ScrolledFrame中
-        :param img: 带图片信息的列表
-        :return:
         """
         row = 0
         for column in range(len(self.class_id_cover_url_name_save_path_list)):
@@ -50,8 +49,8 @@ class class_img_frame(ScrolledFrame):
                 row += 1
 
             btn.grid(row=row, column=column % self.line_num, ipadx=10, ipady=30)
-            self.master.grid_rowconfigure(row, weight=1)
-            self.master.grid_columnconfigure(column % self.line_num, weight=1)
+            self.grid_rowconfigure(row, weight=1)
+            self.grid_columnconfigure(column % self.line_num, weight=1)
 
             loger.info(f"批量生成[{class_id_cover_url_name_save_path[0]},{class_id_cover_url_name_save_path[2]}]按钮!")
 

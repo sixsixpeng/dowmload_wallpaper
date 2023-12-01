@@ -23,22 +23,18 @@ class computer_tool:
         # 截取id和名字
         self.class_id_name_list = [[class_info["id"], class_info["name"]] for class_info in response["data"]]
 
-        # 遍历获取所有分类的id 封面图 分类名
-
-        # 包含待下载的分类[id, cover_img_url, name]的二元数组
+        # 遍历获取所有分类的id 封面图 分类名,包含待下载的分类[id, cover_img_url, name]的二元数组
         self.class_id_cover_url_name_save_path_list = list()
         for class_id_name in self.class_id_name_list:
             class_cover_img_save_path = os.path.abspath(f"./cache/computer_cover/{class_id_name[0]}.jpg")
-            if not os.path.isfile(class_cover_img_save_path):
-                class_page_url = f"http://wallpaper.apc.360.cn/index.php?c=WallPaper&a=getAppsByCategory&cid={class_id_name[0]}&start=0&count=1&from=360chrome"
-                class_page_response = requests.get(class_page_url).json()
-                loger.info(f"获取{class_id_name}首张图单页页请求结果:{class_page_response}")
+            class_page_url = f"http://wallpaper.apc.360.cn/index.php?c=WallPaper&a=getAppsByCategory&cid={class_id_name[0]}&start=0&count=1&from=360chrome"
+            class_page_response = requests.get(class_page_url).json()
+            loger.info(f"获取{class_id_name}首张图单页页请求结果:{class_page_response}")
 
-                class_cover_img_url = class_page_response["data"][0]["img_1024_768"]
-                loger.info(f"获取{class_id_name}封面图url:{class_cover_img_url}")
-            else:
-                loger.info(f"{class_id_name[1]}封面图已缓存,id:{class_id_name[0]}, 保存位置:{class_cover_img_save_path}")
-                self.class_id_cover_url_name_save_path_list.append([class_id_name[0], "已缓存封面图", class_id_name[1], class_cover_img_save_path])
+            class_cover_img_url = class_page_response["data"][0]["img_1024_768"]
+            self.class_id_cover_url_name_save_path_list.append([class_id_name[0], class_cover_img_url, class_id_name[1], class_cover_img_save_path])
+
+
 
 
 def get_page_img(class_id: str, pageNo: int, page_sum: int):

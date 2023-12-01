@@ -24,6 +24,7 @@ class root(Window):
         self.show_computer = False
         self.show_phone = False
 
+        self.mk_dir()
         self.windows_init()
         self.setupUI()
         self.setlayout()
@@ -45,7 +46,6 @@ class root(Window):
         """
         创建必须文件夹
         """
-        loger.info(f"检查缓存目录若无则自动创建.")
 
         if not os.path.exists("./cache"):
             os.mkdir("./cache")
@@ -54,14 +54,16 @@ class root(Window):
             os.mkdir("./cache/computer_cover")
             os.mkdir("./cache/phone_cover")
 
+            loger.info(f"创建所有缓存目录.")
+
         else:
-            if os.path.exists("./cache/computer_cache"):
+            if not os.path.exists("./cache/computer_cache"):
                 os.mkdir("./cache/computer_cache")
-            if os.path.exists("./cache/phone_cache"):
+            if not os.path.exists("./cache/phone_cache"):
                 os.mkdir("./cache/phone_cache")
-            if os.path.exists("./cache/computer_cover"):
+            if not os.path.exists("./cache/computer_cover"):
                 os.mkdir("./cache/computer_cover")
-            if os.path.exists("./cache/phone_cover"):
+            if not os.path.exists("./cache/phone_cover"):
                 os.mkdir("./cache/phone_cover")
 
     def setupUI(self):
