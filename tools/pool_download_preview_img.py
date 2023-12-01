@@ -6,7 +6,7 @@
 import os.path
 from concurrent.futures import ThreadPoolExecutor, wait
 import requests
-from tools.show_toast import show_toast_error
+from tools.show_toast import show_toast
 from retry import retry
 from tools.img_tool import set_pil_img
 from tkinter import messagebox
@@ -89,7 +89,7 @@ class pool_download_preview_img:
             loger.error(f"经过多次尝试,下载预览封面仍有future下载错误,报错信息为:{type(task_future_exception)}-save_path:{save_path}, img_url:{url}")
 
             message = f"经过多次尝试,下载预览封面仍有future下载错误,报错信息为:{type(task_future_exception)}-save_path:{save_path}, img_url:{url}"
-            check_button.after_idle(show_toast_error, message, "Error", 3000)
+            check_button.after_idle(show_toast, message)
 
     def update_btn_img(self, check_button):
         button_img_save_path = getattr(check_button, "save_path")
