@@ -4,6 +4,7 @@ import os.path
 from concurrent.futures import ThreadPoolExecutor
 import requests
 from retry import retry
+from tools.show_toast import show_toast_error
 from tools.img_tool import set_pil_img
 from tkinter import messagebox, Button
 from tools.get_configer import my_configer
@@ -51,7 +52,7 @@ class pool_download_cover:
 
                 else:
                     loger.info(f"已下载封面,直接更新[{getattr(class_button, 'btn_name')}]分类按钮封面, id:{getattr(class_button, 'btn_img_id')}, 保存位置:{getattr(class_button, 'btn_cover_save_path')}, 图片url:{getattr(class_button, 'btn_img_url')}")
-                    class_button.after(100, self.update_btn_img, class_button)
+                    class_button.after_idle(self.update_btn_img, class_button)
 
             download_pool.shutdown()
 
@@ -63,15 +64,15 @@ class pool_download_cover:
 
             # 如果返回None表示下载成功,更新对应按钮图片
             if task_future_result is None:
-                class_button.after(100, self.update_btn_img, class_button)
+                class_button.after_idle(self.update_btn_img, class_button)
                 loger.info(f"线程回调更新[{getattr(class_button, 'btn_name')}]分类按钮封面, id:{getattr(class_button, 'btn_img_id')}, 保存位置:{getattr(class_button, 'btn_cover_save_path')}, 图片url:{getattr(class_button, 'btn_img_url')}")
 
         except:
             task_future_exception = task_future.exception()
             loger.error(f"经过多次尝试,仍有future下载错误,报错信息为:{type(task_future_exception)}-分类:{getattr(class_button, 'btn_name')}, id:{getattr(class_button, 'btn_img_id')}, save_path:{getattr(class_button, 'btn_cover_save_path')}")
 
-            args = ("Error", f"经过多次尝试,仍有future下载错误,报错信息为:{type(task_future_exception)}-分类:{getattr(class_button, 'btn_name')}, id:{getattr(class_button, 'btn_img_id')}, save_path:{getattr(class_button, 'btn_cover_save_path')}")
-            class_button.after(100, messagebox.showerror, args)
+            message = f"经过多次尝试,仍有future下载错误,报错信息为:{type(task_future_exception)}-分类:{getattr(class_button, 'btn_name')}, id:{getattr(class_button, 'btn_img_id')}, save_path:{getattr(class_button, 'btn_cover_save_path')}"
+            class_button.after_idle(show_toast_error, message, "Error", 3000)
 
     def update_btn_img(self, class_button):
         button_img_save_path = getattr(class_button, "btn_cover_save_path")
