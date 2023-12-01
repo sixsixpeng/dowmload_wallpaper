@@ -12,7 +12,7 @@ configer = my_configer()
 loger = get_logger()
 
 
-class class_img_frame(ScrolledFrame):
+class class_computer_scrolledframe(ScrolledFrame):
     def __init__(self, cover_type: str, line_num, class_id_cover_url_name_save_path_list, **kwargs):
         super().__init__(**kwargs)
 

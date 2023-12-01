@@ -12,7 +12,3 @@ def show_toast(message: str, title: str = "Error", icon_path="./img/error.png"):
            message,
            icon=os.path.abspath(icon_path)
            )
-
-
-if __name__ == '__main__':
-    show_toast(message="messagemessagemessagemessagemessagemessage")

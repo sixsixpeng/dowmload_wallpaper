@@ -47,20 +47,61 @@ def get_page_img(class_id: str, pageNo: int, page_sum: int):
     response = requests.get(class_page_url).json()
     loger.info(f"分类ID:{class_id},每页{page_sum}张,第{pageNo}页请求结果:{response}")
 
-    img_list = [
-        {
-            "img_tag": f"{img_info['tag'].replace('_全部_ _category_', '').replace('_  _category__  _category_', '_').replace('_ _category_ ', '_').replace('__  _category_', '_').replace('_  _category_', '_').strip('_')}_{img_info['class_id']}_{img_info['id']}".replace(" ", "_"),
-            "img_id": f"{img_info['class_id']}_{img_info['id']}",
-            "img_url": {
-                f"img_{img_info['resolution']}": img_info["url"],
-                "img_1600_900": img_info["img_1600_900"],
-                "img_1440_900": img_info["img_1440_900"],
-                "img_1366_768": img_info["img_1366_768"],
-                "img_1280_800": img_info["img_1280_800"],
-                "img_1280_1024": img_info["img_1280_1024"],
-                "img_1024_768": img_info["img_1024_768"]
-            }
-        } for img_info in response["data"]]
+    img_list = list()
+    for img_info in response["data"]:
+        img_dict = dict()
+        url_dict = dict()
+        url_key_list = list()
+        img_dict["img_tag"] = f"{img_info['tag'].replace('_全部_ _category_', '').replace('_  _category__  _category_', '_').replace('_ _category_ ', '_').replace('__  _category_', '_').replace('_  _category_', '_').strip('_')}_{img_info['class_id']}_{img_info['id']}".replace(" ", "_")
+        img_dict["img_id"] = f"{img_info['class_id']}_{img_info['id']}"
+        img_dict["url_key_list"] = url_key_list
+        img_dict["img_url"] = url_dict
+
+        try:
+            url_dict[f"img_{img_info['resolution']}"] = img_info["url"]
+            url_key_list.append(f"img_{img_info['resolution']}")
+        except KeyError:
+            loger.warning(f"未匹配最大尺寸,最大尺寸为{img_info['resolution']}, json对应img_info:{img_info}")
+
+        try:
+            url_dict["img_1600_900"] = img_info["img_1600_900"]
+            url_key_list.append("img_1600_900")
+        except KeyError:
+            loger.warning(f"未匹配到尺寸img_1600_900, json对应img_info:{img_info}")
+
+        try:
+            url_dict["img_1440_900"] = img_info["img_1440_900"]
+            url_key_list.append("img_1440_900")
+        except KeyError:
+            loger.warning(f"未匹配到尺寸img_1440_900, json对应img_info:{img_info}")
+
+        try:
+            url_dict["img_1366_768"] = img_info["img_1366_768"]
+            url_key_list.append("img_1366_768")
+        except KeyError:
+            loger.warning(f"未匹配到尺寸img_1366_768, json对应img_info:{img_info}")
+
+        try:
+            url_dict["img_1280_800"] = img_info["img_1280_800"]
+            url_key_list.append("img_1280_800")
+        except KeyError:
+            loger.warning(f"未匹配到尺寸img_1280_800, json对应img_info:{img_info}")
+
+        try:
+            url_dict["img_1280_1024"] = img_info["img_1280_1024"]
+            url_key_list.append("img_1280_1024")
+        except KeyError:
+            loger.warning(f"未匹配到尺寸img_1280_1024, json对应img_info:{img_info}")
+
+        try:
+            url_dict["img_1024_768"] = img_info["img_1024_768"]
+            url_key_list.append("img_1024_768")
+        except KeyError:
+            loger.warning(f"未匹配到尺寸img_1024_768, json对应img_info:{img_info}")
+
+        loger.info(f"")
+
+        img_list.append(img_dict)
 
     loger.info(f"截取分类ID:{class_id},每页{page_sum}张,第{pageNo}页结果:{img_list}")
     return img_list

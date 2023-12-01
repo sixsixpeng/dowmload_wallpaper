@@ -4,9 +4,9 @@ import os.path
 from tkinter.filedialog import askdirectory
 from ttkbootstrap import Toplevel, Button, Frame, Label
 from tools.img_tool import set_pil_img
-from public_widget.class_scrolledframe import class_img_frame
+from computer.class_scrolledframe import class_computer_scrolledframe
 from computer.computer_tools import computer_tool
-from computer.computer_class_page import computer_class_page
+from computer.class_page import computer_class_page
 from tools.get_configer import my_configer
 from tools.get_logger import get_logger
 
@@ -56,10 +56,10 @@ class computer_wallpaper(Toplevel, computer_tool):
         self.save_path_label = Label(self.btn_frame, text=os.path.abspath("./"))
 
         # 下载分类布局
-        self.img_class_frame = class_img_frame(cover_type="computer_cover",
-                                               master=self.computer_frame,
-                                               line_num=3,
-                                               class_id_cover_url_name_save_path_list=self.class_id_cover_url_name_save_path_list)
+        self.img_class_frame = class_computer_scrolledframe(cover_type="computer_cover",
+                                                            master=self.computer_frame,
+                                                            line_num=3,
+                                                            class_id_cover_url_name_save_path_list=self.class_id_cover_url_name_save_path_list)
 
         loger.info(f"电脑壁纸窗口组件创建")
 

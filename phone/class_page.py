@@ -1,10 +1,9 @@
 # -*- coding: UTF-8 -*-
-# 2023/11/26 23:41
+# 2023/11/26 23:42
 import os
-
-from ttkbootstrap import Toplevel, Frame, Button, Label, Entry
-from public_widget.class_page_frame import class_page_frame
-from computer.computer_tools import get_page_img
+from ttkbootstrap import Toplevel, Frame, Button, Label, Entry, IntVar
+from phone.class_page_frame import class_page_frame
+from phone.phone_tools import get_page_img
 from tools.get_configer import my_configer
 from tools.get_logger import get_logger
 from tools.img_tool import set_pil_img
@@ -13,29 +12,43 @@ configer = my_configer()
 loger = get_logger()
 
 
-class computer_class_page(Toplevel):
+class phone_class_page(Toplevel):
     """
     指定分类下载弹出窗口
+    [
+        {"img_name": f'{"_".join(img_info["tag"])}_{img_info["id"]}.jpg',
+         "img_id": img_info["id"],
+         "img_url":
+             {
+                 "thumb": img_info["thumb"],  # 预览350*540
+                 "img": img_info["img"],  # 标准大小1080*1920
+                 "preview": img_info["preview"]  # 最大2000*300,存在损坏的
+             }
+         } for img_info in response["res"]["vertical"]
+    ]
+
+    btn_img_id = getattr(btn, "btn_img_id")
+    btn_img_url = getattr(btn, "btn_img_url")
+    btn_name = getattr(btn, "btn_name")
+    btn_cover_save_path = getattr(btn, "btn_cover_save_path")
     """
 
-    def __init__(self, event, master, title, *args, **kwargs):
+    def __init__(self, event, *args, **kwargs):
         """
         根据传入的btn和master生成分类图片展示窗口
-        :param btn: 选择的class信息,btn本身可以通过以下方式获取分类信息
-            getattr(btn, "btn_img_id")
-            getattr(btn, "btn_img_url")
-            getattr(btn, "btn_name")
-            getattr(btn, "btn_cover_save_path")
+        :param btn: 选择的class信息,btn本身可以通过getattr(btn, property)方式获取,class_id和class_name
         :param master: 分类下图片窗口父对象
         :param args: Toplevel参数
         :param kwargs: Toplevel参数
         """
-        super().__init__(master=master, title=title, *args, **kwargs)
+        super().__init__(*args, **kwargs)
+
         self.master = event.widget
+
         self.class_id = getattr(self.master, "btn_img_id")
         self.class_name = getattr(self.master, "btn_name")
-        self.pageNo = 0
-        loger.info(f"打开了[{self.class_name}]窗口, 分类ID:{self.class_id}")
+        self.page_no = IntVar(self, 0)
+        self.page_sum = 45
 
         self.Toplevel_init()
         self.setupUI()
@@ -47,7 +60,7 @@ class computer_class_page(Toplevel):
         self.grab_set()  # 设置为模态窗口
         self.place_window_center()  # 居中
 
-        self.minsize(1500, 900)
+        self.minsize(1250, 900)
 
     def setupUI(self):
         # 空间布局组件
@@ -65,7 +78,7 @@ class computer_class_page(Toplevel):
         # 指定分页
         self.skip_page_button_img = set_pil_img("./img/skip_page.png", (50, 50))
         self.skip_page_button = Button(self.download_info_frame, text="跳转至", image=self.skip_page_button_img, compound='bottom')
-        self.skip_page_Entry = Entry(self.download_info_frame)
+        self.skip_page_Entry = Entry(self.download_info_frame, textvariable=self.page_no)
 
         # 确认下载按钮
         self.confirm_download_button_img = set_pil_img("./img/confirm.png", (50, 50))
@@ -79,7 +92,7 @@ class computer_class_page(Toplevel):
 
         # 预览空间___________________________________________________________________________________
         self.class_page_frame = class_page_frame(line_num=5,
-                                                 img_url_save_path_list=get_page_img(self.class_id, self.pageNo, 40),
+                                                 img_url_save_path_list=get_page_img(self.class_id, self.page_sum, self.page_no.get()),
                                                  master=self.class_frame)
 
     def setlayout(self):
@@ -89,8 +102,6 @@ class computer_class_page(Toplevel):
         self.class_page_frame.place(relx=0, rely=0.1, relwidth=1, relheight=0.9)
 
         # 按钮布局
-        # self.last_but.place(relx=0, rely=0.1, relwidth=0.1, relheight=0.8)
-        # self.next_but.place(relx=0.12, rely=0.1, relwidth=0.1, relheight=0.8)
         self.last_but.pack(side="left", padx=15)
         self.next_but.pack(side="left", padx=15)
         self.skip_page_button.pack(side="left", padx=3)
@@ -102,14 +113,15 @@ class computer_class_page(Toplevel):
     def setCallback(self):
         self.next_but.config(command=self.display_next_page)
         self.last_but.config(command=self.display_last_page)
+        self.skip_page_button.config(command=self.skip_specify_page)
 
     def setBalloon(self):
         pass
 
     def display_next_page(self):
-        self.pageNo += 1
+        self.page_no.set(self.page_no.get() + 1)
         next_class_page_frame = class_page_frame(line_num=5,
-                                                 img_url_save_path_list=get_page_img(self.class_id, self.pageNo, 40),
+                                                 img_url_save_path_list=get_page_img(self.class_id, self.page_sum, self.page_no.get()),
                                                  master=self.class_frame)
 
         self.class_page_frame.place_forget()
@@ -120,9 +132,9 @@ class computer_class_page(Toplevel):
         self.update()
 
     def display_last_page(self):
-        self.pageNo -= 1
+        self.page_no.set(self.page_no.get() - 1)
         last_class_page_frame = class_page_frame(line_num=5,
-                                                 img_url_save_path_list=get_page_img(self.class_id, self.pageNo, 40),
+                                                 img_url_save_path_list=get_page_img(self.class_id, self.page_sum, self.page_no.get()),
                                                  master=self.class_frame)
 
         self.class_page_frame.place_forget()
@@ -131,3 +143,18 @@ class computer_class_page(Toplevel):
         self.class_page_frame.place(relx=0, rely=0.1, relwidth=1, relheight=0.9)
 
         self.update()
+
+    def skip_specify_page(self):
+        last_class_page_frame = class_page_frame(line_num=5,
+                                                 img_url_save_path_list=get_page_img(self.class_id, self.page_sum, self.page_no.get()),
+                                                 master=self.class_frame)
+
+        self.class_page_frame.place_forget()
+        self.class_page_frame.destroy()
+        self.class_page_frame = last_class_page_frame
+        self.class_page_frame.place(relx=0, rely=0.1, relwidth=1, relheight=0.9)
+
+        self.update()
+
+    def update_page_img_infolist(self):
+        self.page_img_infolist = get_page_img(self.class_id, self.page_no.get(), self.page_sum)

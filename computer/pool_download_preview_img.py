@@ -17,13 +17,14 @@ configer = my_configer()
 loger = get_logger()
 
 
-class pool_download_preview_img:
+class pool_download_computer_preview_img:
     """
     在线程池进行独立下载分类封面,并after回调更新封面
     传入的btn_list 确保btn包含以下属性
         getattr(check_btn, "img_tag_id_urls") =  {
         "img_tag": f"{img_info['utag']}_{img_info['class_id']}_{img_info['id']}".replace(" ", "_"),
         "img_id": f"{img_info['class_id']}_{img_info['id']}",
+        "url_key_list":["img_1600_900",...],
         "img_url": {
             f"img_{img_info['resolution']}": img_info["url"],
             "img_1600_900": img_info["img_1600_900"],
@@ -49,7 +50,7 @@ class pool_download_preview_img:
             for check_button in self.button_list:
                 btn_setattr_info = getattr(check_button, "img_tag_id_urls")
                 save_path = os.path.abspath(f"./cache/computer_cache/{btn_setattr_info['img_id']}.jpg")
-                url = btn_setattr_info["img_url"]["img_1024_768"]
+                url = btn_setattr_info["img_url"][btn_setattr_info["url_key_list"][-1]]
 
                 setattr(check_button, "save_path", save_path)
                 setattr(check_button, "url", url)

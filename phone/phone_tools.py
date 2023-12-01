@@ -28,108 +28,113 @@ class phone_tool:
 
         loger.info(f"手机壁纸分类处理结果:{self.class_id_cover_url_name_save_path_list}")
 
-    def get_page_img(self, class_id: str, page_num: int, skip_sum: int):
-        """
-        根据类别id和页码获取对应分页所有图片地址
-        :param class_id: 分类id
-        :param page_num: 每页数量数
-        :param skip_sum: 跳过图片数,0起
-        :return: 返回图片信息,其中thumb是预览图,
-        """
-        class_page_url = f"http://service.picasso.adesk.com/v1/vertical/category/{class_id}/vertical?limit={page_num}&skip={skip_sum}&adult=false&first=1&url=http://service.picasso.adesk.com/v1/vertical/category/4e4d610cdf714d2966000003/vertical&order=new"
 
-        response = requests.get(class_page_url).json()
-        loger.info(f"分类ID:{class_id},每页{page_num}张,从{skip_sum}起当页请求结果:{response}")
+def get_page_img(class_id: str, page_num: int, skip_no: int):
+    """
+    根据类别id和页码获取对应分页所有图片地址
+    :param class_id: 分类id
+    :param page_num: 每页数量数
+    :param skip_sum: 跳过图片数,0起
+    :return: 返回图片信息,其中thumb是预览图,
+    """
+    skip_num = skip_no * page_num
+    class_page_url = f"http://service.picasso.adesk.com/v1/vertical/category/{class_id}/vertical?limit={page_num}&skip={skip_num}&adult=false&first=1&url=http://service.picasso.adesk.com/v1/vertical/category/4e4d610cdf714d2966000003/vertical&order=new"
 
-        page_img_infolist = [
-            {"img_name": f'{"_".join(img_info["tag"])}_{img_info["id"]}.jpg',
-             "img_info":
-                 {
-                     "thumb": img_info["thumb"],
-                     "img": img_info["img"],
-                     "preview": img_info["preview"]
-                 }
-             } for img_info in response["res"]["vertical"]
-        ]
+    response = requests.get(class_page_url).json()
+    loger.info(f"指定分类按页请求 分类ID:{class_id},每页{page_num}张,从{skip_num}张起,url:{class_page_url}当页请求结果:{response}")
 
-        loger.info(f"分类ID:{class_id},每页{page_num}张,从{skip_sum}起当页最终处理分类请求结果:{page_img_infolist}")
+    page_img_infolist = [
+        {"img_name": f'{"_".join(img_info["tag"])}_{img_info["id"]}.jpg',
+         "img_id": img_info["id"],
+         "img_urls":
+             {
+                 "thumb": img_info["thumb"],  # 预览350*540
+                 "img": img_info["img"],  # 标准大小1080*1920
+                 "preview": img_info["preview"]  # 最大2000*300,存在损坏的
+             }
+         } for img_info in response["res"]["vertical"]
+    ]
 
-        return page_img_infolist
+    loger.info(f"分类ID:{class_id},每页{page_num}张,从{skip_num}起当页最终处理分类请求结果:{page_img_infolist}")
 
-    def get_new_img(self, page_num: int, skip_sum: int):
-        """
-        根据接口返回指定数量的最新壁纸
-        :param page_num: 每页数量,默认16
-        :param skip_sum: 跳过数量,为page_num的整数倍
-        """
-        new_url = f"http://service.picasso.adesk.com/v1/vertical/vertical?limit={page_num}&skip={skip_sum}&adult=false&first=1&order=new"
-        response = requests.get(new_url).json()
-        loger.info(f"最新壁纸,每页{page_num}张,从{skip_sum}起当页请求结果:{response}")
-
-        new_img_infolist = [
-            {"img_name": f'{"_".join(img_info["tag"])}_{img_info["id"]}.jpg',
-             "img_info":
-                 {
-                     "thumb": img_info["thumb"],
-                     "img": img_info["img"],
-                     "preview": img_info["preview"]
-                 }
-             } for img_info in response["res"]["vertical"]
-        ]
-
-        loger.info(f"最新壁纸,每页{page_num}张,从{skip_sum}起当页最终处理分类请求结果:{new_img_infolist}")
-        return new_img_infolist
-
-    def get_hot_img(self, page_num: int, skip_sum: int):
-        """
-        根据接口返回指定数量的最新壁纸
-        :param page_num: 每页数量,默认16
-        :param skip_sum: 跳过数量,为page_num的整数倍
-        """
-        new_url = f"http://service.picasso.adesk.com/v1/vertical/vertical?limit={page_num}&skip={skip_sum}&adult=false&first=1&order=hot"
-        response = requests.get(new_url).json()
-        loger.info(f"热门壁纸,每页{page_num}张,从{skip_sum}起当页请求结果:{response}")
-
-        new_img_infolist = [
-            {"img_name": f'{"_".join(img_info["tag"])}_{img_info["id"]}.jpg',
-             "img_info":
-                 {
-                     "thumb": img_info["thumb"],
-                     "img": img_info["img"],
-                     "preview": img_info["preview"]
-                 }
-             } for img_info in response["res"]["vertical"]
-        ]
-
-        loger.info(f"热门壁纸,每页{page_num}张,从{skip_sum}起当页最终处理分类请求结果:{new_img_infolist}")
-        return new_img_infolist
-
-    def get_search_img(self, keywords, page_num: int, skip_sum: int):
-        """
-        根据关键词搜索,并返回处理后的结果
-        搜索：
-        :param keywords: 搜索关键词
-        :param page_num: 每页数量,默认16
-        :param skip_sum: 跳过数量,为page_num的整数倍
-        """
-        search_url = f"http://so.picasso.adesk.com/v1/search/vertical/resource/{keywords}?limit={page_num}&channel=default&skip={skip_sum}&adult=false&first=0&order=new"
-        response = requests.get(search_url).json()
-        loger.info(f"搜索壁纸关键字:{keywords},每页{page_num}张,从{skip_sum}起当页请求结果:{response}")
-
-        search_img_infolist = [
-            {"img_name": f'{"_".join(img_info["tag"])}_{img_info["id"]}.jpg',
-             "img_info":
-                 {
-                     "thumb": img_info["thumb"],
-                     "img": img_info["img"],
-                     "preview": img_info["preview"]
-                 }
-             } for img_info in response["res"]["vertical"]
-        ]
-
-        loger.info(f"搜索壁纸关键字:{keywords},每页{page_num}张,从{skip_sum}起当页最终处理分类请求结果:{search_img_infolist}")
-        return search_img_infolist
+    return page_img_infolist
 
 
-if __name__ == '__main__':
-    phone_tool()
+def get_new_img(page_num: int, skip_sum: int):
+    """
+    根据接口返回指定数量的最新壁纸
+    :param page_num: 每页数量,默认16
+    :param skip_sum: 跳过数量,为page_num的整数倍
+    """
+    new_url = f"http://service.picasso.adesk.com/v1/vertical/vertical?limit={page_num}&skip={skip_sum}&adult=false&first=1&order=new"
+    response = requests.get(new_url).json()
+    loger.info(f"最新壁纸,每页{page_num}张,从{skip_sum}起当页请求结果:{response}")
+
+    new_img_infolist = [
+        {"img_name": f'{"_".join(img_info["tag"])}_{img_info["id"]}.jpg',
+         "img_id": img_info["id"],
+         "img_urls":
+             {
+                 "thumb": img_info["thumb"],  # 预览350*540
+                 "img": img_info["img"],  # 标准大小1080*1920
+                 "preview": img_info["preview"]  # 最大2000*300,存在损坏的
+             }
+         } for img_info in response["res"]["vertical"]
+    ]
+
+    loger.info(f"最新壁纸,每页{page_num}张,从{skip_sum}起当页最终处理分类请求结果:{new_img_infolist}")
+    return new_img_infolist
+
+
+def get_hot_img(page_num: int, skip_sum: int):
+    """
+    根据接口返回指定数量的最新壁纸
+    :param page_num: 每页数量,默认16
+    :param skip_sum: 跳过数量,为page_num的整数倍
+    """
+    new_url = f"http://service.picasso.adesk.com/v1/vertical/vertical?limit={page_num}&skip={skip_sum}&adult=false&first=1&order=hot"
+    response = requests.get(new_url).json()
+    loger.info(f"热门壁纸,每页{page_num}张,从{skip_sum}起当页请求结果:{response}")
+
+    new_img_infolist = [
+        {"img_name": f'{"_".join(img_info["tag"])}_{img_info["id"]}.jpg',
+         "img_id": img_info["id"],
+         "img_urls":
+             {
+                 "thumb": img_info["thumb"],  # 预览350*540
+                 "img": img_info["img"],  # 标准大小1080*1920
+                 "preview": img_info["preview"]  # 最大2000*300,存在损坏的
+             }
+         } for img_info in response["res"]["vertical"]
+    ]
+
+    loger.info(f"热门壁纸,每页{page_num}张,从{skip_sum}起当页最终处理分类请求结果:{new_img_infolist}")
+    return new_img_infolist
+
+
+def get_search_img(keywords, page_num: int, skip_sum: int):
+    """
+    根据关键词搜索,并返回处理后的结果
+    搜索：
+    :param keywords: 搜索关键词
+    :param page_num: 每页数量,默认16
+    :param skip_sum: 跳过数量,为page_num的整数倍
+    """
+    search_url = f"http://so.picasso.adesk.com/v1/search/vertical/resource/{keywords}?limit={page_num}&channel=default&skip={skip_sum}&adult=false&first=0&order=new"
+    response = requests.get(search_url).json()
+    loger.info(f"搜索壁纸关键字:{keywords},每页{page_num}张,从{skip_sum}起当页请求结果:{response}")
+
+    search_img_infolist = [
+        {"img_name": f'{"_".join(img_info["tag"])}_{img_info["id"]}.jpg',
+         "img_id": img_info["id"],
+         "img_urls":
+             {
+                 "thumb": img_info["thumb"],  # 预览350*540
+                 "img": img_info["img"],  # 标准大小1080*1920
+                 "preview": img_info["preview"]  # 最大2000*300,存在损坏的
+             }
+         } for img_info in response["res"]["vertical"]
+    ]
+
+    loger.info(f"搜索壁纸关键字:{keywords},每页{page_num}张,从{skip_sum}起当页最终处理分类请求结果:{search_img_infolist}")
+    return search_img_infolist
