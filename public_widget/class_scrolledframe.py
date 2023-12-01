@@ -43,12 +43,13 @@ class class_img_frame(ScrolledFrame):
             setattr(btn, "btn_name", class_id_cover_url_name_save_path[2])
             setattr(btn, "btn_cover_save_path", os.path.abspath(class_id_cover_url_name_save_path[3]))
 
+            # 按钮
             self.class_btn_list.append(btn)
 
+            # 布局和拉伸策略
             if column % self.line_num == 0 and column != 0:
                 row += 1
-
-            btn.grid(row=row, column=column % self.line_num, ipadx=10, ipady=30)
+            btn.grid(row=row, column=column % self.line_num, ipadx=10, ipady=10)
             self.grid_rowconfigure(row, weight=1)
             self.grid_columnconfigure(column % self.line_num, weight=1)
 

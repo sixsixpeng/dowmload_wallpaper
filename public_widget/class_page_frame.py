@@ -2,7 +2,10 @@
 # 2023/11/30 20:49
 from threading import Thread
 from ttkbootstrap.scrolled import ScrolledFrame
-from ttkbootstrap import Checkbutton, BooleanVar
+from ttkbootstrap import Checkbutton, BooleanVar, Toplevel
+
+from public_widget.double_clicked_top import double_clicked_top
+from tools.img_tool import set_pil_img
 from tools.pool_download_preview_img import pool_download_preview_img
 from tools.get_configer import my_configer
 from tools.get_logger import get_logger
@@ -57,15 +60,17 @@ class class_page_frame(ScrolledFrame):
             btn_variable = BooleanVar()
             check_btn = Checkbutton(self, variable=btn_variable)
 
-            setattr(check_btn, "variable", btn_variable)
-
             # 绑定属性方便线程池调用
+            setattr(check_btn, "variable", btn_variable)
             setattr(check_btn, "img_tag_id_urls", img_tag_id_urls)
 
+            # 设置双击预览
+            check_btn.bind("<Double-Button-1>", self.double_clicked)
+
+            # 布局和拉伸策略
             if column % self.line_num == 0 and column != 0:
                 row += 1
-
-            check_btn.grid(row=row, column=column % self.line_num, ipadx=10, ipady=30)
+            check_btn.grid(row=row, column=column % self.line_num, ipadx=10, ipady=10)
             self.master.grid_rowconfigure(row, weight=1)
             self.master.grid_columnconfigure(column % self.line_num, weight=1)
 
@@ -88,3 +93,14 @@ class class_page_frame(ScrolledFrame):
                 class_page_select_btn_list.append(check_button)
 
         return class_page_select_btn_list
+
+    def double_clicked(self, event):
+        """
+        预览按钮双击回调
+        """
+        button = event.widget
+        img_save_path = getattr(button, "save_path")
+        double_clicked_top(img_save_path,
+                           title=img_save_path,  # 窗口标题
+                           resizable=(False, False)  # 拉伸策略
+                           )

@@ -8,6 +8,7 @@ from tools.get_logger import get_logger
 configer = my_configer()
 loger = get_logger()
 
+
 def set_pil_img(image_path: str, size: tuple):
     """
     根据提供的地址和尺寸,修改图像后返回对应btn_pil_PhotoImage,并给其他加上size和image_path属性

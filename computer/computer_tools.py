@@ -35,8 +35,6 @@ class computer_tool:
             self.class_id_cover_url_name_save_path_list.append([class_id_name[0], class_cover_img_url, class_id_name[1], class_cover_img_save_path])
 
 
-
-
 def get_page_img(class_id: str, pageNo: int, page_sum: int):
     """
     根据类别id和页码获取对应分页所有图片地址
@@ -51,7 +49,7 @@ def get_page_img(class_id: str, pageNo: int, page_sum: int):
 
     img_list = [
         {
-            "img_tag": f"{img_info['utag']}_{img_info['class_id']}_{img_info['id']}".replace(" ", "_"),
+            "img_tag": f"{img_info['tag'].replace('_全部_ _category_', '').replace('_  _category__  _category_', '_').replace('_ _category_ ', '_').replace('__  _category_', '_').replace('_  _category_', '_').strip('_')}_{img_info['class_id']}_{img_info['id']}".replace(" ", "_"),
             "img_id": f"{img_info['class_id']}_{img_info['id']}",
             "img_url": {
                 f"img_{img_info['resolution']}": img_info["url"],
