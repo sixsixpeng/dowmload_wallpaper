@@ -37,27 +37,40 @@ def get_page_img(class_id: str, page_num: int, skip_no: int):
     :param skip_sum: 跳过图片数,0起
     :return: 返回图片信息,其中thumb是预览图,
     """
-    skip_num = skip_no * page_num
-    class_page_url = f"http://service.picasso.adesk.com/v1/vertical/category/{class_id}/vertical?limit={page_num}&skip={skip_num}&adult=false&first=1&url=http://service.picasso.adesk.com/v1/vertical/category/4e4d610cdf714d2966000003/vertical&order=new"
 
-    response = requests.get(class_page_url).json()
-    loger.info(f"指定分类按页请求 分类ID:{class_id},每页{page_num}张,从{skip_num}张起,url:{class_page_url}当页请求结果:{response}")
+    def _get_page_img(_skip_no):
+        skip_sum = _skip_no * page_num
+        nonlocal all_page_img_info_list
+        class_page_url = f"http://service.picasso.adesk.com/v1/vertical/category/{class_id}/vertical?limit={page_num}&skip={skip_sum}&adult=false&first=1&url=http://service.picasso.adesk.com/v1/vertical/category/4e4d610cdf714d2966000003/vertical&order=new"
 
-    page_img_infolist = [
-        {"img_name": f'{"_".join(img_info["tag"])}_{img_info["id"]}.jpg',
-         "img_id": img_info["id"],
-         "img_urls":
-             {
-                 "thumb": img_info["thumb"],  # 预览350*540
-                 "img": img_info["img"],  # 标准大小1080*1920
-                 "preview": img_info["preview"]  # 最大2000*300,存在损坏的
-             }
-         } for img_info in response["res"]["vertical"]
-    ]
+        response = requests.get(class_page_url).json()
+        loger.info(f"指定分类按页请求 分类ID:{class_id},每页{page_num}张,从{skip_sum}张起,url:{class_page_url}当页请求结果:{response}")
 
-    loger.info(f"分类ID:{class_id},每页{page_num}张,从{skip_num}起当页最终处理分类请求结果:{page_img_infolist}")
+        page_img_infolist1 = [
+            {"img_name": f'{"_".join(img_info["tag"])}_{img_info["id"]}.jpg',
+             "img_id": img_info["id"],
+             "img_urls":
+                 {
+                     "thumb": img_info["thumb"],  # 预览350*540
+                     "img": img_info["img"],  # 标准大小1080*1920
+                     "preview": img_info["preview"]  # 最大2000*300,存在损坏的
+                 }
+             } for img_info in response["res"]["vertical"]
+        ]
 
-    return page_img_infolist
+        loger.info(f"半页请求,分类ID:{class_id},每页{page_num}张,从{skip_sum}起当页最终处理分类请求结果:{page_img_infolist1}")
+
+        nonlocal all_page_img_info_list
+        all_page_img_info_list += page_img_infolist1
+
+    all_page_img_info_list = list()
+    _get_page_img(skip_no * 3)
+    _get_page_img(skip_no * 3 + 1)
+    _get_page_img(skip_no * 3 + 2)
+
+    loger.info(f"获取分类下图片最终请求结果,分类ID:{class_id},每页{page_num}张,从{skip_no * page_num * 2}起当页最终处理分类请求结果:{all_page_img_info_list}")
+
+    return all_page_img_info_list
 
 
 def get_new_img(page_num: int, skip_sum: int):

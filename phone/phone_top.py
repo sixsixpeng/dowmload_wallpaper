@@ -2,7 +2,7 @@
 # 2023/11/19 17:02
 import os
 from tkinter.filedialog import askdirectory
-from ttkbootstrap import Toplevel, Button, Frame,Label
+from ttkbootstrap import Toplevel, Button, Frame, Label
 from phone.class_page import phone_class_page
 from tools.img_tool import set_pil_img
 from phone.class_scrolledframe import class_computer_scrolledframe

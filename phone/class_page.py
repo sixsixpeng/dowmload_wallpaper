@@ -48,7 +48,7 @@ class phone_class_page(Toplevel):
         self.class_id = getattr(self.master, "btn_img_id")
         self.class_name = getattr(self.master, "btn_name")
         self.page_no = IntVar(self, 0)
-        self.page_sum = 45
+        self.page_sum = 40  # 获取三倍这个数字,超出50后一页返回30
 
         self.Toplevel_init()
         self.setupUI()
