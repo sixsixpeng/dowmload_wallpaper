@@ -1,10 +1,8 @@
 # -*- coding: UTF-8 -*-
 # 2023/11/16 13:14
 import os.path
-from ttkbootstrap import Window, Combobox, Style, Label, RIGHT, Frame, Button, PhotoImage as tkPhotoImage
+from ttkbootstrap import Window, Combobox, Style, Label, Frame, Button, PhotoImage as tkPhotoImage
 from ttkbootstrap.tooltip import ToolTip
-from PIL.ImageTk import PhotoImage as pil_PhotoImage
-from PIL import Image
 from phone.phone_top import phone_wallpaper
 from computer.computer_top import computer_wallpaper
 from tools.get_configer import my_configer
@@ -20,9 +18,11 @@ class root(Window):
         super().__init__()
 
         self.theme_style = Style()
-        self.select_theme = configer.get_config("main", "style")
+        self.select_theme = configer.get("main", "style")
         self.show_computer = False
         self.show_phone = False
+
+        loger.info(f"读取配置同步主题:{self.select_theme}")
 
         self.fps = 60  # 设置的帧率
         self.frame_time = int(1000 / self.fps)  # 每帧的毫秒数
@@ -82,10 +82,12 @@ class root(Window):
 
         # 选择主题区域---------------------------------------------------
         self.theme_names = Style().theme_names()  # ['cosmo', 'flatly', 'litera', 'minty', 'lumen', 'sandstone', 'yeti', 'pulse', 'united', 'morph', 'journal', 'darkly', 'superhero', 'solar', 'cyborg', 'vapor', 'simplex', 'cerculean']
-        self.style_Label = Label(self.theme_Frame, text=self.theme_names[14], font="-size 24 -weight bold")
+        self.style_Label = Label(self.theme_Frame, text=self.select_theme, font="-size 24 -weight bold")
         self.style_Combobox = Combobox(self.theme_Frame, state="readonly", values=self.theme_names)
         # 设置默认主题
-        self.style_Combobox.current(14)
+        loger.info(f"{type(self.theme_names)}, {self.select_theme}, {self.theme_names}")
+        ini_theme_index = self.theme_names.index(self.select_theme)
+        self.style_Combobox.current(ini_theme_index)
         self.theme_style.theme_use(self.select_theme)
 
         loger.info(f"选择主题区域组件生成")
@@ -117,11 +119,11 @@ class root(Window):
         self.theme_Frame.pack()
         self.type_frame.pack()
 
-        self.style_Label.pack(padx=10, side=RIGHT)
-        self.style_Combobox.pack(padx=10, side=RIGHT)
+        self.style_Label.pack(padx=10, side="left")
+        self.style_Combobox.pack(padx=10, side="left")
 
-        self.computer_Button.pack(padx=10, side=RIGHT)
-        self.phone_Button.pack(padx=10, side=RIGHT)
+        self.computer_Button.pack(padx=10, side="left")
+        self.phone_Button.pack(padx=10, side="left")
 
         loger.info(f"主窗口组件布局")
 
@@ -144,7 +146,7 @@ class root(Window):
         self.style_Label.configure(text=self.select_theme)
 
         # 更新配置,方法自动保存配置
-        configer.set_config("main", "style", self.select_theme)
+        configer.set("main", "style", self.select_theme)
         loger.info(f"选择主题更新,全局主题更新为{self.select_theme}")
 
     def show_computer_Top(self, event):
