@@ -1,6 +1,8 @@
 # -*- coding: UTF-8 -*-
 # 2023/11/26 23:31
 import os
+from concurrent.futures import ThreadPoolExecutor
+
 import requests
 from tools.get_configer import my_configer
 from tools.get_logger import get_logger
@@ -25,14 +27,35 @@ class computer_tool:
 
         # 遍历获取所有分类的id 封面图 分类名,包含待下载的分类[id, cover_img_url, name]的二元数组
         self.class_id_cover_url_name_save_path_list = list()
-        for class_id_name in self.class_id_name_list:
-            class_cover_img_save_path = os.path.abspath(f"./cache/computer_cover/{class_id_name[0]}.jpg")
-            class_page_url = f"http://wallpaper.apc.360.cn/index.php?c=WallPaper&a=getAppsByCategory&cid={class_id_name[0]}&start=0&count=1&from=360chrome"
-            class_page_response = requests.get(class_page_url).json()
-            loger.info(f"获取{class_id_name}首张图单页页请求结果:{class_page_response}")
 
-            class_cover_img_url = class_page_response["data"][0]["img_1024_768"]
-            self.class_id_cover_url_name_save_path_list.append([class_id_name[0], class_cover_img_url, class_id_name[1], class_cover_img_save_path])
+        with ThreadPoolExecutor(max_workers=8) as computer_cover_pool:
+            for class_id_name in self.class_id_name_list:
+                get_classinfo_future = computer_cover_pool.submit(self.get_class_info, class_id_name)
+                get_classinfo_future.add_done_callback(self.get_class_info_callback)
+                setattr(get_classinfo_future, "class_id_name", class_id_name)
+
+            computer_cover_pool.shutdown(wait=True)  # 等待所有线程结束
+
+    def get_class_info(self, class_id_name):
+        class_cover_img_save_path = os.path.abspath(f"./cache/computer_cover/{class_id_name[0]}.jpg")
+        class_page_url = f"http://wallpaper.apc.360.cn/index.php?c=WallPaper&a=getAppsByCategory&cid={class_id_name[0]}&start=0&count=1&from=360chrome"
+        class_page_response = requests.get(class_page_url).json()
+        loger.info(f"获取{class_id_name}首张图单页页请求结果:{class_page_response}")
+
+        class_cover_img_url = class_page_response["data"][0]["img_1024_768"]
+        self.class_id_cover_url_name_save_path_list.append([class_id_name[0], class_cover_img_url, class_id_name[1], class_cover_img_save_path])
+
+    def get_class_info_callback(self, task_future):
+        task_future_result = task_future.result()
+        class_id_name = getattr(task_future, "class_id_name")
+        try:
+            # 如果返回None表示下载成功,更新对应按钮图片
+            if task_future_result is None:
+                loger.info(f"获取分类信息线程回调id_name:{class_id_name}")
+
+        except:
+            task_future_exception = task_future.exception()
+            loger.error(f"获取分类信息线程遇到错误,报错信息为:{type(task_future_exception)}-id_name:{class_id_name}")
 
 
 def get_page_img(class_id: str, pageNo: int, page_sum: int):
