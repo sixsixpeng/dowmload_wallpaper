@@ -11,7 +11,7 @@ configer = my_configer()
 loger = get_logger()
 
 
-class phone_class_download(Toplevel):
+class class_download_page(Toplevel):
     """
     指定分类下载弹出窗口
     """

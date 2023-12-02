@@ -15,12 +15,13 @@ configer = my_configer()
 loger = get_logger()
 
 
-class class_page_frame(ScrolledFrame):
+class check_button_scrolledframe(ScrolledFrame):
     def __init__(self, line_num, img_url_save_path_list, **kwargs):
         """
         [
             {"img_name": f'{"_".join(img_info["tag"])}_{img_info["id"]}.jpg',
              "img_id": img_info["id"],
+             "img_tag": ...,
              "img_url":
                  {
                      "thumb": img_info["thumb"],  # 预览350*540
@@ -99,12 +100,14 @@ class class_page_frame(ScrolledFrame):
         button = event.widget
         img_url = getattr(button, "img_name_id_urls")["img_urls"]["img"]
         img_name = getattr(button, "img_name_id_urls")["img_name"]
+        img_tag = getattr(button, "img_name_id_urls")["img_tag"]
+
         save_path = os.path.abspath(f"./cache/phone_cache/max_{img_name}")
 
         self.download_img(img_url, save_path)
 
         double_clicked_top(save_path,
-                           title=img_url,  # 窗口标题
+                           title=img_tag,  # 窗口标题
                            resizable=(False, False)  # 拉伸策略
                            )
 
