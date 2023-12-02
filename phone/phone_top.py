@@ -9,6 +9,7 @@ from phone.new_page import new_page
 from phone.search_page import search_page
 from tools.img_tool import set_pil_img
 from phone.class_button_scrolledframe import class_button_scrolledframe
+from phone.class_download_page import class_download_page
 from phone.phone_tools import phone_tool
 from tools.get_configer import my_configer
 from tools.get_logger import get_logger
@@ -121,7 +122,11 @@ class phone_wallpaper(Toplevel, phone_tool):
                                                                         ))
 
         # 分类下载按钮回调
-        # self.class_downnload_btn.bind("<ButtonRelease-1>", lambda x: )
+        self.class_downnload_btn.config(command=lambda: class_download_page(self.class_id_cover_url_name_save_path_list,
+                                                                            master=self,
+                                                                            title="电脑分类批量下载",
+                                                                            resizable=(True, True)
+                                                                            ))
 
         loger.info(f"电脑壁纸窗口组件设置回调")
 
@@ -131,14 +136,3 @@ class phone_wallpaper(Toplevel, phone_tool):
         :return:
         """
         pass
-
-    def select_save_path(self):
-        """
-        设置保存位置回调方法
-        """
-        self.save_path = askdirectory(initialdir="./", title="选择目录", parent=self)
-        if self.save_path == "":
-            self.save_path = os.path.abspath("./")
-        self.save_path_label.config(text=os.path.abspath(self.save_path))
-
-        loger.info(f"电脑壁纸选择保存目录,最终处理后地址L{self.save_path}")

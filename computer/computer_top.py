@@ -1,11 +1,11 @@
 # -*- coding: UTF-8 -*-
 # 2023/11/19 17:03
-import os.path
-from tkinter.filedialog import askdirectory
-from ttkbootstrap import Toplevel, Button, Frame, Label
+
+from ttkbootstrap import Toplevel, Button, Frame
 from tools.img_tool import set_pil_img
 from computer.class_scrolledframe import class_computer_scrolledframe
 from computer.computer_tools import computer_tool
+from computer.class_download_page import class_download_page
 from computer.class_page import computer_class_page
 from tools.get_configer import my_configer
 from tools.get_logger import get_logger
@@ -46,14 +46,7 @@ class computer_wallpaper(Toplevel, computer_tool):
 
         # 下载按钮
         self.class_downnload_btn_img = set_pil_img("./img/download.png", (25, 25))
-        self.class_downnload_btn = Button(self.btn_frame, image=self.class_downnload_btn_img, text="梭哈", compound='bottom')
-
-        # 选择保存目录按钮
-        self.save_path_btn_img = set_pil_img("./img/set_save_path.png", (25, 25))
-        self.save_path_btn = Button(master=self.btn_frame, text="设置下载目录", image=self.save_path_btn_img, compound='bottom')
-
-        # 保存目录label
-        self.save_path_label = Label(self.btn_frame, text=os.path.abspath("./"))
+        self.class_downnload_btn = Button(self.btn_frame, image=self.class_downnload_btn_img, text="按分类批量下载", compound='bottom')
 
         # 下载分类布局
         self.img_class_frame = class_computer_scrolledframe(cover_type="computer_cover",
@@ -73,8 +66,6 @@ class computer_wallpaper(Toplevel, computer_tool):
         self.img_class_frame.place(relx=0, rely=0.1, relwidth=1, relheight=0.94)
 
         self.class_downnload_btn.pack(side="left", padx=0)
-        self.save_path_btn.pack(side="left", padx=5)
-        self.save_path_label.pack(side="left", padx=5)
 
         self.update()
 
@@ -92,7 +83,12 @@ class computer_wallpaper(Toplevel, computer_tool):
                                                                                             title,  # 窗口标题
                                                                                             resizable=(False, True)
                                                                                             ))
-        self.save_path_btn.config(command=self.select_save_path)
+
+        self.class_downnload_btn.config(command=lambda: class_download_page(self.class_id_cover_url_name_save_path_list,
+                                                                            master=self,
+                                                                            title="电脑分类批量下载",
+                                                                            resizable=(True, True)
+                                                                            ))
 
         loger.info(f"电脑壁纸窗口组件设置回调")
 
@@ -103,17 +99,6 @@ class computer_wallpaper(Toplevel, computer_tool):
         pass
 
         loger.info(f"电脑壁纸窗口组件设置提示")
-
-    def select_save_path(self):
-        """
-        设置保存位置回调方法
-        """
-        self.save_path = askdirectory(initialdir="./", title="选择目录", parent=self)
-        if self.save_path == "":
-            self.save_path = os.path.abspath("./")
-        self.save_path_label.config(text=os.path.abspath(self.save_path))
-
-        loger.info(f"电脑壁纸选择保存目录,最终处理后地址L{self.save_path}")
 
 
 if __name__ == '__main__':
