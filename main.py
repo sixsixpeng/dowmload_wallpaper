@@ -24,12 +24,19 @@ class root(Window):
         self.show_computer = False
         self.show_phone = False
 
+        self.fps = 60  # 设置的帧率
+        self.frame_time = int(1000 / self.fps)  # 每帧的毫秒数
+        self.update_counter()
+
         self.mk_dir()
         self.windows_init()
         self.setupUI()
         self.setlayout()
         self.setCallback()
         self.setBalloon()
+
+    def update_counter(self):
+        self.after(self.frame_time, self.update_counter)
 
     def windows_init(self):
         """
