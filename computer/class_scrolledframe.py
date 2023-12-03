@@ -20,7 +20,6 @@ class class_computer_scrolledframe(ScrolledFrame):
         self.class_id_cover_url_name_save_path_list = class_id_cover_url_name_save_path_list
         self.cover_type = cover_type
         self.class_btn_list = list()  # 生成的所有按钮
-        self.autohide_scrollbar()
 
         self.add_img_class()
 

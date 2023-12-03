@@ -1,12 +1,15 @@
 # -*- coding: UTF-8 -*-
 # 2023/11/26 23:42
 import os
-from ttkbootstrap import Toplevel, Frame, Button, Label, Entry, IntVar
-from phone.check_button_scrolledframe import check_button_scrolledframe
+from ttkbootstrap import Toplevel, Frame, Button, Label, IntVar
+from ttkbootstrap.tooltip import ToolTip
+from tkinter import filedialog
+from phone.class_hot_new_search_frame import class_hot_new_search_frame
 from phone.phone_tools import get_page_img
 from tools.get_configer import my_configer
 from tools.get_logger import get_logger
 from tools.img_tool import set_pil_img
+from tools.input_validation import int_placeholder_Entry
 
 configer = my_configer()
 loger = get_logger()
@@ -33,7 +36,7 @@ class class_page(Toplevel):
     btn_cover_save_path = getattr(btn, "btn_cover_save_path")
     """
 
-    def __init__(self, event, title,*args, **kwargs):
+    def __init__(self, event, title, *args, **kwargs):
         """
         根据传入的btn和master生成分类图片展示窗口
         :param btn: 选择的class信息,btn本身可以通过getattr(btn, property)方式获取,class_id和class_name
@@ -79,11 +82,15 @@ class class_page(Toplevel):
         # 指定分页
         self.skip_page_button_img = set_pil_img("./img/skip_page.png", (50, 50))
         self.skip_page_button = Button(self.download_info_frame, text="跳转至", image=self.skip_page_button_img, compound='bottom')
-        self.skip_page_Entry = Entry(self.download_info_frame, textvariable=self.page_no)
+        self.skip_page_entry = int_placeholder_Entry(self.download_info_frame, placeholder="在此填写跳转分页", textvariable=self.page_no)
 
         # 确认下载按钮
         self.confirm_download_button_img = set_pil_img("./img/confirm.png", (50, 50))
         self.confirm_download_button = Button(self.download_info_frame, text="确认下载", image=self.confirm_download_button_img, compound='bottom')
+
+        # 本页全下载
+        self.select_all_btn_img = set_pil_img("./img/select_all.png", (50, 50))
+        self.select_all_btn = Button(self.download_info_frame, text="本页全部下载", image=self.select_all_btn_img, compound='bottom')
 
         # 保存按钮,保存label
         self.save_path = os.path.abspath('./')
@@ -92,8 +99,8 @@ class class_page(Toplevel):
         self.save_to_label = Label(self.download_info_frame, text=self.save_path)
 
         # 预览空间___________________________________________________________________________________
-        self.class_page_frame = check_button_scrolledframe(line_num=5,
-                                                           img_url_save_path_list=get_page_img(self.class_id, self.page_sum, self.page_no.get()),
+        self.class_page_frame = class_hot_new_search_frame(line_num=5,
+                                                           name_id_tag_urls=get_page_img(self.class_id, self.page_sum, self.page_no.get()),
                                                            master=self.class_frame)
 
     def setlayout(self):
@@ -106,23 +113,39 @@ class class_page(Toplevel):
         self.last_but.pack(side="left", padx=15)
         self.next_but.pack(side="left", padx=15)
         self.skip_page_button.pack(side="left", padx=3)
-        self.skip_page_Entry.pack(side="left", padx=3)
+        self.skip_page_entry.pack(side="left", padx=3)
         self.confirm_download_button.pack(side="left", padx=15)
+        self.select_all_btn.pack(side="left", padx=15)
         self.save_to_button.pack(side="left", padx=3)
         self.save_to_label.pack(side="left", padx=3)
 
     def setCallback(self):
+        self.save_to_button.config(command=self.get_save_to_path)
         self.next_but.config(command=self.display_next_page)
         self.last_but.config(command=self.display_last_page)
         self.skip_page_button.config(command=self.skip_specify_page)
+        self.confirm_download_button.config(command=self.confirm_download_button_callback)
+        self.select_all_btn.config(command=self.select_all_callback)
 
     def setBalloon(self):
-        pass
+        ToolTip(self.skip_page_entry, "设置指定跳转页码")
+
+    def get_save_to_path(self):
+        save_path = filedialog.askdirectory(initialdir="./",
+                                            parent=self,
+                                            title="选择保存目录")
+
+        if save_path in ["", None]:
+            loger.info(f"未选择目录,忽略")
+            return
+        else:
+            self.save_path = save_path
+            self.save_to_label.config(text=save_path)
 
     def display_next_page(self):
         self.page_no.set(self.page_no.get() + 1)
-        next_class_page_frame = check_button_scrolledframe(line_num=5,
-                                                           img_url_save_path_list=get_page_img(self.class_id, self.page_sum, self.page_no.get()),
+        next_class_page_frame = class_hot_new_search_frame(line_num=5,
+                                                           name_id_tag_urls=get_page_img(self.class_id, self.page_sum, self.page_no.get()),
                                                            master=self.class_frame)
 
         self.class_page_frame.place_forget()
@@ -134,8 +157,8 @@ class class_page(Toplevel):
 
     def display_last_page(self):
         self.page_no.set(self.page_no.get() - 1)
-        last_class_page_frame = check_button_scrolledframe(line_num=5,
-                                                           img_url_save_path_list=get_page_img(self.class_id, self.page_sum, self.page_no.get()),
+        last_class_page_frame = class_hot_new_search_frame(line_num=5,
+                                                           name_id_tag_urls=get_page_img(self.class_id, self.page_sum, self.page_no.get()),
                                                            master=self.class_frame)
 
         self.class_page_frame.place_forget()
@@ -146,8 +169,8 @@ class class_page(Toplevel):
         self.update()
 
     def skip_specify_page(self):
-        specify_class_page_frame = check_button_scrolledframe(line_num=5,
-                                                              img_url_save_path_list=get_page_img(self.class_id, self.page_sum, self.page_no.get()),
+        specify_class_page_frame = class_hot_new_search_frame(line_num=5,
+                                                              name_id_tag_urls=get_page_img(self.class_id, self.page_sum, self.page_no.get()),
                                                               master=self.class_frame)
 
         self.class_page_frame.place_forget()
@@ -156,3 +179,28 @@ class class_page(Toplevel):
         self.class_page_frame.place(relx=0, rely=0.1, relwidth=1, relheight=0.9)
 
         self.update()
+
+    def confirm_download_button_callback(self):
+        """
+        确认下载回调
+                {
+            "img_name": f'{"_".join(img_info["tag"])}_{img_info["id"]}.jpg',
+            "img_id": img_info["id"],
+            "img_tag": "-".join(img_info["tag"]),
+            "img_urls":
+                {
+                    "thumb": img_info["thumb"],  # 预览350*540
+                    "img": img_info["img"],  # 标准大小1080*1920
+                    "preview": img_info["preview"]  # 最大2000*300,存在损坏的
+                }
+        }
+        """
+        loger.info(f"提交按照选择下载")
+        download_info_list = self.class_page_frame.get_select_btn()
+
+    def select_all_callback(self):
+        """
+        全选回调
+        """
+        loger.info(f"提交本页全部下载")
+        download_info_list = self.class_page_frame.get_all_btn()

@@ -18,6 +18,7 @@ class double_clicked_top(Toplevel):
     def windows_init(self):
         self.grab_set()  # 设置为模态窗口
         self.minsize(1024, 768)
+        self.place_window_center()
 
     def setupUI(self):
         """

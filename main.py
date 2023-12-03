@@ -44,8 +44,8 @@ class root(Window):
         """
         self.title("壁纸自由")
         self.resizable(False, False)
-        self.place_window_center()  # 窗口居中,忽略标题栏高度
         self.iconphoto(True, tkPhotoImage(file="img/logo.png"))
+        self.place_window_center()  # 窗口居中,忽略标题栏高度
 
         loger.info(f"设置窗口不可调节,设置窗口图标,设置窗口居中")
 

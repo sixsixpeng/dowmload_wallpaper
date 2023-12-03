@@ -119,7 +119,7 @@ def get_hot_img(page_num: int, skip_no: int):
     """
     根据接口返回指定数量的最新壁纸
     :param page_num: 每页数量
-    :param skip_sum: 跳过页数
+    :param skip_no: 跳过页数
     """
 
     def _get_new_img(_skip_no):

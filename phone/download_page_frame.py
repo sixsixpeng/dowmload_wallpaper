@@ -18,7 +18,6 @@ class download_page_frame(ScrolledFrame):
 
         self.download_page_btn_list = list()  # 生成的所有按钮
         self.btn_variable_list = list()
-        self.autohide_scrollbar()
 
         self.add_img_class()
 
@@ -40,7 +39,10 @@ class download_page_frame(ScrolledFrame):
             check_btn.image = check_btn_image
 
             # 绑定class_id和name
-            setattr(btn_variable, "class_id", class_name)
+            setattr(check_btn, "class_id", class_id)
+            setattr(check_btn, "class_name", class_name)
+
+            setattr(btn_variable, "class_id", class_id)
             setattr(btn_variable, "class_name", class_name)
 
             # 加入列表
@@ -60,6 +62,7 @@ class download_page_frame(ScrolledFrame):
         """
         获取当前所有已勾选的按钮列表
         """
+
         download_id_list = list()
         download_name_list = list()
         for btn_variable in self.btn_variable_list:
@@ -70,6 +73,21 @@ class download_page_frame(ScrolledFrame):
             if button_select_state:
                 download_id_list.append(class_id)
                 download_name_list.append(class_name)
-        loger.info(f"最终选择了:{download_name_list}, id_list:{download_id_list}")
+                loger.info(f"提交选择分类--{class_name}, class_id:{class_id}")
 
-        return download_id_list
+        return download_id_list, download_name_list
+
+    def get_all_btn(self):
+        """
+        获取当前所有已勾选的按钮列表
+        """
+        download_id_list = list()
+        download_name_list = list()
+        for btn_variable in self.btn_variable_list:
+            class_name = getattr(btn_variable, "class_name")
+            class_id = getattr(btn_variable, "class_id")
+            download_id_list.append(class_id)
+            download_name_list.append(class_name)
+            loger.info(f"提交全部分类--{class_name}, class_id:{class_id}")
+
+        return download_id_list, download_name_list

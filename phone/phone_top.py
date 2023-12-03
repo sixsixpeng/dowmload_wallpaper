@@ -3,12 +3,14 @@
 import os
 from tkinter.filedialog import askdirectory
 from ttkbootstrap import Toplevel, Button, Frame, Label
+from ttkbootstrap.tooltip import ToolTip
+
 from phone.class_page import class_page
 from phone.hot_page import hot_page
 from phone.new_page import new_page
 from phone.search_page import search_page
 from tools.img_tool import set_pil_img
-from phone.class_button_scrolledframe import class_button_scrolledframe
+from phone.class_page_frame import class_page_frame
 from phone.class_download_page import class_download_page
 from phone.phone_tools import phone_tool
 from tools.get_configer import my_configer
@@ -38,8 +40,8 @@ class phone_wallpaper(Toplevel, phone_tool):
         """
         窗口初始化配置
         """
-        self.place_window_center()  # 窗口居中
         self.minsize(910, 800)
+        self.place_window_center()  # 窗口居中
 
     def setupUI(self):
         """
@@ -65,10 +67,10 @@ class phone_wallpaper(Toplevel, phone_tool):
         self.class_downnload_btn = Button(self.btn_frame, image=self.class_downnload_btn_img, text="分类批量下载", compound='bottom')
 
         # 下载分类布局
-        self.img_class_frame = class_button_scrolledframe(cover_type="phone_cover",
-                                                          master=self.phone_frame,
-                                                          line_num=3,
-                                                          class_id_cover_url_name_save_path_list=self.class_id_cover_url_name_save_path_list)
+        self.img_class_frame = class_page_frame(cover_type="phone_cover",
+                                                master=self.phone_frame,
+                                                line_num=3,
+                                                class_id_cover_url_name_save_path_list=self.class_id_cover_url_name_save_path_list)
 
     def setlayout(self):
         """
@@ -135,4 +137,4 @@ class phone_wallpaper(Toplevel, phone_tool):
 
         :return:
         """
-        pass
+        ToolTip(self.class_downnload_btn, "点击此处进入按照分类批量下载模式,点击下方分类可进入指定分类细选")

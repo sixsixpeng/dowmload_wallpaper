@@ -12,7 +12,7 @@ configer = my_configer()
 loger = get_logger()
 
 
-class class_button_scrolledframe(ScrolledFrame):
+class class_page_frame(ScrolledFrame):
     def __init__(self, cover_type: str, line_num, class_id_cover_url_name_save_path_list, **kwargs):
         super().__init__(**kwargs)
 
@@ -20,7 +20,6 @@ class class_button_scrolledframe(ScrolledFrame):
         self.class_id_cover_url_name_save_path_list = class_id_cover_url_name_save_path_list
         self.cover_type = cover_type
         self.class_btn_list = list()  # 生成的所有按钮
-        self.autohide_scrollbar()
 
         self.add_img_class()
 
@@ -43,15 +42,15 @@ class class_button_scrolledframe(ScrolledFrame):
             setattr(btn, "btn_name", class_id_cover_url_name_save_path[2])
             setattr(btn, "btn_cover_save_path", os.path.abspath(class_id_cover_url_name_save_path[3]))
 
-            # 按钮
-            self.class_btn_list.append(btn)
-
             # 布局和拉伸策略
             if column % self.line_num == 0 and column != 0:
                 row += 1
             btn.grid(row=row, column=column % self.line_num, ipadx=10, ipady=10)
             self.grid_rowconfigure(row, weight=1)
             self.grid_columnconfigure(column % self.line_num, weight=1)
+
+            # 按钮加入列表
+            self.class_btn_list.append(btn)
 
             loger.info(f"批量生成[{class_id_cover_url_name_save_path[0]},{class_id_cover_url_name_save_path[2]}]按钮!")
 

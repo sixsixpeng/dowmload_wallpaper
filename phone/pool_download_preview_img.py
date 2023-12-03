@@ -17,7 +17,7 @@ configer = my_configer()
 loger = get_logger()
 
 
-class pool_download_phone_preview_img:
+class pool_download_preview_img:
     """
     在线程池进行独立下载分类封面,并after回调更新封面
     传入的btn_list 确保btn包含以下属性

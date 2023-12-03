@@ -1,6 +1,6 @@
 # -*- coding: UTF-8 -*-
 # 2023/11/19 17:03
-
+from ttkbootstrap.tooltip import ToolTip
 from ttkbootstrap import Toplevel, Button, Frame
 from tools.img_tool import set_pil_img
 from computer.class_scrolledframe import class_computer_scrolledframe
@@ -34,8 +34,8 @@ class computer_wallpaper(Toplevel, computer_tool):
         """
         窗口初始化配置
         """
-        self.place_window_center()  # 窗口居中
         self.minsize(910, 800)
+        self.place_window_center()  # 窗口居中
 
     def setupUI(self):
         """
@@ -96,7 +96,7 @@ class computer_wallpaper(Toplevel, computer_tool):
         """
         设置组件提示气泡
         """
-        pass
+        ToolTip(self.class_downnload_btn, "点击此处进入按照分类批量下载模式,点击下方分类可进入指定分类细选")
 
         loger.info(f"电脑壁纸窗口组件设置提示")
 

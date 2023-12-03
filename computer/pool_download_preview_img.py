@@ -17,7 +17,7 @@ configer = my_configer()
 loger = get_logger()
 
 
-class pool_download_computer_preview_img:
+class pool_download_preview_img:
     """
     在线程池进行独立下载分类封面,并after回调更新封面
     传入的btn_list 确保btn包含以下属性
@@ -48,7 +48,7 @@ class pool_download_computer_preview_img:
     def run(self):
         with ThreadPoolExecutor(max_workers=8) as download_pool:  # 创建一个最大容纳数量为max_workers的线程池
             for check_button in self.button_list:
-                btn_setattr_info = getattr(check_button, "img_tag_id_urls")
+                btn_setattr_info = getattr(check_button, "img_tag_id_urls_dict")
                 save_path = os.path.abspath(f"./cache/computer_cache/{btn_setattr_info['img_id']}.jpg")
                 url = btn_setattr_info["img_url"][btn_setattr_info["url_key_list"][-1]]
 

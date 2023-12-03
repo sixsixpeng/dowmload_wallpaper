@@ -19,6 +19,7 @@ class double_clicked_top(Toplevel):
     def windows_init(self):
         self.grab_set()  # 设置为模态窗口
         self.minsize(486, 864)
+        self.place_window_center()
 
     def setupUI(self):
         """
@@ -36,5 +37,4 @@ class double_clicked_top(Toplevel):
 
     def setlayout(self):
         self.scroll_show_frame.place(relx=0, rely=0, relwidth=1, relheight=1)
-        # self.double_clicked_label.place(relx=0, rely=0, relwidth=1, relheight=1)
         self.double_clicked_label.pack(fill="both")

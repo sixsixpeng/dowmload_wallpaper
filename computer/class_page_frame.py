@@ -4,7 +4,7 @@ from threading import Thread
 from ttkbootstrap.scrolled import ScrolledFrame
 from ttkbootstrap import Checkbutton, BooleanVar
 from computer.double_clicked_top import double_clicked_top
-from computer.pool_download_preview_img import pool_download_computer_preview_img
+from computer.pool_download_preview_img import pool_download_preview_img
 from tools.get_configer import my_configer
 from tools.get_logger import get_logger
 
@@ -41,7 +41,7 @@ class class_page_frame(ScrolledFrame):
         """
 
         self.class_page_btn_list = list()  # 生成的所有按钮
-        self.autohide_scrollbar()
+        self.btn_variable_list = list()  # 生成的所有按钮
 
         self.add_img_class()
 
@@ -53,7 +53,7 @@ class class_page_frame(ScrolledFrame):
         """
         row = 0
         for column in range(len(self.img_tag_id_urls_list)):
-            img_tag_id_urls = self.img_tag_id_urls_list[column]
+            img_tag_id_urls_dict = self.img_tag_id_urls_list[column]
 
             # 创建组件并给组件添加img_id、img_url、save_path属性方便后面异步使用
             btn_variable = BooleanVar()
@@ -61,7 +61,9 @@ class class_page_frame(ScrolledFrame):
 
             # 绑定属性方便线程池调用
             setattr(check_btn, "variable", btn_variable)
-            setattr(check_btn, "img_tag_id_urls", img_tag_id_urls)
+            setattr(check_btn, "img_tag_id_urls_dict", img_tag_id_urls_dict)
+
+            setattr(btn_variable, "img_tag_id_urls_dict", img_tag_id_urls_dict)
 
             # 设置双击预览
             check_btn.bind("<Double-Button-1>", self.double_clicked)
@@ -73,25 +75,14 @@ class class_page_frame(ScrolledFrame):
             self.master.grid_rowconfigure(row, weight=1)
             self.master.grid_columnconfigure(column % self.line_num, weight=1)
 
-            loger.info(f"批量生成多选按钮预览,按钮绑定信息:{img_tag_id_urls}")
+            loger.info(f"批量生成多选按钮预览,按钮绑定信息:{img_tag_id_urls_dict}")
 
             # 把生成的按钮加入按钮列表
             self.class_page_btn_list.append(check_btn)
+            self.btn_variable_list.append(btn_variable)
 
-        thread_pool_download_thred = Thread(target=pool_download_computer_preview_img, args=(self.class_page_btn_list,), daemon=True)
+        thread_pool_download_thred = Thread(target=pool_download_preview_img, args=(self.class_page_btn_list,), daemon=True)
         thread_pool_download_thred.start()
-
-    def get_select_btn(self):
-        """
-        获取当前所有已勾选的按钮列表
-        """
-        class_page_select_btn_list = list()
-        for check_button in self.class_page_btn_list:
-            button_select_state = getattr(check_button, "variable").get()
-            if button_select_state:
-                class_page_select_btn_list.append(check_button)
-
-        return class_page_select_btn_list
 
     def double_clicked(self, event):
         """
@@ -103,3 +94,32 @@ class class_page_frame(ScrolledFrame):
                            title=img_save_path,  # 窗口标题
                            resizable=(False, False)  # 拉伸策略
                            )
+
+    def get_select_btn(self):
+        """
+        获取当前所有已勾选的按钮列表
+        """
+        select_list = list()
+        for btn_variable in self.btn_variable_list:
+            select_state = btn_variable.get()
+            img_tag_id_urls = getattr(btn_variable, "img_tag_id_urls_dict")
+            img_tag = img_tag_id_urls["img_tag"]
+            img_id = img_tag_id_urls["img_id"]
+            img_urls_dict = img_tag_id_urls["img_url"]
+
+            if select_state:
+                select_list.append(img_tag_id_urls)
+                loger.info(f"检查到选择信息,img_tag:{img_tag}, id:{img_id}, img_urls_dict:{img_urls_dict}")
+
+        return select_list
+
+    def get_all_btn(self):
+        """
+        获取当前所有已勾选的按钮列表
+        """
+        select_list = list()
+        for btn_variable in self.btn_variable_list:
+            img_tag_id_urls = getattr(btn_variable, "img_tag_id_urls_dict")
+            select_list.append(img_tag_id_urls)
+
+        return select_list
