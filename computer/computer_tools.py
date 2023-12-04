@@ -151,8 +151,6 @@ def get_page_img(class_id: str, pageNo: int, page_sum: int):
         except KeyError:
             loger.warning(f"未匹配到尺寸img_1024_768, json对应img_info:{img_info}")
 
-        loger.info(f"")
-
         img_list.append(img_dict)
 
     loger.info(f"截取分类ID:{class_id},每页{page_sum}张,第{pageNo}页结果:{img_list}")

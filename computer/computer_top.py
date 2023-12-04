@@ -6,12 +6,13 @@ from ttkbootstrap.tooltip import ToolTip
 from tkinter import filedialog
 
 from computer.class_page import computer_class_page
-from computer.computer_tools import computer_tool
+from computer.computer_tools import computer_tool, get_page_img
 from tools.img_tool import set_pil_img
 from computer.computer_top_frame import computer_top_frame
 from tools.get_configer import my_configer
 from tools.get_logger import get_logger
 from tools.input_validation import int_placeholder_Entry
+from tools.pool_download_image import pool_download_image
 
 configer = my_configer()
 loger = get_logger()
@@ -112,8 +113,8 @@ class computer_top(Toplevel, computer_tool):
         """
         ToolTip(self.confirm_download_button, "点击此处提交下载,会根据选择分类、设置数量、保存位置进行自动下载")
         ToolTip(self.save_to_button, "点击更新下载位置,默认保存位置为程序所在目录")
-        ToolTip(self.number_of_downloads_entry, "此处设置选择分类下载壁纸数量")
-        ToolTip(self.select_all_btn, "此处选择全部分类")
+        ToolTip(self.number_of_downloads_entry, "此处设置每个分类下载壁纸数量,选择下载所有分类也会以此处设置为准进行下载")
+        ToolTip(self.select_all_btn, "点击效果同选择所有分类后点击确认下载")
 
         loger.info(f"电脑壁纸窗口组件设置提示")
 
@@ -134,11 +135,76 @@ class computer_top(Toplevel, computer_tool):
         确认下载回调
         """
         loger.info(f"分类批量提交按照选择下载")
-        download_id_list, download_name_list = self.download_page_frame.get_select_btn()
+        download_id_name_list = self.download_page_frame.get_select_btn()
+
+        if not download_id_name_list:
+            loger.info("未选择分类忽略本次请求")
+            return
+
+            # 获取所有分类的对应图片地址
+        all_download_list = list()
+        for class_id, class_name in download_id_name_list:
+            loger.info(f"准备提取{class_name}分类下载信息,id:{class_id}")
+            _all_download_list = self.get_class_download_info(class_id)
+            all_download_list += _all_download_list
+
+        # 提交下载
+        pool_download_image(all_download_list)
 
     def select_all_callback(self):
         """
         全选回调
         """
         loger.info(f"分类批量提交本页全部下载")
-        download_id_list, download_name_list = self.download_page_frame.get_all_btn()
+        download_id_name_list = self.download_page_frame.get_all_btn()
+
+        # 获取所有分类的对应图片地址
+        all_download_list = list()
+        for class_id, class_name in download_id_name_list:
+            loger.info(f"准备提取{class_name}分类下载信息,id:{class_id}")
+            _all_download_list = self.get_class_download_info(class_id)
+            all_download_list += _all_download_list
+
+        # 提交下载
+        pool_download_image(all_download_list)
+
+    def get_class_download_info(self, class_id):
+        """
+        根据id获取,指定数量的信息
+        :param class_id:
+        :return:
+        """
+        # 页数
+        if self.number_of_downloads.get() > 100:
+            _page = self.number_of_downloads.get() % 100
+            page_no_sum = self.number_of_downloads.get() // 100
+            if _page != 0:
+                page_no_sum += 1
+        else:
+            page_no_sum = 1
+
+        # 准备提取下载图片地址
+        _all_results_list = list()
+        for page_no in range(page_no_sum):
+            _result = get_page_img(class_id, page_no, 100)
+            _all_results_list += _result
+
+            loger.info(f"准备下载获取第{page_no + 1}页信息.")
+
+        # 根据获得的总列表进行提取提交线程池下载
+        _all_download_list = list()
+        for tag_id_key_urls_dict in _all_results_list:
+            _img_tag = tag_id_key_urls_dict["img_tag"]
+            _img_id = tag_id_key_urls_dict["img_id"]
+
+            _max_img_size = tag_id_key_urls_dict["url_key_list"][0]
+            _max_img_url = tag_id_key_urls_dict["img_url"][_max_img_size]
+
+            _img_name = f"{_img_tag}_{_max_img_size}.jpg"  # tag里面已经有classid和图id
+            _save_path = os.path.abspath(os.path.join(self.save_path, _img_name))
+
+            _all_download_list.append([_save_path, _max_img_url])
+
+            loger.info(f"解析下载保存地址:{_max_img_url}, 图片url:{_save_path}")
+
+        return _all_download_list

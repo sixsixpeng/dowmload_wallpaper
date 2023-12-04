@@ -152,8 +152,8 @@ class phone_wallpaper(Toplevel, phone_tool):
         """
         ToolTip(self.confirm_download_button, "点击此处提交下载,会根据选择分类、设置数量、保存位置进行自动下载")
         ToolTip(self.save_to_button, "点击更新下载位置,默认保存位置为程序所在目录")
-        ToolTip(self.number_of_downloads_entry, "此处设置选择分类下载壁纸数量")
-        ToolTip(self.select_all_btn, "此处选择全部分类")
+        ToolTip(self.number_of_downloads_entry, "此处设置每个分类下载壁纸数量,选择下载所有分类也会以此处设置为准进行下载")
+        ToolTip(self.select_all_btn, "点击效果同选择所有分类后点击确认下载")
 
         loger.info(f"电脑壁纸窗口组件设置提示")
 
@@ -182,5 +182,5 @@ class phone_wallpaper(Toplevel, phone_tool):
         注意:分类窗口和热门几个需要信息不一致
         全选回调
         """
-        download_id_list, download_name_list = self.img_class_frame.get_all_btn()
+        download_id_list = self.img_class_frame.get_all_btn()
         loger.info(f"提交按照选择下载")

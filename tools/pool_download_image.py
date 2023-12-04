@@ -2,6 +2,8 @@
 # 2023/11/26 23:30
 import os.path
 from concurrent.futures import ThreadPoolExecutor
+from threading import Thread
+
 import requests
 from retry import retry
 from tools.show_toast import show_toast
@@ -12,7 +14,7 @@ configer = my_configer()
 loger = get_logger()
 
 
-class pool_download_cover:
+class pool_download_image:
     """
     在线程池进行下载,独立线程下载完后通知用户
     """
@@ -24,7 +26,8 @@ class pool_download_cover:
         """
         self.download_list = download_list
 
-        self.run()
+        download_pool_Thread = Thread(target=self.run)
+        download_pool_Thread.start()
 
     def run(self):
         with ThreadPoolExecutor(max_workers=8) as download_pool:  # 创建一个最大容纳数量为max_workers的线程池
@@ -73,7 +76,7 @@ class pool_download_cover:
         :return:
         """
 
-        r = requests.get(url)
+        r = requests.get(url, timeout=30)
         response = r.content
 
         with open(save_path, "wb") as f:

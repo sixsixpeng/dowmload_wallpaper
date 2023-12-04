@@ -63,31 +63,27 @@ class phone_top_frame(ScrolledFrame):
         获取当前所有已勾选的按钮列表
         """
 
-        download_id_list = list()
-        download_name_list = list()
+        download_id_name_list = list()
         for btn_variable in self.btn_variable_list:
             button_select_state = btn_variable.get()
             class_name = getattr(btn_variable, "class_name")
             class_id = getattr(btn_variable, "class_id")
 
             if button_select_state:
-                download_id_list.append(class_id)
-                download_name_list.append(class_name)
+                download_id_name_list.append([class_id, class_name])
                 loger.info(f"提交选择分类--{class_name}, class_id:{class_id}")
 
-        return download_id_list, download_name_list
+        return download_id_name_list
 
     def get_all_btn(self):
         """
         获取当前所有已勾选的按钮列表
         """
-        download_id_list = list()
-        download_name_list = list()
+        download_id_name_list = list()
         for btn_variable in self.btn_variable_list:
             class_name = getattr(btn_variable, "class_name")
             class_id = getattr(btn_variable, "class_id")
-            download_id_list.append(class_id)
-            download_name_list.append(class_name)
+            download_id_name_list.append([class_id, class_name])
             loger.info(f"提交全部分类--{class_name}, class_id:{class_id}")
 
-        return download_id_list, download_name_list
+        return download_id_name_list
