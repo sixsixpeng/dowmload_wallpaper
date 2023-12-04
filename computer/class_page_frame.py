@@ -90,8 +90,9 @@ class class_page_frame(ScrolledFrame):
         """
         button = event.widget
         img_save_path = getattr(button, "save_path")
+        img_tag = getattr(button, "img_tag_id_urls_dict")["img_tag"]
         double_clicked_top(img_save_path,
-                           title=img_save_path,  # 窗口标题
+                           title=img_tag,  # 窗口标题
                            resizable=(False, False)  # 拉伸策略
                            )
 

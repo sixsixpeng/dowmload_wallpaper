@@ -10,7 +10,7 @@ configer = my_configer()
 loger = get_logger()
 
 
-class download_page_frame(ScrolledFrame):
+class computer_top_frame(ScrolledFrame):
     def __init__(self, class_id_cover_url_name_save_path_list, line_num, **kwargs):
         super().__init__(**kwargs)
         self.line_num = line_num
@@ -40,7 +40,9 @@ class download_page_frame(ScrolledFrame):
 
             # 绑定class_id和name
             setattr(check_btn, "class_id", class_id)
+            setattr(check_btn, "btn_img_id", class_id)
             setattr(check_btn, "class_name", class_name)
+            setattr(check_btn, "btn_name", class_name)
 
             setattr(btn_variable, "class_id", class_id)
             setattr(btn_variable, "class_name", class_name)

@@ -3,8 +3,9 @@
 import os.path
 from ttkbootstrap import Window, Combobox, Style, Label, Frame, Button, PhotoImage as tkPhotoImage
 from ttkbootstrap.tooltip import ToolTip
+
+from computer.computer_top import computer_top
 from phone.phone_top import phone_wallpaper
-from computer.computer_top import computer_wallpaper
 from tools.get_configer import my_configer
 from tools.get_logger import get_logger
 from tools.img_tool import set_pil_img
@@ -154,7 +155,8 @@ class root(Window):
         显示电脑壁纸窗口
         """
         if not self.show_computer:
-            self.computer_Top = computer_wallpaper(master=self, title="电脑壁纸", iconphoto="./img/logo.png", minsize=(600, 600), resizable=(False, False))
+            # self.computer_Top = computer_wallpaper(master=self, title="电脑壁纸", iconphoto="./img/logo.png", minsize=(600, 600), resizable=(False, False))
+            self.computer_Top = computer_top(master=self, title="电脑壁纸", iconphoto="./img/logo.png", minsize=(600, 600), resizable=(False, False))
             self.computer_Top.protocol('WM_DELETE_WINDOW', self.close_computer_Top)  # 电脑壁纸窗口关闭回调
             self.show_computer = True
 
