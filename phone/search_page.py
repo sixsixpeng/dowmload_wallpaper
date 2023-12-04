@@ -82,7 +82,7 @@ class search_page(Toplevel):
         # 指定分页
         self.skip_page_button_img = set_pil_img("./img/skip_page.png", (50, 50))
         self.skip_page_button = Button(self.download_info_frame, text="跳转至", image=self.skip_page_button_img, compound='bottom')
-        self.skip_page_entry = int_placeholder_Entry(self.download_info_frame, placeholder="在此填写跳转分页", textvariable=self.page_no)
+        self.skip_page_entry = int_placeholder_Entry(self.download_info_frame, placeholder="在此填写跳转分页", textvariable=self.page_no, width=6)
 
         # 搜索
         self.search_button_img = set_pil_img("./img/search.png", (50, 50))
@@ -131,7 +131,7 @@ class search_page(Toplevel):
         self.skip_page_button.config(command=self.skip_specify_page)
         self.search_button.config(command=self.get_search_keywords)
         self.confirm_download_button.config(command=self.confirm_download_button_callback)
-        self.select_all_btn.config(command=lambda: self.select_all_callback)
+        self.select_all_btn.config(command=self.select_all_callback)
 
     def setBalloon(self):
         ToolTip(self.skip_page_entry, "设置指定跳转页码")

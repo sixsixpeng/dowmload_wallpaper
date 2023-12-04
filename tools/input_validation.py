@@ -6,12 +6,12 @@ import ttkbootstrap as ttkb
 
 
 class int_placeholder_Entry(ttk.Entry):
-    def __init__(self, master=None, placeholder="灰色提示文字", placeholder_color='grey', **kwargs):
+    def __init__(self, master=None, placeholder="灰色提示文字", placeholder_color='grey', width=6, **kwargs):
         """
         在实例化时填写validate和validatecommand参数即可,self.register_validatecommand参数可能需要先实例化后获得
         validate='key', validatecommand=(, '%d', '%S')
         """
-        super().__init__(master, **kwargs)
+        super().__init__(master, width=width, **kwargs)
 
         self.placeholder = placeholder
         self.placeholder_color = placeholder_color

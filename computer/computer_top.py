@@ -60,7 +60,7 @@ class computer_top(Toplevel, computer_tool):
 
         # 下载数量
         self.number_of_downloads = IntVar(self, 100)
-        self.number_of_downloads_entry = int_placeholder_Entry(self.btn_frame, placeholder="请设置下载数量", textvariable=self.number_of_downloads)
+        self.number_of_downloads_entry = int_placeholder_Entry(self.btn_frame, placeholder="请设置下载数量", textvariable=self.number_of_downloads, width=6)
 
         # 保存按钮,保存label
         self.save_path = os.path.abspath('./')

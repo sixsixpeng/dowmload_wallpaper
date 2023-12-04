@@ -2,19 +2,18 @@
 # 2023/11/19 17:02
 import os
 from tkinter.filedialog import askdirectory
-from ttkbootstrap import Toplevel, Button, Frame, Label
+from ttkbootstrap import Toplevel, Button, Frame, Label, IntVar
 from ttkbootstrap.tooltip import ToolTip
-
 from phone.class_page import class_page
+from phone.phone_top_frame import phone_top_frame
 from phone.hot_page import hot_page
 from phone.new_page import new_page
 from phone.search_page import search_page
 from tools.img_tool import set_pil_img
-from phone.class_page_frame import class_page_frame
-from phone.class_download_page import class_download_page
 from phone.phone_tools import phone_tool
 from tools.get_configer import my_configer
 from tools.get_logger import get_logger
+from tools.input_validation import int_placeholder_Entry
 
 configer = my_configer()
 loger = get_logger()
@@ -51,26 +50,39 @@ class phone_wallpaper(Toplevel, phone_tool):
         self.btn_frame = Frame(self.phone_frame)
 
         # 热门
-        self.hot_btn_img = set_pil_img("./img/hot.png", (25, 25))
+        self.hot_btn_img = set_pil_img("./img/hot.png", (30, 30))
         self.hot_btn = Button(self.btn_frame, image=self.hot_btn_img, compound='bottom', text="热门")
 
         # 最新
-        self.new_btn_img = set_pil_img("./img/new.png", (25, 25))
+        self.new_btn_img = set_pil_img("./img/new.png", (30, 30))
         self.new_btn = Button(self.btn_frame, image=self.new_btn_img, compound='bottom', text="最新")
 
         # 搜索按钮
-        self.search_btn_img = set_pil_img("./img/search.png", (25, 25))
+        self.search_btn_img = set_pil_img("./img/search.png", (30, 30))
         self.search_btn = Button(self.btn_frame, image=self.search_btn_img, compound='bottom', text="搜一搜")
 
-        # 分类批量下载按钮
-        self.class_downnload_btn_img = set_pil_img("./img/download.png", (25, 25))
-        self.class_downnload_btn = Button(self.btn_frame, image=self.class_downnload_btn_img, text="分类批量下载", compound='bottom')
+        # 确认下载按钮
+        self.confirm_download_button_img = set_pil_img("./img/confirm.png", (30, 30))
+        self.confirm_download_button = Button(self.btn_frame, text="确认下载", image=self.confirm_download_button_img, compound='bottom')
 
-        # 下载分类布局
-        self.img_class_frame = class_page_frame(cover_type="phone_cover",
-                                                master=self.phone_frame,
-                                                line_num=3,
-                                                class_id_cover_url_name_save_path_list=self.class_id_cover_url_name_save_path_list)
+        # 全部下载
+        self.select_all_btn_img = set_pil_img("./img/select_all.png", (30, 30))
+        self.select_all_btn = Button(self.btn_frame, text="下载所有分类", image=self.select_all_btn_img, compound='bottom')
+
+        # 下载数量
+        self.number_of_downloads = IntVar(self, 100)
+        self.number_of_downloads_entry = int_placeholder_Entry(self.btn_frame, placeholder="在此填写选择分类下载数量", textvariable=self.number_of_downloads, width=6)
+
+        # 保存按钮,保存label
+        self.save_path = os.path.abspath('./')
+        self.save_to_button_img = set_pil_img("./img/set_save_path.png", (30, 30))
+        self.save_to_button = Button(self.btn_frame, text="保存至", image=self.save_to_button_img, compound='bottom')
+        self.save_to_label = Label(self.btn_frame, text=self.save_path)
+
+        # 下载分类布局--------------------------------------------------------------------------
+        self.img_class_frame = phone_top_frame(self.class_id_cover_url_name_save_path_list,
+                                               line_num=3,
+                                               master=self.phone_frame)
 
     def setlayout(self):
         """
@@ -78,13 +90,17 @@ class phone_wallpaper(Toplevel, phone_tool):
         """
         self.phone_frame.place(relx=0, rely=0, relwidth=1, relheight=1)
 
-        self.btn_frame.place(relx=0, rely=0, relwidth=1, relheight=0.08)
-        self.img_class_frame.place(relx=0, rely=0.1, relwidth=1, relheight=0.94)
+        self.btn_frame.place(relx=0, rely=0, relwidth=1, relheight=0.11)
+        self.img_class_frame.place(relx=0, rely=0.11, relwidth=1, relheight=0.89)
 
-        self.hot_btn.pack(side="left")
-        self.new_btn.pack(side="left", padx=5)
-        self.search_btn.pack(side="left", padx=5)
-        self.class_downnload_btn.pack(side="left", padx=5)
+        self.hot_btn.pack(side="left", padx=10)
+        self.new_btn.pack(side="left", padx=10)
+        self.search_btn.pack(side="left", padx=10)
+        self.confirm_download_button.pack(side="left", padx=10)
+        self.select_all_btn.pack(side="left", padx=10)
+        self.number_of_downloads_entry.pack(side="left", padx=10)
+        self.save_to_button.pack(side="left", padx=10)
+        self.save_to_label.pack(side="left", padx=10)
 
         self.update()
 
@@ -93,10 +109,10 @@ class phone_wallpaper(Toplevel, phone_tool):
         设置组件回调方法
         """
         # 统一设置分类按钮回调
-        for class_btn in self.img_class_frame.class_btn_list:
-            _title = getattr(class_btn, "btn_name")
+        for class_btn in self.img_class_frame.download_page_btn_list:
+            _title = getattr(class_btn, "class_name")
 
-            class_btn.bind("<ButtonRelease-1>", lambda x, title=_title: class_page(x,  # 分类按钮方便获取分类信息
+            class_btn.bind("<Double-Button-1>", lambda x, title=_title: class_page(x,  # 分类按钮方便获取分类信息
                                                                                    title,  # 窗口标题
                                                                                    self,  # 子窗口子对象
                                                                                    resizable=(False, True)
@@ -123,12 +139,9 @@ class phone_wallpaper(Toplevel, phone_tool):
                                                                         resizable=(False, True)  # 窗口调整策略只允许垂直方向
                                                                         ))
 
-        # 分类下载按钮回调
-        self.class_downnload_btn.config(command=lambda: class_download_page(self.class_id_cover_url_name_save_path_list,
-                                                                            master=self,
-                                                                            title="电脑分类批量下载",
-                                                                            resizable=(True, True)
-                                                                            ))
+        self.save_to_button.config(command=self.get_save_to_path)
+        self.confirm_download_button.config(command=self.confirm_download_button_callback)
+        self.select_all_btn.config(command=self.select_all_callback)
 
         loger.info(f"电脑壁纸窗口组件设置回调")
 
@@ -137,4 +150,37 @@ class phone_wallpaper(Toplevel, phone_tool):
 
         :return:
         """
-        ToolTip(self.class_downnload_btn, "点击此处进入按照分类批量下载模式,点击下方分类可进入指定分类细选")
+        ToolTip(self.confirm_download_button, "点击此处提交下载,会根据选择分类、设置数量、保存位置进行自动下载")
+        ToolTip(self.save_to_button, "点击更新下载位置,默认保存位置为程序所在目录")
+        ToolTip(self.number_of_downloads_entry, "此处设置选择分类下载壁纸数量")
+        ToolTip(self.select_all_btn, "此处选择全部分类")
+
+        loger.info(f"电脑壁纸窗口组件设置提示")
+
+    def get_save_to_path(self):
+        save_path = askdirectory(initialdir="./",
+                                 parent=self,
+                                 title="选择保存目录")
+
+        if save_path in ["", None]:
+            loger.info(f"未选择目录,忽略")
+            return
+        else:
+            self.save_path = save_path
+            self.save_to_label.config(text=save_path)
+
+    def confirm_download_button_callback(self):
+        """
+        注意:分类窗口和热门几个需要信息不一致
+        确认下载回调
+        """
+        download_id_list, download_name_list = self.img_class_frame.get_select_btn()
+        loger.info(f"提交按照选择下载")
+
+    def select_all_callback(self):
+        """
+        注意:分类窗口和热门几个需要信息不一致
+        全选回调
+        """
+        download_id_list, download_name_list = self.img_class_frame.get_all_btn()
+        loger.info(f"提交按照选择下载")

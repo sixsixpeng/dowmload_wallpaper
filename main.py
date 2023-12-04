@@ -86,7 +86,6 @@ class root(Window):
         self.style_Label = Label(self.theme_Frame, text=self.select_theme, font="-size 24 -weight bold")
         self.style_Combobox = Combobox(self.theme_Frame, state="readonly", values=self.theme_names)
         # 设置默认主题
-        loger.info(f"{type(self.theme_names)}, {self.select_theme}, {self.theme_names}")
         ini_theme_index = self.theme_names.index(self.select_theme)
         self.style_Combobox.current(ini_theme_index)
         self.theme_style.theme_use(self.select_theme)

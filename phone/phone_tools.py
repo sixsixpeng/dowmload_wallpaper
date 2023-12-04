@@ -1,7 +1,11 @@
 # -*- coding: UTF-8 -*-
 # 2023/11/26 23:32
 import os
+from concurrent.futures import ThreadPoolExecutor
+
 import requests
+from retry import retry
+
 from tools.get_configer import my_configer
 from tools.get_logger import get_logger
 
@@ -23,10 +27,70 @@ class phone_tool:
         response = requests.get(class_url).json()
         loger.info(f"手机壁纸请求分类结果:{response}")
 
-        # 截取id和名字
+        # 截取所有关键信息
         self.class_id_cover_url_name_save_path_list = [[class_info["id"], class_info["cover"], class_info["name"], os.path.abspath(f"./cache/phone_cover/{class_info['id']}.jpg")] for class_info in response["res"]["category"]]
 
         loger.info(f"手机壁纸分类处理结果:{self.class_id_cover_url_name_save_path_list}")
+
+        with ThreadPoolExecutor(max_workers=8) as phone_cover_pool:
+            for class_id_cover_url_name_save_path in self.class_id_cover_url_name_save_path_list:
+                class_id = class_id_cover_url_name_save_path[0]
+                cover_url = class_id_cover_url_name_save_path[1]
+                class_name = class_id_cover_url_name_save_path[2]
+                save_path = class_id_cover_url_name_save_path[3]
+
+                if not os.path.isfile(save_path):
+                    # 下载封面
+                    download_cover_img_future = phone_cover_pool.submit(self.download_img, cover_url, save_path)
+                    setattr(download_cover_img_future, "class_id", class_id)
+                    setattr(download_cover_img_future, "cover_url", cover_url)
+                    setattr(download_cover_img_future, "class_name", class_name)
+                    setattr(download_cover_img_future, "save_path", save_path)
+                    loger.info(f"[{class_id, class_name}]提交下载, 保存位置:{save_path}, url:{cover_url}")
+
+                    # 设置线程回调
+                    download_cover_img_future.add_done_callback(self.download_cover_img_future_callback)
+
+                else:
+                    loger.info(f"[{class_id, class_name}]封面已下载跳过, 保存位置:{save_path}, url:{cover_url}")
+
+            phone_cover_pool.shutdown(wait=True)  # 等待所有线程结束
+
+    @retry(tries=5)
+    def download_img(self, url: str, save_path: str) -> None:
+        """
+        根据传入的图片地址,进行下载
+        :param self:
+        :param url: 图片url
+        :param save_path: 保存路径
+        :return:
+        """
+
+        r = requests.get(url)
+        response = r.content
+
+        with open(save_path, "wb") as f:
+            f.write(response)
+
+        r.close()
+
+        loger.info(f"图片保存成功,保存位置:{save_path},图片url:{url}")
+
+    def download_cover_img_future_callback(self, task_future):
+        task_future_result = task_future.result()
+        class_id = getattr(task_future, "class_id")
+        class_name = getattr(task_future, "class_name")
+        cover_url = getattr(task_future, "cover_url")
+        save_path = getattr(task_future, "save_path")
+
+        try:
+            # 如果返回None表示下载成功,更新对应按钮图片
+            if task_future_result is None:
+                loger.info(f"下载分类线程回调,分类:[{class_name}, {class_id}],保存位置:{save_path},图片url:{cover_url}")
+
+        except:
+            task_future_exception = task_future.exception()
+            loger.error(f"下载分类线程回调线程遇到错误,报错信息为:{type(task_future_exception)},分类:[{class_name}, {class_id}],保存位置:{save_path},图片url:{cover_url}")
 
 
 def get_page_img(class_id: str, page_num: int, skip_no: int):

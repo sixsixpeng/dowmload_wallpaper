@@ -49,8 +49,8 @@ class class_page(Toplevel):
         self.master = event.widget
         self.title = title
 
-        self.class_id = getattr(self.master, "btn_img_id")
-        self.class_name = getattr(self.master, "btn_name")
+        self.class_id = getattr(self.master, "class_id")
+        self.class_name = getattr(self.master, "class_name")
         self.page_no = IntVar(self, 0)
         self.page_sum = 40  # 获取三倍这个数字,超出50后一页返回30
 
@@ -82,7 +82,7 @@ class class_page(Toplevel):
         # 指定分页
         self.skip_page_button_img = set_pil_img("./img/skip_page.png", (50, 50))
         self.skip_page_button = Button(self.download_info_frame, text="跳转至", image=self.skip_page_button_img, compound='bottom')
-        self.skip_page_entry = int_placeholder_Entry(self.download_info_frame, placeholder="在此填写跳转分页", textvariable=self.page_no)
+        self.skip_page_entry = int_placeholder_Entry(self.download_info_frame, placeholder="在此填写跳转分页", textvariable=self.page_no, width=6)
 
         # 确认下载按钮
         self.confirm_download_button_img = set_pil_img("./img/confirm.png", (50, 50))

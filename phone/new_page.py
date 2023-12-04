@@ -80,7 +80,7 @@ class new_page(Toplevel):
         # 指定分页
         self.skip_page_button_img = set_pil_img("./img/skip_page.png", (50, 50))
         self.skip_page_button = Button(self.download_info_frame, text="跳转至", image=self.skip_page_button_img, compound='bottom')
-        self.skip_page_entry = int_placeholder_Entry(self.download_info_frame, placeholder="在此填写跳转分页", textvariable=self.page_no)
+        self.skip_page_entry = int_placeholder_Entry(self.download_info_frame, placeholder="在此填写跳转分页", textvariable=self.page_no, width=6)
 
         # 确认下载按钮
         self.confirm_download_button_img = set_pil_img("./img/confirm.png", (50, 50))

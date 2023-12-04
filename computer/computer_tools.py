@@ -4,6 +4,8 @@ import os
 from concurrent.futures import ThreadPoolExecutor
 
 import requests
+from retry import retry
+
 from tools.get_configer import my_configer
 from tools.get_logger import get_logger
 
@@ -37,12 +39,19 @@ class computer_tool:
             computer_cover_pool.shutdown(wait=True)  # 等待所有线程结束
 
     def get_class_info(self, class_id_name):
-        class_cover_img_save_path = os.path.abspath(f"./cache/computer_cover/{class_id_name[0]}.jpg")
         class_page_url = f"http://wallpaper.apc.360.cn/index.php?c=WallPaper&a=getAppsByCategory&cid={class_id_name[0]}&start=0&count=1&from=360chrome"
         class_page_response = requests.get(class_page_url).json()
-        loger.info(f"获取{class_id_name}首张图单页页请求结果:{class_page_response}")
 
+        class_cover_img_save_path = os.path.abspath(f"./cache/computer_cover/{class_id_name[0]}.jpg")
         class_cover_img_url = class_page_response["data"][0]["img_1024_768"]
+
+        # 下载封面
+        if not os.path.isfile(class_cover_img_save_path):
+            self.download_img(class_cover_img_url, class_cover_img_save_path)
+            loger.info(f"{class_id_name}下载封面,保存位置:{class_cover_img_save_path},并将封面信息添加到总分类信息列表")
+        else:
+            loger.info(f"{class_id_name}已下载,下载忽略.保存位置:{class_cover_img_save_path},并将封面信息添加到总分类信息列表")
+
         self.class_id_cover_url_name_save_path_list.append([class_id_name[0], class_cover_img_url, class_id_name[1], class_cover_img_save_path])
 
     def get_class_info_callback(self, task_future):
@@ -51,11 +60,31 @@ class computer_tool:
         try:
             # 如果返回None表示下载成功,更新对应按钮图片
             if task_future_result is None:
-                loger.info(f"获取分类信息线程回调id_name:{class_id_name}")
+                loger.info(f"获取分类信息线程回调id_name:{class_id_name}, 线程无错误,封面下载成功或已下载")
 
         except:
             task_future_exception = task_future.exception()
-            loger.error(f"获取分类信息线程遇到错误,报错信息为:{type(task_future_exception)}-id_name:{class_id_name}")
+            loger.error(f"获取分类信息以及下载线程遇到错误,报错信息为:{type(task_future_exception)}-id_name:{class_id_name}")
+
+    @retry(tries=5)
+    def download_img(self, url: str, save_path: str) -> None:
+        """
+        根据传入的图片地址,进行下载
+        :param self:
+        :param url: 图片url
+        :param save_path: 保存路径
+        :return:
+        """
+
+        r = requests.get(url)
+        response = r.content
+
+        with open(save_path, "wb") as f:
+            f.write(response)
+
+        r.close()
+
+        loger.info(f"图片保存成功,保存位置:{save_path},图片url:{url}")
 
 
 def get_page_img(class_id: str, pageNo: int, page_sum: int):
