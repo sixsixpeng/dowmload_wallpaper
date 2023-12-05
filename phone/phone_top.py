@@ -2,17 +2,19 @@
 # 2023/11/19 17:02
 import os
 from tkinter.filedialog import askdirectory
+
 from ttkbootstrap import Toplevel, Button, Frame, Label, IntVar
 from ttkbootstrap.tooltip import ToolTip
+
 from phone.class_page import class_page
-from phone.phone_top_frame import phone_top_frame
 from phone.hot_page import hot_page
 from phone.new_page import new_page
-from phone.search_page import search_page
-from tools.img_tool import set_pil_img
 from phone.phone_tools import phone_tool, get_page_img
+from phone.phone_top_frame import phone_top_frame
+from phone.search_page import search_page
 from tools.get_configer import my_configer
 from tools.get_logger import get_logger
+from tools.img_tool import set_pil_img
 from tools.input_validation import int_placeholder_Entry
 from tools.pool_download_image import pool_download_image
 
@@ -240,7 +242,7 @@ class phone_wallpaper(Toplevel, phone_tool):
         # 准备提取下载图片地址
         _all_results_list = list()
         for page_no in range(page_no_sum):
-            _result = get_page_img(class_id, page_no, 100)
+            _result = get_page_img(class_id, 40, page_no)
             _all_results_list += _result
 
             loger.info(f"准备下载获取第{page_no + 1}页信息.")
@@ -248,7 +250,7 @@ class phone_wallpaper(Toplevel, phone_tool):
         # 根据获得的总列表进行提取提交线程池下载
         _all_download_list = list()
         for tag_id_key_urls_dict in _all_results_list:
-            _img_name = f"{tag_id_key_urls_dict['img_tag']}.jpg"  # tag里面已经有classid和图id
+            _img_name = tag_id_key_urls_dict['img_name']  # tag里面已经有classid和图id
             _save_path = os.path.abspath(os.path.join(self.save_path, _img_name))  # TODO 看把图片和id和分类id怎么搞进去
             _max_img_url = tag_id_key_urls_dict["img_urls"]["preview"]
 

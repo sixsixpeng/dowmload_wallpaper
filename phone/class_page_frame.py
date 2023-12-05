@@ -2,11 +2,13 @@
 # 2023/11/26 23:24
 import os.path
 from threading import Thread
-from ttkbootstrap.scrolled import ScrolledFrame
+
 from ttkbootstrap import Button
-from tools.pool_download_cover import pool_download_cover
+from ttkbootstrap.scrolled import ScrolledFrame
+
 from tools.get_configer import my_configer
 from tools.get_logger import get_logger
+from tools.pool_download_cover import pool_download_cover
 
 configer = my_configer()
 loger = get_logger()

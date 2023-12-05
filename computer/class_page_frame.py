@@ -1,8 +1,10 @@
 # -*- coding: UTF-8 -*-
 # 2023/11/30 20:49
 from threading import Thread
-from ttkbootstrap.scrolled import ScrolledFrame
+
 from ttkbootstrap import Checkbutton, BooleanVar
+from ttkbootstrap.scrolled import ScrolledFrame
+
 from computer.double_clicked_top import double_clicked_top
 from computer.pool_download_preview_img import pool_download_preview_img
 from tools.get_configer import my_configer
@@ -48,8 +50,6 @@ class class_page_frame(ScrolledFrame):
     def add_img_class(self):
         """
         以按钮图片形式添加图片到ScrolledFrame中
-        :param img: 带图片信息的列表
-        :return:
         """
         row = 0
         for column in range(len(self.img_tag_id_urls_list)):

@@ -1,16 +1,17 @@
 # -*- coding: UTF-8 -*-
 # 2023/11/26 23:38
 import os
+from tkinter import filedialog
+
 from ttkbootstrap import Toplevel, Button, Frame, Label, IntVar
 from ttkbootstrap.tooltip import ToolTip
-from tkinter import filedialog
 
 from computer.class_page import computer_class_page
 from computer.computer_tools import computer_tool, get_page_img
-from tools.img_tool import set_pil_img
 from computer.computer_top_frame import computer_top_frame
 from tools.get_configer import my_configer
 from tools.get_logger import get_logger
+from tools.img_tool import set_pil_img
 from tools.input_validation import int_placeholder_Entry
 from tools.pool_download_image import pool_download_image
 

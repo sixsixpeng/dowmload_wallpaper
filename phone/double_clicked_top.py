@@ -9,7 +9,6 @@ from ttkbootstrap.scrolled import ScrolledFrame
 class double_clicked_top(Toplevel):
     def __init__(self, image_path, *args, **kwargs):
         super().__init__(*args, **kwargs)
-
         self.image_path = image_path
 
         self.windows_init()

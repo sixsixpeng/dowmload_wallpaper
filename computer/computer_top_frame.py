@@ -1,7 +1,8 @@
 # -*- coding: UTF-8 -*-
 # 2023/11/30 20:49
-from ttkbootstrap.scrolled import ScrolledFrame
 from ttkbootstrap import Checkbutton, BooleanVar
+from ttkbootstrap.scrolled import ScrolledFrame
+
 from tools.get_configer import my_configer
 from tools.get_logger import get_logger
 from tools.img_tool import set_pil_img
@@ -83,7 +84,6 @@ class computer_top_frame(ScrolledFrame):
         """
         download_id_name_list = list()
         for btn_variable in self.btn_variable_list:
-            button_select_state = btn_variable.get()
             class_name = getattr(btn_variable, "class_name")
             class_id = getattr(btn_variable, "class_id")
             download_id_name_list.append([class_id, class_name])

@@ -4,14 +4,15 @@
 下载分类预览图
 """
 import os.path
-from concurrent.futures import ThreadPoolExecutor, wait
+from concurrent.futures import ThreadPoolExecutor
+
 import requests
-from tools.show_toast import show_toast
 from retry import retry
-from tools.img_tool import set_pil_img
-from tkinter import messagebox
+
 from tools.get_configer import my_configer
 from tools.get_logger import get_logger
+from tools.img_tool import set_pil_img
+from tools.show_toast import show_toast
 
 configer = my_configer()
 loger = get_logger()

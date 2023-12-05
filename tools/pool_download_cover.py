@@ -2,13 +2,15 @@
 # 2023/11/26 23:30
 import os.path
 from concurrent.futures import ThreadPoolExecutor
+from tkinter import Button
+
 import requests
 from retry import retry
-from tools.show_toast import show_toast
-from tools.img_tool import set_pil_img
-from tkinter import messagebox, Button
+
 from tools.get_configer import my_configer
 from tools.get_logger import get_logger
+from tools.img_tool import set_pil_img
+from tools.show_toast import show_toast
 
 configer = my_configer()
 loger = get_logger()
@@ -69,9 +71,9 @@ class pool_download_cover:
 
         except:
             task_future_exception = task_future.exception()
-            loger.error(f"经过多次尝试,仍有future下载错误,报错信息为:{type(task_future_exception)}-分类:{getattr(class_button, 'btn_name')}, id:{getattr(class_button, 'btn_img_id')}, save_path:{getattr(class_button, 'btn_cover_save_path')}")
+            loger.error(f"经过多次尝试,仍有future下载错误,报错信息为:{type(task_future_exception)}分类:{getattr(class_button, 'btn_name')}, id:{getattr(class_button, 'btn_img_id')}, save_path:{getattr(class_button, 'btn_cover_save_path')}")
 
-            message = f"经过多次尝试,仍有future下载错误,报错信息为:{type(task_future_exception)}-分类:{getattr(class_button, 'btn_name')}, id:{getattr(class_button, 'btn_img_id')}, save_path:{getattr(class_button, 'btn_cover_save_path')}"
+            message = f"经过多次尝试,仍有future下载错误,报错信息为:{type(task_future_exception)}分类:{getattr(class_button, 'btn_name')}, id:{getattr(class_button, 'btn_img_id')}, save_path:{getattr(class_button, 'btn_cover_save_path')}"
             class_button.after_idle(show_toast, message)
 
     def update_btn_img(self, class_button):

@@ -1,7 +1,8 @@
 # -*- coding: UTF-8 -*-
 # 2023/11/30 20:49
-from ttkbootstrap.scrolled import ScrolledFrame
 from ttkbootstrap import Checkbutton, BooleanVar
+from ttkbootstrap.scrolled import ScrolledFrame
+
 from tools.get_configer import my_configer
 from tools.get_logger import get_logger
 from tools.img_tool import set_pil_img

@@ -6,9 +6,10 @@ from threading import Thread
 
 import requests
 from retry import retry
-from tools.show_toast import show_toast
+
 from tools.get_configer import my_configer
 from tools.get_logger import get_logger
+from tools.show_toast import show_toast
 
 configer = my_configer()
 loger = get_logger()
@@ -45,7 +46,7 @@ class pool_download_image:
 
                 else:
                     loger.info(f"检测到{save_path}已下载,或存在重名文件请确认")
-                    show_toast(title="请确认", message=f"检测到{save_path}已下载,或存在重名文件请确认", icon_path="./img/confirm.png", image= save_path)
+                    show_toast(title="请确认", message=f"检测到{save_path}已下载,或存在重名文件请确认", icon_path="./img/confirm.png", image=save_path)
 
             download_pool.shutdown(wait=True)
             show_toast(title="请确认", message=f"提交的所有下载任务已完成!!", icon_path="./img/confirm.png")
@@ -62,7 +63,7 @@ class pool_download_image:
 
         except:
             task_future_exception = task_future.exception()
-            message = f"经过多次尝试,仍有future下载错误,报错信息为:{type(task_future_exception)}-,保存位置:{save_path}, 图片url:{img_url}"
+            message = f"经过多次尝试,仍有future下载错误,报错信息为:{type(task_future_exception)},保存位置:{save_path}, 图片url:{img_url}"
             loger.error(message)
             show_toast(message=f"检测到{save_path}已下载,或存在重名文件请确认")
 

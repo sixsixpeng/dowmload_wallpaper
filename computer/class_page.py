@@ -1,9 +1,11 @@
 # -*- coding: UTF-8 -*-
 # 2023/11/26 23:41
 import os
+from tkinter import filedialog
+
 from ttkbootstrap import Toplevel, Frame, Button, Label, IntVar
 from ttkbootstrap.tooltip import ToolTip
-from tkinter import filedialog
+
 from computer.class_page_frame import class_page_frame
 from computer.computer_tools import get_page_img
 from tools.get_configer import my_configer

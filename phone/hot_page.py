@@ -1,15 +1,18 @@
 # -*- coding: UTF-8 -*-
 # 2023/11/26 23:43
 import os
+from tkinter import filedialog
+
 from ttkbootstrap import Toplevel, Frame, Button, Label, IntVar
 from ttkbootstrap.tooltip import ToolTip
-from tkinter import filedialog
+
 from phone.class_hot_new_search_frame import class_hot_new_search_frame
 from phone.phone_tools import get_hot_img
 from tools.get_configer import my_configer
 from tools.get_logger import get_logger
 from tools.img_tool import set_pil_img
 from tools.input_validation import int_placeholder_Entry
+from tools.pool_download_image import pool_download_image
 
 configer = my_configer()
 loger = get_logger()
@@ -163,20 +166,21 @@ class hot_page(Toplevel):
     def confirm_download_button_callback(self):
         """
         确认下载回调
-                {
-            "img_name": f'{"_".join(img_info["tag"])}_{img_info["id"]}.jpg',
-            "img_id": img_info["id"],
-            "img_tag": "-".join(img_info["tag"]),
-            "img_urls":
-                {
-                    "thumb": img_info["thumb"],  # 预览350*540
-                    "img": img_info["img"],  # 标准大小1080*1920
-                    "preview": img_info["preview"]  # 最大2000*300,存在损坏的
-                }
-        }
         """
         loger.info(f"提交按照选择下载")
         download_info_list = self.class_page_frame.get_select_btn()
+
+        _all_download_info_list = list()
+        for tag_id_key_urls_dict in download_info_list:
+            _img_name = tag_id_key_urls_dict['img_name']  # tag里面已经有classid和图id
+            _save_path = os.path.abspath(os.path.join(self.save_path, _img_name))  # TODO 看把图片和id和分类id怎么搞进去
+            _max_img_url = tag_id_key_urls_dict["img_urls"]["preview"]
+            _all_download_info_list.append([_save_path, _max_img_url])
+
+            loger.info(f"解析下载保存地址:{_max_img_url}, 图片url:{_save_path}")
+
+        # 提交下载
+        pool_download_image(_all_download_info_list)
 
     def select_all_callback(self):
         """
@@ -184,3 +188,15 @@ class hot_page(Toplevel):
         """
         loger.info(f"提交本页全部下载")
         download_info_list = self.class_page_frame.get_all_btn()
+
+        _all_download_info_list = list()
+        for tag_id_key_urls_dict in download_info_list:
+            _img_name = tag_id_key_urls_dict['img_name']  # tag里面已经有classid和图id
+            _save_path = os.path.abspath(os.path.join(self.save_path, _img_name))  # TODO 看把图片和id和分类id怎么搞进去
+            _max_img_url = tag_id_key_urls_dict["img_urls"]["preview"]
+            _all_download_info_list.append([_save_path, _max_img_url])
+
+            loger.info(f"解析下载保存地址:{_max_img_url}, 图片url:{_save_path}")
+
+        # 提交下载
+        pool_download_image(_all_download_info_list)

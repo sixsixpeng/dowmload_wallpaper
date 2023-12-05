@@ -4,12 +4,13 @@ import os.path
 from threading import Thread
 
 import requests
-from ttkbootstrap.scrolled import ScrolledFrame
 from ttkbootstrap import Checkbutton, BooleanVar
+from ttkbootstrap.scrolled import ScrolledFrame
+
 from phone.double_clicked_top import double_clicked_top
+from phone.pool_download_preview_img import pool_download_preview_img
 from tools.get_configer import my_configer
 from tools.get_logger import get_logger
-from phone.pool_download_preview_img import pool_download_preview_img
 
 configer = my_configer()
 loger = get_logger()
@@ -83,16 +84,16 @@ class class_hot_new_search_frame(ScrolledFrame):
         预览按钮双击回调
         """
         button = event.widget
-        img_url = getattr(button, "img_name_id_urls")["img_urls"]["img"]
-        img_name = getattr(button, "img_name_id_urls")["img_name"]
-        img_tag = getattr(button, "img_name_id_urls")["img_tag"]
-
+        img_name_id_urls = getattr(button, "img_name_id_urls")
+        img_url = img_name_id_urls["img_urls"]["img"][0]  # 这里解析出来是元组
+        img_name = img_name_id_urls["img_name"]
         save_path = os.path.abspath(f"./cache/phone_cache/max_{img_name}")
 
+        loger.info(f"触发了双击预览图像, 图像保存位置:{save_path},图片url:{img_url}")
         self.download_img(img_url, save_path)
 
         double_clicked_top(save_path,
-                           title=img_tag,  # 窗口标题
+                           title=img_name,  # 窗口标题
                            resizable=(False, False)  # 拉伸策略
                            )
 
