@@ -10,6 +10,7 @@ from tools.get_configer import my_configer
 from tools.get_logger import get_logger
 from tools.img_tool import set_pil_img
 from tools.input_validation import int_placeholder_Entry
+from tools.pool_download_image import pool_download_image
 
 configer = my_configer()
 loger = get_logger()
@@ -171,47 +172,58 @@ class computer_class_page(Toplevel):
     def confirm_download_button_callback(self):
         """
         确认下载回调
-        [
-        {
-            "img_tag": f"{img_info['utag']}_{img_info['class_id']}_{img_info['id']}".replace(" ", "_"),
-            "img_id": f"{img_info['class_id']}_{img_info['id']}",
-            "url_key_list":["img_1600_900",...],
-            "img_url": {
-                f"img_{img_info['resolution']}": img_info["url"],
-                "img_1600_900": img_info["img_1600_900"],
-                "img_1440_900": img_info["img_1440_900"],
-                "img_1366_768": img_info["img_1366_768"],
-                "img_1280_800": img_info["img_1280_800"],
-                "img_1280_1024": img_info["img_1280_1024"],
-                "img_1024_768": img_info["img_1024_768"]
-            },...
-            {
-            }
-        ]
         """
         loger.info(f"发起选择下载")
-        itag_id_keys_urls_dict = self.class_page_frame.get_select_btn()
+        tag_id_keys_urls_dict_list = self.class_page_frame.get_select_btn()
+
+        self.submit_download(tag_id_keys_urls_dict_list)
 
     def select_all_callback(self):
         """
         全选回调
+        """
+        loger.info(f"分类详情页批量提交本页全部下载")
+        tag_id_keys_urls_dict_list = self.class_page_frame.get_all_btn()
+
+        self.submit_download(tag_id_keys_urls_dict_list)
+
+    def submit_download(self, tag_id_keys_urls_dict_list):
+        """
+        遍历所有提交下载
+        :param tag_id_keys_urls_dict_list:
         [
-        {
-            "img_tag": f"{img_info['utag']}_{img_info['class_id']}_{img_info['id']}".replace(" ", "_"),
-            "img_id": f"{img_info['class_id']}_{img_info['id']}",
-            "url_key_list":["img_1600_900",...],
-            "img_url": {
-                f"img_{img_info['resolution']}": img_info["url"],
-                "img_1600_900": img_info["img_1600_900"],
-                "img_1440_900": img_info["img_1440_900"],
-                "img_1366_768": img_info["img_1366_768"],
-                "img_1280_800": img_info["img_1280_800"],
-                "img_1280_1024": img_info["img_1280_1024"],
-                "img_1024_768": img_info["img_1024_768"]
-            },...
             {
+                "img_tag": f"{img_info['utag']}_{img_info['class_id']}_{img_info['id']}".replace(" ", "_"),
+                "img_id": f"{img_info['class_id']}_{img_info['id']}",
+                "url_key_list":["img_1600_900",...],
+                "img_url": {
+                    f"img_{img_info['resolution']}": img_info["url"],
+                    "img_1600_900": img_info["img_1600_900"],
+                    "img_1440_900": img_info["img_1440_900"],
+                    "img_1366_768": img_info["img_1366_768"],
+                    "img_1280_800": img_info["img_1280_800"],
+                    "img_1280_1024": img_info["img_1280_1024"],
+                    "img_1024_768": img_info["img_1024_768"]
             }
+            ....
         ]
         """
-        loger.info(f"发起了全部下载")
-        itag_id_keys_urls_dict = self.class_page_frame.get_all_btn()
+
+        # 获取所有分类的对应图片地址
+        all_download_list = list()
+        for tag_id_key_urls_dict in tag_id_keys_urls_dict_list:
+            _img_tag = tag_id_key_urls_dict["img_tag"]
+            _img_id = tag_id_key_urls_dict["img_id"]
+
+            _max_img_size = tag_id_key_urls_dict["url_key_list"][0]
+            _max_img_url = tag_id_key_urls_dict["img_url"][_max_img_size]
+
+            _img_name = f"{_img_tag}_{_max_img_size}.jpg"  # tag里面已经有classid和图id
+            _save_path = os.path.abspath(os.path.join(self.save_path, _img_name))
+
+            all_download_list.append([_save_path, _max_img_url])
+
+            loger.info(f"解析下载保存地址:{_max_img_url}, 图片url:{_save_path}")
+
+        # 提交下载
+        pool_download_image(all_download_list)

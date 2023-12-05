@@ -104,7 +104,7 @@ def get_page_img(class_id: str, pageNo: int, page_sum: int):
         img_dict = dict()
         url_dict = dict()
         url_key_list = list()
-        img_dict["img_tag"] = f"{img_info['tag'].replace('_全部_ _category_', '').replace('_  _category__  _category_', '_').replace('_ _category_ ', '_').replace('__  _category_', '_').replace('_  _category_', '_').strip('_')}_{img_info['class_id']}_{img_info['id']}".replace(" ", "_")
+        img_dict["img_tag"] = f"{img_info['tag'].replace('_全部_ _category_', '').replace('_  _category__  _category_', '_').replace('_ _category_ ', '_').replace('__  _category_', '_').replace('_  _category_', '_').strip('_')}_{img_info['class_id']}_{img_info['id']}".replace(" ", "_").replace("__", "_")
         img_dict["img_id"] = f"{img_info['class_id']}_{img_info['id']}"
         img_dict["url_key_list"] = url_key_list
         img_dict["img_url"] = url_dict

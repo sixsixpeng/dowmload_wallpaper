@@ -155,7 +155,7 @@ class computer_top(Toplevel, computer_tool):
         """
         全选回调
         """
-        loger.info(f"分类批量提交本页全部下载")
+        loger.info(f"分类页批量提交本页全部下载")
         download_id_name_list = self.download_page_frame.get_all_btn()
 
         # 获取所有分类的对应图片地址
