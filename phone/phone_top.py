@@ -10,10 +10,11 @@ from phone.hot_page import hot_page
 from phone.new_page import new_page
 from phone.search_page import search_page
 from tools.img_tool import set_pil_img
-from phone.phone_tools import phone_tool
+from phone.phone_tools import phone_tool, get_page_img
 from tools.get_configer import my_configer
 from tools.get_logger import get_logger
 from tools.input_validation import int_placeholder_Entry
+from tools.pool_download_image import pool_download_image
 
 configer = my_configer()
 loger = get_logger()
@@ -174,13 +175,85 @@ class phone_wallpaper(Toplevel, phone_tool):
         注意:分类窗口和热门几个需要信息不一致
         确认下载回调
         """
-        download_id_list, download_name_list = self.img_class_frame.get_select_btn()
-        loger.info(f"提交按照选择下载")
+        loger.info(f"分类批量提交按照选择下载")
+        download_id_name_list = self.img_class_frame.get_select_btn()
+
+        if not download_id_name_list:
+            loger.info("未选择分类忽略本次请求")
+            return
+
+        # 获取所有分类的对应图片地址
+        all_download_list = list()
+        for class_id, class_name in download_id_name_list:
+            loger.info(f"准备提取{class_name}分类下载信息,id:{class_id}")
+            _all_download_list = self.get_class_download_info(class_id)
+            all_download_list += _all_download_list
+
+        # 提交下载
+        pool_download_image(all_download_list)
 
     def select_all_callback(self):
         """
         注意:分类窗口和热门几个需要信息不一致
         全选回调
         """
-        download_id_list = self.img_class_frame.get_all_btn()
+        download_id_name_list = self.img_class_frame.get_all_btn()
         loger.info(f"提交按照选择下载")
+
+        # 获取所有分类的对应图片地址
+        all_download_list = list()
+        for class_id, class_name in download_id_name_list:
+            loger.info(f"准备提取{class_name}分类下载信息,id:{class_id}")
+            _all_download_list = self.get_class_download_info(class_id)
+            all_download_list += _all_download_list
+
+        # 提交下载
+        pool_download_image(all_download_list)
+
+    def get_class_download_info(self, class_id):
+        """
+        根据id获取,指定数量的信息
+        :param class_id:
+        [
+            {"img_name": f'{"_".join(img_info["tag"])}_{img_info["id"]}.jpg',
+             "img_id": img_info["id"],
+             "img_tag": "-".join(img_info["tag"]),
+             "img_urls":
+                 {
+                     "thumb": img_info["thumb"],  # 预览350*540
+                     "img": img_info["img"],  # 标准大小1080*1920
+                     "preview": img_info["preview"]  # 最大2000*300,存在损坏的
+                 }
+             } for img_info in response["res"]["vertical"]
+        ]
+
+        """
+        # 页数
+        if self.number_of_downloads.get() > 100:
+            _page = self.number_of_downloads.get() % 100
+            page_no_sum = self.number_of_downloads.get() // 100
+            if _page != 0:
+                page_no_sum += 1
+        else:
+            page_no_sum = 1
+
+        # 准备提取下载图片地址
+        _all_results_list = list()
+        for page_no in range(page_no_sum):
+            _result = get_page_img(class_id, page_no, 100)
+            _all_results_list += _result
+
+            loger.info(f"准备下载获取第{page_no + 1}页信息.")
+
+        # 根据获得的总列表进行提取提交线程池下载
+        _all_download_list = list()
+        for tag_id_key_urls_dict in _all_results_list:
+            _img_name = f"{tag_id_key_urls_dict['img_tag']}.jpg"  # tag里面已经有classid和图id
+            _save_path = os.path.abspath(os.path.join(self.save_path, _img_name))  # TODO 看把图片和id和分类id怎么搞进去
+            _max_img_url = tag_id_key_urls_dict["img_urls"]["preview"]
+
+            _all_download_list.append([_save_path, _max_img_url])
+
+            loger.info(f"解析下载保存地址:{_max_img_url}, 图片url:{_save_path}")
+
+        return _all_download_list
