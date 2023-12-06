@@ -4,6 +4,7 @@ import os.path
 from concurrent.futures import ThreadPoolExecutor
 from tkinter import Button
 
+import _tkinter
 import requests
 from retry import retry
 
@@ -68,7 +69,6 @@ class pool_download_cover:
             if task_future_result is None:
                 class_button.after_idle(self.update_btn_img, class_button)
                 loger.info(f"线程回调更新[{getattr(class_button, 'btn_name')}]分类按钮封面, id:{getattr(class_button, 'btn_img_id')}, 保存位置:{getattr(class_button, 'btn_cover_save_path')}, 图片url:{getattr(class_button, 'btn_img_url')}")
-
         except:
             task_future_exception = task_future.exception()
             loger.error(f"经过多次尝试,仍有future下载错误,报错信息为:{type(task_future_exception)}分类:{getattr(class_button, 'btn_name')}, id:{getattr(class_button, 'btn_img_id')}, save_path:{getattr(class_button, 'btn_cover_save_path')}")
@@ -77,13 +77,17 @@ class pool_download_cover:
             class_button.after_idle(show_toast, message)
 
     def update_btn_img(self, class_button):
-        button_img_save_path = getattr(class_button, "btn_cover_save_path")
+        try:
+            button_img_save_path = getattr(class_button, "btn_cover_save_path")
 
-        button_pil_image = set_pil_img(button_img_save_path, size=(256, 192))  # 此处由于只给分类用所以固定，根据需要可调整
+            button_pil_image = set_pil_img(button_img_save_path, size=(256, 192))  # 此处由于只给分类用所以固定，根据需要可调整
 
-        class_button.config(image=button_pil_image, compound='bottom')
-        class_button.image = button_pil_image
-        class_button.update()
+            class_button.config(image=button_pil_image, compound='bottom')
+            class_button.image = button_pil_image
+            class_button.update()
+
+        except _tkinter.TclError:
+            loger.warning(f"已下载多选按钮封面,直接更新过程中遇到错误,可能所在窗口已关闭忽略!! save_path:{save_path}, img_url:{url}")
 
     @retry(tries=5)
     def download_img(self, url: str, save_path: str) -> None:

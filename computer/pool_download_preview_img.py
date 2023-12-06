@@ -6,6 +6,7 @@
 import os.path
 from concurrent.futures import ThreadPoolExecutor
 
+import _tkinter
 import requests
 from retry import retry
 
@@ -70,7 +71,6 @@ class pool_download_preview_img:
                 else:
                     loger.info(f"已下载多选按钮封面,直接更新,save_path:{save_path}, img_url:{url}")
                     check_button.after_idle(self.update_btn_img, check_button)
-
             download_pool.shutdown()
 
     def future_call_back(self, task_future):
@@ -94,13 +94,16 @@ class pool_download_preview_img:
             check_button.after_idle(show_toast, message)
 
     def update_btn_img(self, check_button):
-        button_img_save_path = getattr(check_button, "save_path")
+        try:
+            button_img_save_path = getattr(check_button, "save_path")
 
-        button_pil_image = set_pil_img(button_img_save_path, size=(256, 192))  # 此处由于只给分类用所以固定，根据需要可调整
+            button_pil_image = set_pil_img(button_img_save_path, size=(256, 192))  # 此处由于只给分类用所以固定，根据需要可调整
 
-        check_button.config(image=button_pil_image, compound='bottom')
-        check_button.image = button_pil_image
-        check_button.update()
+            check_button.config(image=button_pil_image, compound='bottom')
+            check_button.image = button_pil_image
+            check_button.update()
+        except _tkinter.TclError:
+            loger.warning(f"更新多选按钮封面过程中遇到错误,可能所在窗口已关闭忽略!! ")
 
     @retry(tries=5)
     def download_img(self, url: str, save_path: str) -> None:

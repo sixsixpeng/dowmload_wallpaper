@@ -6,6 +6,7 @@
 import os.path
 from concurrent.futures import ThreadPoolExecutor
 
+import _tkinter
 import requests
 from retry import retry
 
@@ -81,9 +82,8 @@ class pool_download_preview_img:
         save_path = getattr(task_future, "save_path")
         url = getattr(task_future, "url")
 
+        task_future_result = task_future.result()
         try:
-            task_future_result = task_future.result()
-
             # 如果返回None表示下载成功,更新对应按钮图片
             if task_future_result is None:
                 check_button.after_idle(self.update_btn_img, check_button)
@@ -91,19 +91,20 @@ class pool_download_preview_img:
 
         except:
             task_future_exception = task_future.exception()
-            loger.error(f"经过多次尝试,下载预览封面仍有future下载错误,报错信息为:{type(task_future_exception)}-save_path:{save_path}, img_url:{url}")
-
-            message = f"经过多次尝试,下载预览封面仍有future下载错误,报错信息为:{type(task_future_exception)}-save_path:{save_path}, img_url:{url}"
-            check_button.after_idle(show_toast, message)
+            loger.error(f"经过多次尝试,下载预览封面仍有future下载错误,报错信息为:{type(task_future_exception)}")
 
     def update_btn_img(self, check_button):
-        button_img_save_path = getattr(check_button, "save_path")
+        try:
+            button_img_save_path = getattr(check_button, "save_path")
 
-        button_pil_image = set_pil_img(button_img_save_path, size=(210, 324))  # 此处由于只给分类用所以固定，根据需要可调整
+            button_pil_image = set_pil_img(button_img_save_path, size=(210, 324))  # 此处由于只给分类用所以固定，根据需要可调整
 
-        check_button.config(image=button_pil_image, compound='bottom')
-        check_button.image = button_pil_image
-        check_button.update()
+            check_button.config(image=button_pil_image, compound='bottom')
+            check_button.image = button_pil_image
+            check_button.update()
+
+        except _tkinter.TclError:
+            loger.warning(f"更新多选按钮封面过程中遇到错误,可能所在窗口已关闭忽略!!")
 
     @retry(tries=5)
     def download_img(self, url: str, save_path: str) -> None:
