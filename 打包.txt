@@ -2,5 +2,4 @@ python -m venv test_
 .\test_\Scripts\activate
 python -m pip install --upgrade pip
 pip install -r .\requirements.txt
-pyinstaller -p venv\Lib\site-packages -i  1234.ico -F wallpaper_main.py wallpaper_tools.py
-nuitka --standalone --onefile --mingw64 --show-progress --show-memory  --disable-console  --enable-plugin=tk-inter,upx --windows-icon-from-ico=./img/logo_icon.ico  --output-filename="wallpaper" --clean-cache=all --remove-output main.py
+nuitka --standalone  --onefile --mingw64 --show-progress --show-memory --disable-console --clean-cache=all --remove-output --enable-plugin=tk-inter,upx --include-data-dir=img --windows-icon-from-ico=./img/logo_icon.ico --output-filename="wallpaper"   main.py
