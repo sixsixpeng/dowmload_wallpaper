@@ -40,7 +40,7 @@
 
 手机壁纸在电脑壁纸的基础上支持了最新、热门、搜索模块。
 
-![](./readme_img/Snipaste_2023-12-05_22-05-13.png)
+![](./readme_img/Snipaste_2023-12-05_22-06-00.png)
 
 
 
@@ -49,8 +49,6 @@
 ## 分类页批量下载
 
 
-
-![](./readme_img/Snipaste_2023-12-05_22-06-00.png)
 
 在手机和电脑壁纸顶部都有一个确认下载和下载所有分类的按钮
 
@@ -103,10 +101,6 @@
 
 
 # 目录介绍
-
-![image-20231205222308400](C:\Users\Hi\AppData\Roaming\Typora\typora-user-images\image-20231205222308400.png)
-
-
 
 -   cache：缓存封面和预览缓存位置。
 -   phone：所有手机壁纸的ui和逻辑实现。
