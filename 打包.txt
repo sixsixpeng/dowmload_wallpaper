@@ -2,4 +2,6 @@ python -m venv test_
 .\test_\Scripts\activate
 python -m pip install --upgrade pip
 pip install -r .\requirements.txt
-nuitka --standalone  --onefile --mingw64 --show-progress --show-memory --disable-console --clean-cache=all --remove-output --enable-plugin=tk-inter,upx --include-data-dir=img --windows-icon-from-ico=./img/logo_icon.ico --output-filename="wallpaper"   main.py
+控制台调试：nuitka --standalone  --onefile --mingw64 --show-progress --show-memory --enable-console --clean-cache=all --remove-output --enable-plugin=tk-inter,upx --include-data-dir=img=img --windows-icon-from-ico=./img/logo_icon.ico --output-filename="wallpaper"   main.py
+独立环境单文件无控制台：nuitka --standalone  --onefile --mingw64 --show-progress --show-memory --disable-console --clean-cache=all --remove-output --enable-plugin=tk-inter,upx --include-data-dir=img=img --windows-icon-from-ico=./img/logo_icon.ico --output-filename="wallpaper"   main.py
+独立环境单目录无控制台：nuitka --standalone  --mingw64 --show-progress --show-memory --disable-console --clean-cache=all --remove-output --enable-plugin=tk-inter,upx --include-data-dir=img=img --windows-icon-from-ico=./img/logo_icon.ico --output-filename="wallpaper"   main.py
