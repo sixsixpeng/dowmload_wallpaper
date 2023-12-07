@@ -13,6 +13,7 @@ from phone.phone_tools import phone_tool, get_page_img
 from phone.phone_top_frame import phone_top_frame
 from phone.search_page import search_page
 from tools.get_configer import my_configer
+from tools.get_icon import *
 from tools.get_logger import get_logger
 from tools.img_tool import set_pil_img
 from tools.input_validation import int_placeholder_Entry
@@ -53,23 +54,23 @@ class phone_wallpaper(Toplevel, phone_tool):
         self.btn_frame = Frame(self.phone_frame)
 
         # 热门
-        self.hot_btn_img = set_pil_img("./img/hot.png", (30, 30))
+        self.hot_btn_img = set_pil_img(hot, (30, 30))
         self.hot_btn = Button(self.btn_frame, image=self.hot_btn_img, compound='bottom', text="热门")
 
         # 最新
-        self.new_btn_img = set_pil_img("./img/new.png", (30, 30))
+        self.new_btn_img = set_pil_img(new, (30, 30))
         self.new_btn = Button(self.btn_frame, image=self.new_btn_img, compound='bottom', text="最新")
 
         # 搜索按钮
-        self.search_btn_img = set_pil_img("./img/search.png", (30, 30))
+        self.search_btn_img = set_pil_img(search, (30, 30))
         self.search_btn = Button(self.btn_frame, image=self.search_btn_img, compound='bottom', text="搜一搜")
 
         # 确认下载按钮
-        self.confirm_download_button_img = set_pil_img("./img/confirm.png", (30, 30))
+        self.confirm_download_button_img = set_pil_img(confirm, (30, 30))
         self.confirm_download_button = Button(self.btn_frame, text="确认下载", image=self.confirm_download_button_img, compound='bottom')
 
         # 全部下载
-        self.select_all_btn_img = set_pil_img("./img/select_all.png", (30, 30))
+        self.select_all_btn_img = set_pil_img(select_all, (30, 30))
         self.select_all_btn = Button(self.btn_frame, text="下载所有分类", image=self.select_all_btn_img, compound='bottom')
 
         # 下载数量
@@ -78,7 +79,7 @@ class phone_wallpaper(Toplevel, phone_tool):
 
         # 保存按钮,保存label
         self.save_path = os.path.abspath('./')
-        self.save_to_button_img = set_pil_img("./img/set_save_path.png", (30, 30))
+        self.save_to_button_img = set_pil_img(set_save_path, (30, 30))
         self.save_to_button = Button(self.btn_frame, text="保存至", image=self.save_to_button_img, compound='bottom')
         self.save_to_label = Label(self.btn_frame, text=self.save_path)
 

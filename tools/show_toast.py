@@ -4,8 +4,10 @@ import os
 
 from win11toast import notify
 
+from tools.get_icon import error
 
-def show_toast(message: str, title: str = "Error", icon_path="./img/error.png", **kwargs):
+
+def show_toast(message: str, title: str = "Error", icon_path=error, **kwargs):
     """
     通知方法,处理完成时调用展示通知的图片
     """

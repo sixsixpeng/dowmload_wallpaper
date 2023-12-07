@@ -9,6 +9,7 @@ from ttkbootstrap.tooltip import ToolTip
 from phone.class_hot_new_search_frame import class_hot_new_search_frame
 from phone.phone_tools import get_page_img
 from tools.get_configer import my_configer
+from tools.get_icon import *
 from tools.get_logger import get_logger
 from tools.img_tool import set_pil_img
 from tools.input_validation import int_placeholder_Entry
@@ -76,28 +77,28 @@ class class_page(Toplevel):
 
         # 操作按钮___________________________________________________________________________________
         # 上一页
-        self.last_but_img = set_pil_img("./img/last_page.png", (50, 50))
+        self.last_but_img = set_pil_img(last_page, (50, 50))
         self.last_but = Button(self.download_info_frame, text="上一页", image=self.last_but_img, compound='bottom')
         # 下一页
-        self.next_but_img = set_pil_img("./img/next_page.png", (50, 50))
+        self.next_but_img = set_pil_img(next_page, (50, 50))
         self.next_but = Button(self.download_info_frame, text="下一页", image=self.next_but_img, compound='bottom')
 
         # 指定分页
-        self.skip_page_button_img = set_pil_img("./img/skip_page.png", (50, 50))
+        self.skip_page_button_img = set_pil_img(skip_page, (50, 50))
         self.skip_page_button = Button(self.download_info_frame, text="跳转至", image=self.skip_page_button_img, compound='bottom')
         self.skip_page_entry = int_placeholder_Entry(self.download_info_frame, placeholder="在此填写跳转分页", textvariable=self.page_no, width=6)
 
         # 确认下载按钮
-        self.confirm_download_button_img = set_pil_img("./img/confirm.png", (50, 50))
+        self.confirm_download_button_img = set_pil_img(confirm, (50, 50))
         self.confirm_download_button = Button(self.download_info_frame, text="确认下载", image=self.confirm_download_button_img, compound='bottom')
 
         # 本页全下载
-        self.select_all_btn_img = set_pil_img("./img/select_all.png", (50, 50))
+        self.select_all_btn_img = set_pil_img(select_all, (50, 50))
         self.select_all_btn = Button(self.download_info_frame, text="本页全部下载", image=self.select_all_btn_img, compound='bottom')
 
         # 保存按钮,保存label
         self.save_path = os.path.abspath('./')
-        self.save_to_button_img = set_pil_img("./img/set_save_path.png", (50, 50))
+        self.save_to_button_img = set_pil_img(set_save_path, (50, 50))
         self.save_to_button = Button(self.download_info_frame, text="保存至", image=self.save_to_button_img, compound='bottom')
         self.save_to_label = Label(self.download_info_frame, text=self.save_path)
 

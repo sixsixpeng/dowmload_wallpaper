@@ -8,6 +8,7 @@ import requests
 from retry import retry
 
 from tools.get_configer import my_configer
+from tools.get_icon import confirm
 from tools.get_logger import get_logger
 from tools.show_toast import show_toast
 
@@ -46,10 +47,10 @@ class pool_download_image:
 
                 else:
                     loger.info(f"检测到{save_path}已下载,或存在重名文件请确认")
-                    show_toast(title="请确认", message=f"检测到{save_path}已下载,或存在重名文件请确认", icon_path="./img/confirm.png", image=save_path)
+                    show_toast(title="请确认", message=f"检测到{save_path}已下载,或存在重名文件请确认", icon_path=confirm, image=save_path)
 
             download_pool.shutdown(wait=True)
-            show_toast(title="请确认", message=f"提交的所有下载任务已完成!!", icon_path="./img/confirm.png")
+            show_toast(title="请确认", message=f"提交的所有下载任务已完成!!", icon_path=confirm)
 
     def future_call_back(self, task_future):
         save_path = getattr(task_future, "save_path")

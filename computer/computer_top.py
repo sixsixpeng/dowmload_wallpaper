@@ -10,6 +10,7 @@ from computer.class_page import computer_class_page
 from computer.computer_tools import computer_tool, get_page_img
 from computer.computer_top_frame import computer_top_frame
 from tools.get_configer import my_configer
+from tools.get_icon import *
 from tools.get_logger import get_logger
 from tools.img_tool import set_pil_img
 from tools.input_validation import int_placeholder_Entry
@@ -53,11 +54,11 @@ class computer_top(Toplevel, computer_tool):
         self.download_page_frame = computer_top_frame(self.class_id_cover_url_name_save_path_list, line_num=3, master=self.computer_frame)
 
         # 确认下载按钮
-        self.confirm_download_button_img = set_pil_img("./img/confirm.png", (50, 50))
+        self.confirm_download_button_img = set_pil_img(confirm, (50, 50))
         self.confirm_download_button = Button(self.btn_frame, text="确认下载", image=self.confirm_download_button_img, compound='bottom')
 
         # 本页全下载
-        self.select_all_btn_img = set_pil_img("./img/select_all.png", (50, 50))
+        self.select_all_btn_img = set_pil_img(select_all, (50, 50))
         self.select_all_btn = Button(self.btn_frame, text="下载所有分类", image=self.select_all_btn_img, compound='bottom')
 
         # 下载数量
@@ -66,7 +67,7 @@ class computer_top(Toplevel, computer_tool):
 
         # 保存按钮,保存label
         self.save_path = os.path.abspath('./')
-        self.save_to_button_img = set_pil_img("./img/set_save_path.png", (50, 50))
+        self.save_to_button_img = set_pil_img(set_save_path, (50, 50))
         self.save_to_button = Button(self.btn_frame, text="保存至", image=self.save_to_button_img, compound='bottom')
         self.save_to_label = Label(self.btn_frame, text=self.save_path)
 

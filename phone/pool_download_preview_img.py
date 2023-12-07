@@ -13,7 +13,6 @@ from retry import retry
 from tools.get_configer import my_configer
 from tools.get_logger import get_logger
 from tools.img_tool import set_pil_img
-from tools.show_toast import show_toast
 
 configer = my_configer()
 loger = get_logger()

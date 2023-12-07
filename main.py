@@ -8,6 +8,7 @@ from ttkbootstrap.tooltip import ToolTip
 from computer.computer_top import computer_top
 from phone.phone_top import phone_wallpaper
 from tools.get_configer import my_configer
+from tools.get_icon import *
 from tools.get_logger import get_logger
 from tools.img_tool import set_pil_img
 
@@ -46,7 +47,7 @@ class root(Window):
         """
         self.title("壁纸自由")
         self.resizable(False, False)
-        self.iconphoto(True, tkPhotoImage(file="img/logo.png"))
+        self.iconphoto(True, tkPhotoImage(file=logo))
         self.place_window_center()  # 窗口居中,忽略标题栏高度
 
         loger.info(f"设置窗口不可调节,设置窗口图标,设置窗口居中")
@@ -155,8 +156,7 @@ class root(Window):
         显示电脑壁纸窗口
         """
         if not self.show_computer:
-            # self.computer_Top = computer_wallpaper(master=self, title="电脑壁纸", iconphoto="./img/logo.png", minsize=(600, 600), resizable=(False, False))
-            self.computer_Top = computer_top(master=self, title="电脑壁纸", iconphoto="./img/logo.png", minsize=(600, 600), resizable=(False, False))
+            self.computer_Top = computer_top(master=self, title="电脑壁纸", iconphoto=logo, minsize=(600, 600), resizable=(False, False))
             self.computer_Top.protocol('WM_DELETE_WINDOW', self.close_computer_Top)  # 电脑壁纸窗口关闭回调
             self.show_computer = True
 
@@ -179,7 +179,7 @@ class root(Window):
         显示手机壁纸窗口
         """
         if not self.show_phone:
-            self.phone_Top = phone_wallpaper(master=self, title="手机壁纸", iconphoto="./img/logo.png", minsize=(600, 600), resizable=(True, True))
+            self.phone_Top = phone_wallpaper(master=self, title="手机壁纸", iconphoto=logo, minsize=(600, 600), resizable=(True, True))
             self.phone_Top.protocol('WM_DELETE_WINDOW', self.close_phone_Top)  # 手机壁纸窗口关闭回调
             self.show_phone = True
 
