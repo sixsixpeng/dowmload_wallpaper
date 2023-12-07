@@ -212,7 +212,7 @@ class phone_wallpaper(Toplevel, phone_tool):
         # 提交下载
         pool_download_image(all_download_list)
 
-    def get_class_download_info(self, class_id):
+    def get_class_download_info(self, class_id, class_name):
         """
         根据id获取,指定数量的信息
         :param class_id:
@@ -230,6 +230,11 @@ class phone_wallpaper(Toplevel, phone_tool):
         ]
 
         """
+        # 判断保存目录
+        class_save_path = os.path.join(self.save_path, class_name)
+        if not os.path.exists(class_save_path):
+            os.mkdir(class_save_path)
+
         # 页数
         if self.number_of_downloads.get() > 100:
             _page = self.number_of_downloads.get() % 100
@@ -251,7 +256,7 @@ class phone_wallpaper(Toplevel, phone_tool):
         _all_download_list = list()
         for tag_id_key_urls_dict in _all_results_list:
             _img_name = tag_id_key_urls_dict['img_name']  # tag里面已经有classid和图id
-            _save_path = os.path.abspath(os.path.join(self.save_path, _img_name))  # TODO 看把图片和id和分类id怎么搞进去
+            _save_path = os.path.abspath(os.path.join(class_save_path, _img_name))
             _max_img_url = tag_id_key_urls_dict["img_urls"]["preview"]
 
             _all_download_list.append([_save_path, _max_img_url])

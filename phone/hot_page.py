@@ -168,6 +168,12 @@ class hot_page(Toplevel):
         确认下载回调
         """
         loger.info(f"提交按照选择下载")
+
+        # 判断保存目录
+        page_save_path = os.path.join(self.save_path, self.title)
+        if not os.path.exists(page_save_path):
+            os.mkdir(page_save_path)
+
         download_info_list = self.class_page_frame.get_select_btn()
 
         _all_download_info_list = list()
@@ -187,12 +193,18 @@ class hot_page(Toplevel):
         全选回调
         """
         loger.info(f"提交本页全部下载")
+
+        # 判断保存目录
+        page_save_path = os.path.join(self.save_path, self.title)
+        if not os.path.exists(page_save_path):
+            os.mkdir(page_save_path)
+
         download_info_list = self.class_page_frame.get_all_btn()
 
         _all_download_info_list = list()
         for tag_id_key_urls_dict in download_info_list:
             _img_name = tag_id_key_urls_dict['img_name']  # tag里面已经有classid和图id
-            _save_path = os.path.abspath(os.path.join(self.save_path, _img_name))  # TODO 看把图片和id和分类id怎么搞进去
+            _save_path = os.path.abspath(os.path.join(self.save_path, self.title, _img_name))
             _max_img_url = tag_id_key_urls_dict["img_urls"]["preview"]
             _all_download_info_list.append([_save_path, _max_img_url])
 

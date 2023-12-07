@@ -163,18 +163,21 @@ class computer_top(Toplevel, computer_tool):
         all_download_list = list()
         for class_id, class_name in download_id_name_list:
             loger.info(f"准备提取{class_name}分类下载信息,id:{class_id}")
-            _all_download_list = self.get_class_download_info(class_id)
+            _all_download_list = self.get_class_download_info(class_id, class_name)
             all_download_list += _all_download_list
 
         # 提交下载
         pool_download_image(all_download_list)
 
-    def get_class_download_info(self, class_id):
+    def get_class_download_info(self, class_id, class_name):
         """
         根据id获取,指定数量的信息
-        :param class_id:
-        :return:
         """
+        # 判断保存目录
+        class_save_path = os.path.join(self.save_path, class_name)
+        if not os.path.exists(class_save_path):
+            os.mkdir(class_save_path)
+
         # 页数
         if self.number_of_downloads.get() > 100:
             _page = self.number_of_downloads.get() % 100
@@ -202,7 +205,7 @@ class computer_top(Toplevel, computer_tool):
             _max_img_url = tag_id_key_urls_dict["img_url"][_max_img_size]
 
             _img_name = f"{_img_tag}_{_max_img_size}.jpg"  # tag里面已经有classid和图id
-            _save_path = os.path.abspath(os.path.join(self.save_path, _img_name))
+            _save_path = os.path.abspath(os.path.join(class_save_path, _img_name))
 
             _all_download_list.append([_save_path, _max_img_url])
 

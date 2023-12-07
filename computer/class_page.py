@@ -210,6 +210,10 @@ class computer_class_page(Toplevel):
             ....
         ]
         """
+        # 判断保存目录
+        class_save_path = os.path.join(self.save_path, self.class_name)
+        if not os.path.exists(class_save_path):
+            os.mkdir(class_save_path)
 
         # 获取所有分类的对应图片地址
         all_download_list = list()
@@ -221,7 +225,7 @@ class computer_class_page(Toplevel):
             _max_img_url = tag_id_key_urls_dict["img_url"][_max_img_size]
 
             _img_name = f"{_img_tag}_{_max_img_size}.jpg"  # tag里面已经有classid和图id
-            _save_path = os.path.abspath(os.path.join(self.save_path, _img_name))
+            _save_path = os.path.abspath(os.path.join(self.save_path, self.class_name, _img_name))
 
             all_download_list.append([_save_path, _max_img_url])
 
