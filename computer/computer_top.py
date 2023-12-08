@@ -10,9 +10,9 @@ from computer.class_page import computer_class_page
 from computer.computer_tools import computer_tool, get_page_img
 from computer.computer_top_frame import computer_top_frame
 from tools.get_configer import my_configer
-from tools.get_icon import *
+from tools.get_icon import select_all, confirm, set_save_path, computer
 from tools.get_logger import get_logger
-from tools.img_tool import set_pil_img
+from tools.img_tool import set_pil_img, set_tkimage
 from tools.input_validation import int_placeholder_Entry
 from tools.pool_download_image import pool_download_image
 
@@ -41,6 +41,7 @@ class computer_top(Toplevel, computer_tool):
         窗口初始化配置
         """
         self.minsize(910, 800)
+        self.iconphoto(True, set_tkimage(computer, self))
         self.grab_set()  # 设置为模态窗口
         self.place_window_center()  # 窗口居中
 
@@ -147,7 +148,7 @@ class computer_top(Toplevel, computer_tool):
         all_download_list = list()
         for class_id, class_name in download_id_name_list:
             loger.info(f"准备提取{class_name}分类下载信息,id:{class_id}")
-            _all_download_list = self.get_class_download_info(class_id)
+            _all_download_list = self.get_class_download_info(class_id, class_name)
             all_download_list += _all_download_list
 
         # 提交下载

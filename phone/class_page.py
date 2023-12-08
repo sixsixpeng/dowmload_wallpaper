@@ -9,7 +9,7 @@ from ttkbootstrap.tooltip import ToolTip
 from phone.class_hot_new_search_frame import class_hot_new_search_frame
 from phone.phone_tools import get_page_img
 from tools.get_configer import my_configer
-from tools.get_icon import *
+from tools.get_icon import last_page, skip_page, next_page, confirm, select_all, set_save_path
 from tools.get_logger import get_logger
 from tools.img_tool import set_pil_img
 from tools.input_validation import int_placeholder_Entry

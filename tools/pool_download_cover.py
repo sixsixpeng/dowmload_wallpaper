@@ -87,7 +87,7 @@ class pool_download_cover:
             class_button.update()
 
         except _tkinter.TclError:
-            loger.warning(f"已下载多选按钮封面,直接更新过程中遇到错误,可能所在窗口已关闭忽略!! save_path:{save_path}, img_url:{url}")
+            loger.warning(f"已下载多选按钮封面,直接更新过程中遇到错误,可能所在窗口已关闭忽略!!")
 
     @retry(tries=5)
     def download_img(self, url: str, save_path: str) -> None:

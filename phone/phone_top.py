@@ -13,9 +13,9 @@ from phone.phone_tools import phone_tool, get_page_img
 from phone.phone_top_frame import phone_top_frame
 from phone.search_page import search_page
 from tools.get_configer import my_configer
-from tools.get_icon import *
+from tools.get_icon import hot, new, search, confirm, select_all, set_save_path, mobile_phone
 from tools.get_logger import get_logger
-from tools.img_tool import set_pil_img
+from tools.img_tool import set_pil_img, set_tkimage
 from tools.input_validation import int_placeholder_Entry
 from tools.pool_download_image import pool_download_image
 
@@ -43,6 +43,7 @@ class phone_wallpaper(Toplevel, phone_tool):
         """
         窗口初始化配置
         """
+        self.iconphoto(True, set_tkimage(mobile_phone, self))
         self.minsize(910, 800)
         self.place_window_center()  # 窗口居中
 
@@ -189,7 +190,7 @@ class phone_wallpaper(Toplevel, phone_tool):
         all_download_list = list()
         for class_id, class_name in download_id_name_list:
             loger.info(f"准备提取{class_name}分类下载信息,id:{class_id}")
-            _all_download_list = self.get_class_download_info(class_id)
+            _all_download_list = self.get_class_download_info(class_id, class_name)
             all_download_list += _all_download_list
 
         # 提交下载
@@ -207,7 +208,7 @@ class phone_wallpaper(Toplevel, phone_tool):
         all_download_list = list()
         for class_id, class_name in download_id_name_list:
             loger.info(f"准备提取{class_name}分类下载信息,id:{class_id}")
-            _all_download_list = self.get_class_download_info(class_id)
+            _all_download_list = self.get_class_download_info(class_id, class_name)
             all_download_list += _all_download_list
 
         # 提交下载
@@ -216,7 +217,6 @@ class phone_wallpaper(Toplevel, phone_tool):
     def get_class_download_info(self, class_id, class_name):
         """
         根据id获取,指定数量的信息
-        :param class_id:
         [
             {"img_name": f'{"_".join(img_info["tag"])}_{img_info["id"]}.jpg',
              "img_id": img_info["id"],
