@@ -180,7 +180,7 @@ class hot_page(Toplevel):
         _all_download_info_list = list()
         for tag_id_key_urls_dict in download_info_list:
             _img_name = tag_id_key_urls_dict['img_name']  # tag里面已经有classid和图id
-            _save_path = os.path.abspath(os.path.join(self.save_path, _img_name))  # TODO 看把图片和id和分类id怎么搞进去
+            _save_path = os.path.abspath(os.path.join(self.save_path, _img_name))
             _max_img_url = tag_id_key_urls_dict["img_urls"]["preview"]
             _all_download_info_list.append([_save_path, _max_img_url])
 
