@@ -206,7 +206,7 @@ class computer_top(Toplevel, computer_tool):
             _max_img_size = tag_id_key_urls_dict["url_key_list"][0]
             _max_img_url = tag_id_key_urls_dict["img_url"][_max_img_size]
 
-            _img_name = f"{_img_tag}_{_max_img_size}.jpg"  # tag里面已经有classid和图id
+            _img_name = f"{_img_tag}_{_img_id}_{_max_img_size}.jpg"  # tag里面已经有classid和图id
             _save_path = os.path.abspath(os.path.join(class_save_path, _img_name))
 
             _all_download_list.append([_save_path, _max_img_url])
