@@ -66,7 +66,7 @@ class class_page(Toplevel):
 
     def Toplevel_init(self):
         self.grab_set()  # 设置为模态窗口
-        self.place_window_center()  # 居中
+        # self.place_window_center()  # 居中
         self.wm_title(self.title)
         self.minsize(1250, 900)
 

@@ -55,7 +55,7 @@ class computer_class_page(Toplevel):
 
     def Toplevel_init(self):
         self.grab_set()  # 设置为模态窗口
-        self.place_window_center()  # 居中
+        # self.place_window_center()  # 居中
 
         self.minsize(1500, 900)
 
