@@ -4,7 +4,7 @@ import os
 from tkinter import filedialog
 
 from ttkbootstrap import Toplevel, Frame, Button, Label, IntVar
-from ttkbootstrap.tooltip import ToolTip
+from ttkbootstrap.widgets.tooltip import ToolTip
 
 from phone.class_hot_new_search_frame import class_hot_new_search_frame
 from phone.phone_tools import get_hot_img
@@ -114,8 +114,8 @@ class hot_page(Toplevel):
         self.select_all_btn.config(command=self.select_all_callback)
 
     def setBalloon(self):
-        ToolTip(self.skip_page_entry, "设置指定跳转页码")
-        ToolTip(self.select_all_btn, "此处选择全部分类")
+        ToolTip(self.skip_page_entry, text="设置指定跳转页码")
+        ToolTip(self.select_all_btn, text="此处选择全部分类")
 
     def get_save_to_path(self):
         save_path = filedialog.askdirectory(initialdir="./",

@@ -4,7 +4,7 @@ import os
 from tkinter import filedialog
 
 from ttkbootstrap import Toplevel, Frame, Button, Label, IntVar
-from ttkbootstrap.tooltip import ToolTip
+from ttkbootstrap.widgets.tooltip import ToolTip
 
 from computer.class_page_frame import class_page_frame
 from computer.computer_tools import get_page_img
@@ -121,7 +121,7 @@ class computer_class_page(Toplevel):
         self.save_to_button.config(command=self.get_save_to_path)
 
     def setBalloon(self):
-        ToolTip(self.skip_page_entry, "设置指定跳转页码")
+        ToolTip(self.skip_page_entry, text="设置指定跳转页码")
 
     def get_save_to_path(self):
         save_path = filedialog.askdirectory(initialdir="./",

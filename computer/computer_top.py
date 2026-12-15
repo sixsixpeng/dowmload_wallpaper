@@ -4,7 +4,7 @@ import os
 from tkinter import filedialog
 
 from ttkbootstrap import Toplevel, Button, Frame, Label, IntVar
-from ttkbootstrap.tooltip import ToolTip
+from ttkbootstrap.widgets.tooltip import ToolTip
 
 from computer.class_page import computer_class_page
 from computer.computer_tools import computer_tool, get_page_img
@@ -114,10 +114,10 @@ class computer_top(Toplevel, computer_tool):
         """
         设置组件提示气泡
         """
-        ToolTip(self.confirm_download_button, "点击此处提交下载,会根据选择分类、设置数量、保存位置进行自动下载")
-        ToolTip(self.save_to_button, "点击更新下载位置,默认保存位置为程序所在目录")
-        ToolTip(self.number_of_downloads_entry, "此处设置每个分类下载壁纸数量,选择下载所有分类也会以此处设置为准进行下载")
-        ToolTip(self.select_all_btn, "点击效果同选择所有分类后点击确认下载")
+        ToolTip(self.confirm_download_button, text="点击此处提交下载,会根据选择分类、设置数量、保存位置进行自动下载")
+        ToolTip(self.save_to_button, text="点击更新下载位置,默认保存位置为程序所在目录")
+        ToolTip(self.number_of_downloads_entry, text="此处设置每个分类下载壁纸数量,选择下载所有分类也会以此处设置为准进行下载")
+        ToolTip(self.select_all_btn, text="点击效果同选择所有分类后点击确认下载")
 
         loger.info(f"电脑壁纸窗口组件设置提示")
 

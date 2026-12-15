@@ -1,8 +1,0 @@
-#忽略运行生成目录
-*/venv
-*__pycache__
-*.pyc
-.idea
-.vscode/
-*.log
-cache/**

@@ -3,7 +3,7 @@
 from PIL import Image
 from PIL.ImageTk import PhotoImage as pil_PhotoImage
 from ttkbootstrap import Toplevel, Label
-from ttkbootstrap.scrolled import ScrolledFrame
+from ttkbootstrap.widgets.scrolled import ScrolledFrame
 
 
 class double_clicked_top(Toplevel):

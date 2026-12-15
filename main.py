@@ -3,7 +3,7 @@
 import os.path
 
 from ttkbootstrap import Window, Combobox, Style, Label, Frame, Button
-from ttkbootstrap.tooltip import ToolTip
+from ttkbootstrap.widgets.tooltip import ToolTip
 
 from computer.computer_top import computer_top
 from phone.phone_top import phone_wallpaper
@@ -79,13 +79,24 @@ class root(Window):
 
     def setupUI(self):
         """
-        创建组件
+        创建组件，并迁移当前版本不再提供的已保存主题。
         """
         self.theme_Frame = Frame(self)
         self.type_frame = Frame(self)
 
         # 选择主题区域---------------------------------------------------
-        self.theme_names = Style().theme_names()  # ['cosmo', 'flatly', 'litera', 'minty', 'lumen', 'sandstone', 'yeti', 'pulse', 'united', 'morph', 'journal', 'darkly', 'superhero', 'solar', 'cyborg', 'vapor', 'simplex', 'cerculean']
+        self.theme_names = self.theme_style.theme_names()
+        if self.select_theme not in self.theme_names:
+            previous_theme = self.select_theme
+            # 旧主题名优先匹配新版同色调变体，不存在时回退到对应基础主题。
+            theme_variant = "dark" if previous_theme in {"darkly", "superhero", "solar", "cyborg", "vapor"} else "light"
+            variant_theme = f"{previous_theme}-{theme_variant}"
+            fallback_theme = f"bootstrap-{theme_variant}"
+            self.select_theme = variant_theme if variant_theme in self.theme_names else fallback_theme
+            if self.select_theme not in self.theme_names:
+                self.select_theme = self.theme_style.theme_use()
+            configer.set("main", "style", self.select_theme)
+            loger.info(f"配置中的主题{previous_theme}不可用，已切换为{self.select_theme}")
         self.style_Label = Label(self.theme_Frame, text=self.select_theme, font="-size 24 -weight bold")
         self.style_Combobox = Combobox(self.theme_Frame, state="readonly", values=self.theme_names)
         # 设置默认主题
@@ -135,8 +146,8 @@ class root(Window):
         设置组件提示气泡
         """
         ToolTip(self.style_Combobox, text="点击选择切换主题颜色")
-        ToolTip(self.computer_Button, "点击选择电脑壁纸")
-        ToolTip(self.phone_Button, "点击选择手机壁纸")
+        ToolTip(self.computer_Button, text="点击选择电脑壁纸")
+        ToolTip(self.phone_Button, text="点击选择手机壁纸")
 
         loger.info(f"主窗口组件设置提示")
 

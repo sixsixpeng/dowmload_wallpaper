@@ -3,7 +3,7 @@
 from threading import Thread
 
 from ttkbootstrap import Checkbutton, BooleanVar
-from ttkbootstrap.scrolled import ScrolledFrame
+from ttkbootstrap.widgets.scrolled import ScrolledFrame
 
 from computer.double_clicked_top import double_clicked_top
 from computer.pool_download_preview_img import pool_download_preview_img
